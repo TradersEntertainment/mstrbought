@@ -1,0 +1,85 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/karakter25`) göndermek önceden onaylıdır.**
+
+# G25 (Opus): Yeni karakter modelleri oyuna (Person / Soldier / Hikmet "deri" katmanı)
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` (en son hâli; 0.99.133 adayı). Kendi dalın: `wip/karakter25` (tabandan aç, yalnız buraya gönder). Modeller ayrı dalda gelir: `wip/gkadro-paket` (yalnız `assets/models/g/kadro/` ve `assets/models/g/hayvan/` ekler; ara ara güncellenir, kendi dalına `git merge origin/wip/gkadro-paket` ile al, sonra `godot --headless --import`).
+
+## Neden
+Oyun sahibi büyük bir görsel yenileme başlattı: oyunun bütün varlıkları ve İNSANLARI yapay zekâ 3B servisi (Tripo) ile yeniden üretiliyor. Sahibinin kararları: karakterler "A tarzı" (animasyon filmi), tarihî kişiler gerçek yüz ve kıyafetleriyle (karikatür yok). Bugünkü insanlar yordamsal (kapsül/küre parçalardan `CharKit` ile kurulan) bebekler; yeni modeller elle boyanmış, iskeletli ve animasyonlu. Bu görev yeni modelleri oyundaki BÜTÜN insanlara giydirir; bölümlerin davranışı, replikleri, akışı DEĞİŞMEZ.
+
+## Elde olan (doğrula)
+- **Modeller** `assets/models/g/kadro/<ad>.glb` + `kadro_katalog.json` (`ad`, `rol` (asker/lider/isci/sivil/modern), `tarif` (çizim tarifi), `ucgen`, `animasyonlar`).
+  - Her GLB: tek `Skeleton3D` (Tripo biped v1.0, 41 kemik: `Root, Hip, Pelvis, L/R_Thigh, L/R_Calf, L/R_Foot, L/R_ToeBase, Waist, Spine01, Spine02, NeckTwist01, NeckTwist02, Head, L/R_Clavicle, L/R_Upperarm, L/R_Forearm, L/R_Hand` + `*Twist0N`), parmak YOK, çene YOK, şekil anahtarı (blend shape) YOK. Dinlenme pozu T-poz.
+  - Animasyonlar (yerinde, kök hareketsiz): herkeste `idle, walk, run, standing_relax, look_around`; role göre beş ek: asker `slash, hurt, hit_to_body_01, fall, flee_01`; lider `fold_arms, agree, angry_01, laugh_01, greet_01`; isci `dig, lift_heavy, chop, shovel, sit`; modern `wait, agree, laugh_01, make_a_call_01, sit`; sivil `wait, agree, greet_01, scratch, afraid`. `asker_yeniceri`: 25 animasyon (yukarıdakilerin birleşimi; silahsız, yatağan `R_Hand`'e takılır: `rot 90,0,0`, en uzun eksende `kayma -0.4`; kanıt `tests/_model/animasyon.gd` `silah=` argümanları).
+  - İlk dalga 54 (1453 kadrosu: fatih, imparator, giustiniani, notaras, theodoros, halil, zaganos, aksemseddin, urban, topcubasi, baltaoglu, isidoros, minotto; oyunun kişileri: tolga, hikmet, nihat, saniye, hasan, huseyin, niko, kadri, leon, lutfi, deniz, mudur, ece, cemil, servis_soforu, asir, ajan, cayci, kurye; genel tipler: biz_mizrakci, biz_okcu, biz_muhafiz, ceneviz_asker, venedik_denizci, azap, sipahi, osmanli_isci, dervis, deveci, ordu_pazarci, tellal, biz_erkek, biz_kadin, biz_cocuk, biz_papaz, biz_kesis, hamal, balikci, tuccar, ceneviz_tuccar, edirneli_kadin). İkinci dalga 32 (Zaman Bürosu'nun tarihî konukları vb.) sonra gelir. Modeller sırayla gelir; GÖREV EKSİK MODELDE ESKİ BEBEĞE DÜŞER (aşağıda).
+- **Önizleme:** `tests/_model/animasyon.tscn` (`-- model=g/kadro/fatih boy=1.75 anim=walk,idle kam=yakin kareler=DIR`), `tests/_model/karsilastir.tscn`. `Props.model` (`scripts/level/props.gd:807`) malzemeyi toon + dış hatta çevirir; ölçekli modelde dış hat kalınlığı için `_kontur_olcek` kalıbı `tests/_model/karsilastir.gd`'de.
+- **Bugünkü insanlar:**
+  - `Person` (`scripts/npc/person.gd`, 1482 satır; oyunda ~341 `Person.new` çağrısı): `_init(p: Dictionary)` (anahtarlar: `face` (fatih, niko, lutfi, urban, ...), `coat`, `pants`, `hat`, `robe`, `mustache`, `child`, `skin`, `hair`, ...); `CharKit` parçaları pivotlara bağlı katı ağlar (`CharKit.bake`, `char_kit.gd:545`): `_body, _head, _arm_l/_r, _elbow_l/_r, _leg_l/_r, _knee_l/_r` + `Wrist`/`Ankle` düğümleri; `_mouth` (`LipSync.mouth`, `person.gd:866`), `_eyes`, `_brows`.
+  - `Rig` (`scripts/npc/rig.gd`): bütün pozlar ve işler bu pivotları döndürür (yürüyüş, nefes, bakınma, konuşma jestleri, `activity` işleri: sit, sit_ground, stir, hammer, chop, write, paint, carry, dig, sweep, saw, whittle, row; `emote`, `shield_up`, `beam_arm`, `reach_to`, `hold_item`, `Ayak` ayak yerleşimi, `Kumas` giysi).
+  - `Soldier` (`scripts/npc/soldier.gd`; ~120 çağrı; `hat`: bork, turban, azap, helmet, helm, fez; `pose`: stand, pull, point, push, grease, haul), `Hikmet` (`scripts/npc/hikmet.gd`): ikisi de aynı `Rig`'i kullanır.
+  - Kalabalık: `Crowd` (`scripts/npc/crowd.gd`): yordamsal bebeği pozlayıp donmuş ağ pişirir (`_bake`, disk önbelleği `_cache_path`), MultiMesh; `PoseCrew`, `NightArmy` aynı ağları kullanır.
+  - Portreler (`scripts/ui/portrait_looks.gd`, `hud.gd SPEAKER_FACE`): konuşan kutusunda yüz. Kapsam: İSTEĞE BAĞLI (aşağıda).
+
+## Hedef
+### 1. `GDeri` katmanı (`scripts/npc/g_deri.gd`, yeni) + eşleme (`scripts/npc/g_deri_esleme.gd`, yeni)
+- **Eşleme:** `Person` sözlüğü / `Soldier` (`coat`, `hat`, `pose`) / `Hikmet` → model adı.
+  - Adlı kişiler `face` anahtarıyla (fatih → fatih; sultan çocukken (`child`) → model yok, eski bebek; imparator/basileus; giust → giustiniani; ...). Bütün `face` değerlerini kodda tara, tabloya yaz; karşılığı olmayanlar rapora.
+  - Genel tipler: şapka/kaftan/taraf → tip (bork/azap → azap ya da asker_yeniceri, helmet → sipahi, helm → biz_mizrakci/biz_muhafiz, sivil Bizans kadın/erkek/çocuk/papaz/keşiş, Osmanlı işçi/tüccar/derviş/hamal...). Aynı tipte birden çok model varsa kişi konumundan türetilen tohumla deterministik seçim (aynı sahne her açılışta aynı).
+  - Eşleme tablosu elle, kareye bakarak doğrulanır; yanlış tarafa/döneme düşen model (Bizans surunda yeniçeri, 1453'te modern kıyafet) HATA sayılır.
+- **Giydirme:** kişi kurulduktan ve `Rig` yapıldıktan sonra (`_make_rig` sonrası tek çağrı): GLB kurulur, kişinin boyuna ölçeklenir (çocuk, iri, kısa kişilerin bugünkü boyu korunur), yordamsal ağlar GİZLENİR ama pivot düğümleri kalır (oyun mantığı, eklentiler, `look_at`, `Unclip`, denetimler onlara bakar). Model `Props.model` malzeme dönüşümünden geçer; dış hat ölçek düzeltmeli.
+- **Hareket iki katman:**
+  1. **Gövde hareketi (yürüyüş, koşu, boşta):** kişi yalnız yürüyor/koşuyor/duruyorsa (iş yok, `emote` yok, `lock` 0, kalkan inik, konuşmuyor) modelin kendi `walk/run/idle/standing_relax/look_around` animasyonları oynar. Yürüyüş hızı `Rig.speed` ile eşlenir (`speed_scale`; kayan ayak olmasın, ölçüt aşağıda). Boştakiler arasında rastgele ama tohumlu `idle/standing_relax/look_around` geçişi.
+  2. **Rig aktarımı (geri kalan her şey):** iş, jest, `emote`, `reach_to`, taşıma, kalkan, kürek, oturma, yatma, ölü... `Rig`'in pivot dönüşleri her karede modelin kemiklerine AKTARILIR (yön eşleme: pivot → çocuk eklem doğrultusu kemik → çocuk kemik doğrultusuna; omurga ve baş göreli dönüş; T-poz dinlenme farkı başta bir kez ölçülür). İki katman arası 0,2 sn karışım (sıçrama yok).
+  - Rolün kendi animasyonu Rig işinden daha iyiyse (ör. `dig`, `chop`, `sit`, `fall`, `slash`, `hurt`, `agree`, `greet_01`) eşleme tablosunda `activity`/`emote` → animasyon yazılır; aletin elde durduğu kareyle kanıtlanır. Kanıt yoksa Rig aktarımı kalır.
+- **Eller ve eşyalar:** bugün pivotlara takılan aletler, silahlar, kalkanlar, tutulan eşyalar (`give_tool`, `equip`, `hold_item`, `tuck`, `carry`) modelin elinde görünmeli. İki yol: (a) yordamsal iskeletin uzuv boyları başta modelin ölçülen boylarına çekilir (el, modelin eliyle aynı yere düşer; `Ayak`/`reach_to` boylarını doğrula); (b) eklentiler `BoneAttachment3D` (`R_Hand`/`L_Hand`) altına taşınır. Karar kareyle; elden kopuk ya da gövdeye gömülü eşya HATA.
+- **Yüz:** modelde ağız/çene yok. Konuşurken baş ve kol jestleri (Rig) sürer. Ağız için dene: yordamsal `_mouth`'u (ya da benzer koyu ağız şeridini) `Head` kemiğine tutturup `LipSync` ile oynatmak; yalnız tam boy yakın karede doğal duruyorsa kullanılır, yapıştırma gibi duruyorsa ağız yok (rapora iki kare). Göz kırpma: yok (kabul).
+- **Bayrak ve geri dönüş:** `GDERI=0` ortam değişkeni ya da `--gderi=0` → bugünkü bebekler (önce/sonra kareleri için). Modeli olmayan kişi bugünkü bebekle kalır (çökme yok, uyarı satırı `GDERI yok face=... hat=...`). Varsayılan: açık.
+- **Ölü ve yatanlar:** `dead_face`, `lie`, `sleep`: modelin pozu yere oturur (gömük/havada yok; VISAUDIT ölçütleri).
+- **Şapka çıkarma** (`Soldier.take_off_hat`) ve kişinin renk parametreleri (`coat` rengi vb.) modele uygulanmaz; bunun hikâyede görünür sonucu olan yerler rapora.
+
+### 2. Kalabalık (`Crowd`, `PoseCrew`, `NightArmy`)
+- Donmuş kalabalık ağı modelin pozlanmış hâlinden pişirilir (`MeshInstance3D.bake_mesh_from_current_skeleton_pose` Godot 4.4.1'de var mı doğrula; yoksa kemik dönüşümünü köşelere elle uygula). Disk önbelleği anahtarına model sürümü girer.
+- Uzak ağ için düşük üçgen sürüm (Godot LOD ya da `smart_low_poly` ağının kendisi); bugünkü kalabalık üçgen bütçesi ölçülür, %50'den fazla artarsa sebebi ve çözüm (ör. uzak katmanda eski ağ, yakın katmanda yeni) rapora.
+- Bu madde ÇEKİRDEKTEN SONRA; yetişmezse kalabalık eski ağla kalır ve rapora yazılır.
+
+### 3. Başarım
+- `scenes/kum/asker_olcum.tscn` (D0 ölçüm sahnesi): kip A (tam kişi) 250/1000 önce|sonra: kurulum ms, kare ms (başsız `_process` süresi), çizim çağrısı, üçgen, kemik sayısı. Hedef: 250 tam kişide işlem süresi en çok %30 artar. Aşarsa: uzaktaki kişide animasyon güncellemesi seyreltilir (ör. 30 m ötede 3 karede bir), görünmeyende durur; kanıtla.
+- 24, 13, 31o, 26 (en kalabalık bölümler): YUKLEMEAUDIT, `tests/load_time.gd` önce|sonra; %15'ten fazla uzarsa neden ve düzeltme.
+
+### 4. Kanıt (tam boy kareler, `docs/_kanit_karakter25/kare/`)
+- ÖNCE/SONRA (`GDERI=0` / açık), aynı kare, göz hizası ve yakın (yüz okunur):
+  - Fatih (otağ: `scripts/level/otag_hall.gd` bölümleri; 34o), İmparator (12b, 6), Giustiniani (26), Notaras, Halil, Zağanos, Urban (top dökümü), Niko (13), Lütfi, Hikmet/Tolga (2026 bölümleri), Saniye/Nihat (Zaman Bürosu), ordugâh yeniçerileri (9, 10), azaplar (8y), Bizans surunda mızraklılar/okçular (22o, 26), şehir halkı (24, 31o), kürekçi (`row`), kazıcı (`dig`, lağım), taşıyıcı (`carry`), oturan (`sit`), konuşan (replik ortası), ölü/yatan.
+  - Yürüyüş: aynı kişinin 4 karelik yürüyüşü (ayak yere basıyor, kaymıyor).
+  - `sahip_1..6`: sahibine gidecek en iyi altı kare.
+
+### 5. Testler (hepsi rapora, çıktılarıyla)
+- Parse; `tests/_model/*`; `scenes/kum/asker_olcum.tscn --autotest`.
+- Kişi yoğun bölümler ×2 (`--max-fps 20`) bütün çeşitleriyle: 6, 8y, 9, 10, 12b, 13, 22o, 24, 26, 31o, 34o, 43o + otağ bölümleri + Büro bölümleri + 2026 bölümleri.
+- Denetimler: VISAUDIT (float/buried/overlap/personhidden) 0, HELDAUDIT, ARMAUDIT, ALETAUDIT, DONUKAUDIT, HAREKETAUDIT, ESYAAUDIT 0; CITYCHECK 24/31o; WALKTHRU 7/7.
+- Kayan ayak ölçütü (yeni): yürürken basan ayağın dünya konumu temas boyunca < 6 cm kayar (`tests/_karakter/ayak_kayma.gd`, yeni; 5 model × 3 hız).
+- El ölçütü (yeni): `give_tool`/`equip`/`hold_item` sonrası eşyanın en yakın noktası modelin eline < 6 cm (`tests/_karakter/el_esya.gd`, yeni).
+- Menüye dönüş 24 ve 31o (MR_AFTER=60). Kısa paket `QUICK=1`.
+
+## Kurallar
+- **GÖRSEL İNDİRİM YASAK:** yeni model bir yerde bugünkünden kötü görünüyorsa (kare kanıtıyla) o eşleme çıkar, rapora "kötü" diye yazılır. KUTU YASAĞI, HAVADA DURAN HİÇBİR ŞEY OLMAZ, TEK GÖRSEL DİL (yeni insanlar yeni modellerle aynı toon ve dış hatta).
+- Bölüm akışı, replikler, ses, denge, bölüm sayıları, otomatik test beklentileri değişmez. `Person`/`Soldier`/`Hikmet`/`Rig`/`Crowd` dosyalarında değişiklik en az: kanca çağrısı + gerekli küçük erişimciler; davranış kodu taşınmaz, yeniden yazılmaz.
+- Test/denetim susturulmaz, ölçüt gevşetilmez.
+- **Yasaklar:** oturum/zamanlayıcı/bildirim/ajan açma araçları; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR; `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme (izinliler: `scripts/npc/g_deri*.gd`, `person.gd`, `soldier.gd`, `hikmet.gd`, `rig.gd`, `crowd.gd`, `pose_crew.gd`, `night_army.gd` (yalnız kanca/erişimci), yeni testler `tests/_karakter/`, `docs/_kanit_karakter25/`); `assets/models/g/` altında dosya üretme/değiştirme YOK (modeller benden gelir); izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni.
+- Uzun koşular arka planda (`run_in_background`), ön planda `sleep` zinciri yok.
+- Her adımda kaydet ve gönder. `docs/_kanit_karakter25/durum.md` ilk satırı `# G25 durum: SÜRÜYOR` / faz sonlarında `## Faz X: TAMAM` / bitince `# G25 durum: BİTTİ`.
+
+## Fazlar
+- **Faz A (çekirdek):** `GDeri` + eşleme + iki katmanlı hareket + eller; ilk 12 model (fatih, imparator, giustiniani, notaras, halil, zaganos, urban, niko, lutfi, asker_yeniceri, azap, biz_mizrakci) ve bunların bölümleri; önce/sonra kareleri; başarım ölçümü.
+- **Faz B:** kalan modeller (geldikçe), genel tiplerin bütün eşlemesi, yüz/ağız kararı, ölü/yatan/oturan.
+- **Faz C:** kalabalık pişirme.
+
+## Rapor (`docs/_kanit_karakter25/rapor.md`)
+1. Hedef maddeleri tablosu (TAMAM/KISMEN/YOK + not).
+2. Eşleme tablosu: face/tip → model, bölümler, kare yolu, karar (kabul/çıkarıldı + neden).
+3. Test tablosu (çıktı satırlarıyla).
+4. Başarım ve yükleme önce|sonra.
+5. Hâlâ kötü olanlar (dürüst).
+6. Model tarafında düzeltilmesi gerekenler (ör. "giustiniani'nin pelerini yürürken bacağa giriyor"): benim yeniden üretmem için ad + kare.
+
+## Süre
+Faz A 8–12 saat; B 6–10; C 4–6. Çekirdek (Faz A) KESİLMEZ.
