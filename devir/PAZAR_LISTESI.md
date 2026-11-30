@@ -337,3 +337,16 @@ Görsel (görsel programa, G/H/K ile birlikte):
   kareleri `tests/_model/animasyon.gd kam=hayvan` (assets/models/g/hayvan/*.glb, kayıtsız). yeniden3: 13/16 iyi;
   böğürtlen/yaban gülü 3B topak → oyunda kart (alfa) olacak; 3 parça (okuz boyunduruğu, saray kapısı, barut odası →
   "storage chamber" diye yeniden yazıldı, içerik politikası) `yeniden3/tekrar.sh`.
+- 30.11 14:55 UTC — ARKA PLAN (setsid; oturum sınırına takılmaz):
+  - `/root/is/tripo/kadro/tam.sh` → `tam_durum.txt` (CIZIM1 → dalga1 3B 3 işçi ∥ dalga2 çizim → CIZIM2 → dalga2 3B → KADROTAMBITTI).
+    `kadro.sh`: 429 sayılmaz (90 sn bekle), `ISCI_SAYI`; eksik çizim 3B'den önce yeniden denenir.
+  - `/root/is/tripo/hayvan/devam.sh` (kalan 5 hayvan) + `hayvan2.sh` (okuz2), `/root/is/tripo/yeniden4/hepsi.sh` (32 iç mekân
+    parçası çizimden; `durum.txt` YENIDEN4BITTI).
+  - tam133 (`$S/tam133.sh`, wip/ist2-birlesik f7881f459 gönderildi) → temizse 0.99.133.
+  - Bekçiler: `$S/bekle_tripo.sh 7000`, `bash $S/bekle_bitti.sh $S/tam133_ozet.txt 7000`.
+- ARAÇLAR: `/root/is/tripo/arac/animbirlestir.mjs` (aynı iskeletli GLB animasyonlarını birleştirir),
+  `paketle_kadro.py` (a1+a2 → `assets/models/g/kadro/<ad>.glb` + `kadro_katalog.json`; asker_yeniceri 25 anim),
+  `paket_dal.sh "<mesaj>"` (kadro + hayvan GLB'lerini çalışma ağacına dokunmadan `wip/gkadro-paket` dalına koyar).
+  `paketle.py` artık yeniden3/4 + hayvan (adlar öneksiz; okuz2 → okuz) da alır.
+- G25 KARAKTER DERİSİ: yazı `devir/gorev/prompt_G25_karakter.txt` (danışman okuyor) → DÜZELTMELER → aç (dal wip/karakter25).
+  İlk 12 model pakete girince.
