@@ -1,0 +1,78 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/gmodel24`) göndermek önceden onaylıdır.**
+
+# G24 (Opus): İstanbul v2 anıtları yeni modelle (G-model, ilk bağlama)
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **TABAN_COMMIT** (0.99.132 + D1 editör + el boyaması zemin + G-model paketi). Kendi dalın: `wip/gmodel24` (tabandan aç, yalnız buraya gönder).
+
+## Neden
+Oyun sahibi görselliği "AI slop" bulan geri bildirimler aldı ve büyük bir görsel yenileme başlattı. Yapay zekâ 3B servisi (Tripo) ile oyunun bütün varlıkları yeniden üretildi; sahibi örnekleri onayladı ("hemen seri üretime geç"). Modeller elle boyanmış, animasyon filmi tarzında; oyunun toon ışığında ve dış hattıyla (Props.model) bugünkü kutu kurulu anıtlardan açıkça daha iyi görünüyor (kanıt: `tests/_model/karsilastir.tscn` kareleri).
+
+Bu görev, yeni modelleri İLK KEZ oyunun asıl dünyasına bağlar: **İstanbul v2 şehrinin tekil anıtları ve kiliseleri.** Sur kiti, evler (binlerce), karakterler ve ordugâh AYRI görevler; burada dokunulmaz.
+
+## Elde olan (doğrula)
+- **Paket:** `assets/models/g/<kategori>/<ad>.glb` + `assets/models/g/katalog.json` (her model: `dosya`, `kategori`, `ucgen`, `kutu_min/max` (glTF yerel, metre değil, ölçeksiz), `istem` (üretim tarifi)). Dokular 1024 px. Model tabanı yerel y = min; yön belirsiz (üretici modeli "üç çeyrek" bakıştan kurar; ön yüz çoğu zaman +Z ya da -X).
+- **Önizleme:** `tests/_model/karsilastir.tscn` (`-- eski=<v2 kimlik ya da KumKatalog kimliği> modeller=g/seri/ayasofya boy=oto eksen=y kareler=DIR`), `tests/_model/animasyon.tscn`, `tests/_model/zemin_kare.tscn`. Props.model malzemeyi toon + dış hatta çevirir; ölçeklenen modelde dış hat kalınlığı `_kontur_olcek` ile düzeltilir (kalıp oradan alınır).
+- **v2 şehri:** `scripts/world/ist/sehir.gd`.
+  - `catalog_all()` (`:146`): `scripts/world/ist/*.gd` modüllerinin `catalog()` kayıtları; her kaydın `build_<id>(host, k, lod)` kurucusu var.
+  - `_build(it, lod, bol)` (`:288`): katman kurma; `it["make"]` ya da `build_<id>`; ardından `_kursun`, `_paletli` (ESER.palet), kapı geçidi, pişirme (`_pis`, `:386`), disk önbelleği.
+  - Ayasofya ve Blakherna özel: `_make_aya` (`:2201`), `_make_blakherna` (`:2417`), `_v2_item` (`:2181`).
+  - Varlık envanteri: `docs/_kum/VARLIK_ENVANTERI.md` (145 kayıt; 97 anıt; kurma süresi, üçgen, kutu).
+
+## Hedef
+### 1. `GModel` katmanı (`scripts/world/gmodel.gd`, yeni)
+- `GModel.var_mi(ad)`, `GModel.kur(host: Node3D, ad: String, hedef: Dictionary) -> Node3D`:
+  - GLB'yi yükler (önbellekli `PackedScene`), Props.model'in malzeme dönüşümü (toon + dış hat; `Props.outlines` kapalıysa dış hatsız) ve dış hat kalınlığı ölçek düzeltmesiyle.
+  - `hedef`: `{"ayak": Vector2 (x, z metre), "boy": float (isteğe bağlı), "yaw": float, "uyum": "ayak"|"boy"|"olcek", "olcek": float, "on": "+z"|"-x"|...}`. Model kendi yatay kutusunu hedef ayak izine sığdırır (en-boy oranı korunur), tabanı yerel y = 0'a oturur.
+  - Çarpışma: modelin kendi ağından (`create_trimesh_shape`; çok parçalı ağda her yüzey) ya da büyük yapılarda basit kutu/dışbükey bileşim. Ayrı `StaticBody3D`, katman 1 (bugünkü yapılarla aynı maske; doğrula).
+  - LOD: içe aktarma `generate_lods=true`; ek olarak `visibility_range_end` ile uzak katmanın şehrin uzak pişmiş katmanıyla uyumu (aşağıda).
+- **Eşleme tablosu** `scripts/world/gmodel_esleme.gd` (sabit sözlük): v2 kimliği → `{ad, uyum, on, yukari_ofs, not}`. Bütün eşlemeler elle, kareye bakarak doğrulanır. İlk liste (paketteki adlarla; her birini kontrol et):
+  - Kiliseler/manastırlar: aya_irini, sergios, havariyun, pantokrator, khora, pammakaristos, lips, pantepoptes, kalenderhane, gul, vefa, myrelaion, andreas, diomedes, peribleptos, studios, petra, blakhernai_kilise, kilise_kucuk, kilise_orta, bazilika, sapel, munzevi_kulesi.
+  - Saray/anıt: tekfur, bukoleon, galata_kulesi, palazzo_comune, san_domenico, san_francesco, san_benedetto, san_michele, galata_loca, ceneviz_evi, galata_ambar, anemodoulion, arkadius, markianos, philadelphion, milion, nymphaion, ayazma, ikona_nisi, harabe_kemer, harabe_sutun, harabe_tonoz, polyeuktos, zeuksippos, nea, kopru, degirmen, kayikhane, mescit, otag, sahi_top.
+  - Bileşik anıtlar (yalnız BİR parçası değişir; meydan, döşeme, revak bugünkü gibi kalır): konstantin (porfir sütun → `konstantin_sutun`), tauri (tak → `tauri_tak`), augustaion (sütun → `augustaion_sutun`), hipodrom (dikilitaş → `dikili_tas`, yılanlı sütun → `yilanli_sutun`, örme dikilitaş → `orme_dikili`), halic_eugenios (kule → `eugenios_kule`).
+  - Ayasofya: `_make_aya`'nın yapı gövdesi → `ayasofya` (1453 hâli, minaresiz). Çevresi (avlu, döşeme, Augustaion bağlantısı) kalır.
+
+### 2. v2 şehrine bağlama
+- `sehir.gd _build`: `v2` ve eşlemede kayıt varsa, kurucunun YAPI GÖVDESİ yerine `GModel.kur`. Kurucunun zemin parçaları (avlu döşemesi, bahçe duvarı, merdiven, kaldırım) korunur ya da yeni modelin altına uygun bir zemin eteği (döşeme/toprak, `Zemin` malzemesi) gelir. **Boş arsa, kutu, havada parça yok.**
+  - Kurucuyu gövde/zemin diye ayırmak her anıtta farklıdır: önce `build_<id>`'yi oku. Ayırmak zorsa bütün kurucu yerine model + elle küçük bir etek; karar ve gerekçe rapora.
+- **Yükseklik:** v2 arazisi eğimli. Model tabanı arazinin ayak izi altındaki EN ALÇAK noktasına oturur, eksik kalan yüksek tarafta model gömülür (en çok 1,5 m; daha fazlaysa taş temel eteği). `IstGeo.h(x, z)` ile 9 nokta örneklenir. VISAUDIT float/gömük denetimleri ölçütü.
+- **Pişirme ve önbellek:** `_pis`/`_on_pisir` yeni modelleri birleştirebiliyorsa birleştirsin; birleştiremiyorsa model ayrı düğüm kalır (çizim çağrısı sayısı ölçülür). Disk önbelleği anahtarı GLB değişince geçersiz olmalı (GModel sürüm sabiti anahtara eklenir).
+- **Uzak görünüş:** v2'nin uzak katmanları (LOD 1/2, `hub_sehir`, `_hat_far_*`) aynı modelin LOD'unu ya da model yoksa bugünkü uzak ağı kullanır; yakın ve uzak arasında biçim sıçraması olmamalı (aynı silüet).
+- **Bayrak:** `GMODEL=0` ortam değişkeni ya da `--gmodel=0` ile bugünkü görünüş (önce/sonra kareleri ve geri dönüş için). Varsayılan açık.
+- **Eski dünya (World1453/CityPlan)** bu görevde YOK.
+
+### 3. Kanıt (tam boy kareler, `docs/_kanit_gmodel24/kare/`)
+- Oyuncunun gerçek bakışından, göz hizası (1,7 m) ve 30–80 m tepeden, ÖNCE/SONRA (`GMODEL=0` / açık), aynı kare:
+  - 24 (Ayasofya), 13=city, 23, 7, 11, 31o, 43o drone (Haliç kıyısı ve Galata), 27 (Galata), 6/10h (sur parçası şehir tarafı), 8y (kapıdan şehre bakış).
+  - Her eşlenen anıt için bir yakın kare (anıt adıyla).
+- `sahip_1..4`: sahibine gidecek en iyi dört kare.
+
+### 4. Testler (hepsi rapora, çıktılarıyla)
+- Parse; `tests/_model/*` sahneleri.
+- Hub ve şehir bölümleri ×2 (`--max-fps 20`): 6 (byz*), 7, 10h, 11, 12b, 13, 23, 24, 31o (bütün çeşitler), 43o, 27.
+- CITYCHECK 24/31o, STREETCHECK, WALKCHECK, FLIGHTCHECK, MAPCHECK, ZFIGHT (eşlenen her anıtın çevresi), VISAUDIT 0, ISTBOS %0.
+- Sözleşme altılısı birebir: SURSOZLESME 13/8, SUROYUN 519/0/0/0, WALKTHRU 7/7, ESYATEST, HALICSONDA 661, MARMARASONDA 1837.
+- YUKLEMEAUDIT_KESIN 0; `tests/load_time.gd` soğuk/ılık önce|sonra (24, 13, 31o, 11). Yükleme %15'ten fazla uzarsa nedenini bul ve düzelt.
+- Başarım: 24 ve 13'te göz hizası ve tepeden çizim çağrısı / üçgen önce|sonra (`tests/perf_run.sh` RINFO/RTRI).
+- Menüye dönüş 24 ve 31o (MR_AFTER=60).
+- Kısa paket `QUICK=1` (10 dk sınırına sığmazsa parçalara böl; koşulanların sonucu).
+
+## Kurallar
+- **GÖRSEL İNDİRİM YASAK:** yeni model bugünkünden açıkça daha iyi görünmüyorsa (kare kanıtıyla) o anıt eşlemeden çıkar, rapora "kötü" diye yazılır (sebep ve kare). KUTU YASAĞI, HAVADA DURAN HİÇBİR ŞEY OLMAZ, TEK GÖRSEL DİL.
+- Model ölçeği tarihî ölçüye yakın: v2 dünya metresi = gerçek × 0,35 (`geo.gd:12`); bugünkü kurucunun kutusu ölçüdür (envanterdeki "Kutu").
+- Oyun akışı, replikler, denge, bölüm sayıları değişmez. Yürünebilir alan değişirse (yeni model eski yolun üstüne taşarsa) WALKCHECK ve bot yürüyüşü kanıtlar; yolu kapatan model küçültülür ya da kaydırılır.
+- `Person`, `Duelist`, `Melee`, `Props` değiştirilmez (Props.model yalnız çağrılır; ölçek düzeltmesi GModel'de).
+- Test/denetim susturulmaz, ölçüt gevşetilmez.
+- **Yasaklar:** oturum/zamanlayıcı/bildirim/ajan açma araçları; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR; `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme (`scripts/world/gmodel*.gd`, `sehir.gd`, gerekirse `baglama.gd` ve ilgili ist modüllerinin yalnız seçmeli bayrağı, yeni testler, `docs/_kanit_gmodel24/`); izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni.
+- Uzun koşular arka planda (`run_in_background`), ön planda `sleep` zinciri yok.
+- Her adımda kaydet ve gönder. `durum.md` (`docs/_kanit_gmodel24/durum.md`) ilk satırı `# G24 durum: SÜRÜYOR` / bitince `# G24 durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_gmodel24/rapor.md`)
+1. Hedef maddeleri tablosu (TAMAM/KISMEN/YOK + not).
+2. Eşleme tablosu: v2 kimliği, model, uyum, üçgen önce|sonra, kurma ms önce|sonra, kare yolu, karar (kabul/çıkarıldı + neden).
+3. Test tablosu (çıktı satırlarıyla).
+4. Başarım ve yükleme önce|sonra.
+5. Hâlâ kötü olanlar (dürüst).
+6. Sonraki görevler için öneriler (evler, sur kiti, eski dünya).
+
+## Süre
+8–14 saat. Yetişmezse kesilecekler (sırayla): bileşik anıtlar; Galata grubu; uzak katman birliği (model yalnız yakında, uzakta bugünkü ağ, sınır `visibility_range` ile). Çekirdek (GModel, eşleme, ilk 20 kilise/anıt, Ayasofya, testler, kareler) KESİLMEZ.
