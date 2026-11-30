@@ -299,3 +299,14 @@ Görsel (görsel programa, G/H/K ile birlikte):
 - Bilinen: 26 taşıma poternada kapı kanadının dibinden geçiyor (fragmandan çıkarıldı); ok yağmurunda askerlere çok yakın.
 - 0.99.131 YAYINDA (27 Kasım ~16:50 UTC): tam paket 456/456, denetim 0, menü dönüşü 2/2. main 9ef13a48 (parent ea58ea74),
   wip/0.99.131, birleşik f0a89112, site 8e7580a. CI başarılı: releases/latest v0.99.131, guncelleme.json 0.99.131.
+
+## O. KUM HAVUZU D0 + D1 (30 Kasım; sahibi: "devam et")
+- D0 TAMAM (oyun deposu wip/ist2-birlesik 3f8ae324, görev yazısı 45c9bfa6): gizli menüde "Kum Havuzu · Asker ölçümü"
+  (`scenes/kum/asker_olcum.tscn`; 4 kip × 250/500/1000/2000 × tepeden/göz; "Hepsini ölç" tabloyu panoya kopyalar),
+  envanterler `docs/_kum/` (kopyası `devir/kum/`), kareler `kareler/kum_d0/`. PoseCrew Osmanlı tarafı kendi börküyle.
+  Kapta 1000 asker: tam 33–59 bin çizim / 25–37 M üçgen; MultiMesh yolları 66–156 çizim / 3–6 M üçgen.
+- 0.99.132 = D0 (tam paket tam132 koşuyor/koştu). Sahibinden beklenen: kendi makinesinde "Hepsini ölç" tablosu → D2'nin N'i.
+- D1 TESLİM (yardımcı session_01RAjzxMkYnRPRFAqSc7C56Y; dal `wip/kum_d1` d735d362): mini editör
+  (`scenes/kum/editor.tscn`; 15 varlık, nokta, tetik, `.kum` v1, F5/F9, geri al 200). Rapor + tam boy kareler kabul.
+  Bilinen zayıflar: top arena'nın kutu kundaklı modeli (G-model işi), merdiven yalnız yatık, tepeden sis, ayar adları ham.
+  0.99.132'den sonra birleşik dala alınır, tam paket, 0.99.133.
