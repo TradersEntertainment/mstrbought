@@ -168,7 +168,17 @@ Hazırlandı 26 Kasım 2026; Fable (üst akıl) iki kez inceledi (iki tur), düz
 - Başlangıç Pazar 20:00 (TR), kota yenilenmesiyle aynı saat. D0'ı ben yaparım; D1 ve D2 yardımcıları D0'ın envanteri ve başarım sondası bitince açılır.
 - Tahminler gerçekçi tutuldu (birlik ve Fatih dilimi iki katı sayıldı); bölüm taşıma aylar ölçeğinde ve tarihsiz.
 
-## Sahibine sorulacak açık kararlar (D0'da)
+## D0 kararları (sahibi, 30 Kasım)
+
+1. Sabit harita: İstanbul v2 temel; ama **her bölgeye döneme göre özel Tripo seti** ("her bölgeye döneme göre özel çalış tripo ile"):
+   Konstantinopolis 1453, Osmanlı ordugâhı, Edirne dökümhanesi (Ocak 1453), lağım, Bizans arşivi, otağ içi, Zaman Bürosu,
+   2026 İstanbul (Zamanatör, garaj, hırdavatçı).
+2. İç mekânlar ayrı set, kapıyla bağlı.
+3. Pilot taşıma bölümü 28o.
+4. Kum havuzu ana menüye D3'ten sonra.
+5. Model örnekleri onaylandı (top 2a, asker A yönü); yapılar hemen seri üretim. Kredi: tasarruf yok, kalite önce.
+
+## Sahibine sorulacak açık kararlar (D0'da; yukarıda cevaplandı)
 
 1. Sabit harita İstanbul v2 mi? (Öneri: evet.)
 2. İç mekânlar (Büro, sokaklar, Edirne, otağ) ayrı set olarak mı kalsın? (Öneri: evet, kapıyla bağlı.)
