@@ -350,3 +350,12 @@ Görsel (görsel programa, G/H/K ile birlikte):
   `paketle.py` artık yeniden3/4 + hayvan (adlar öneksiz; okuz2 → okuz) da alır.
 - G25 KARAKTER DERİSİ: yazı `devir/gorev/prompt_G25_karakter.txt` (danışman okuyor) → DÜZELTMELER → aç (dal wip/karakter25).
   İlk 12 model pakete girince.
+- 30.11 17:52 UTC — G25 KARAKTER DERİSİ AÇILDI: session_01RAjzxJstismb12kbEdZ9Kd → `wip/karakter25` (taban 5aba7aac1; modeller
+  `wip/gkadro-paket` 63dc37f8d: 33 karakter + asker_yeniceri; yeni modeller `/root/is/tripo/arac/paketle_kadro.py` (çıktı
+  `/root/is/kadro_paket/`) + `paket_dal.sh "<mesaj>"` ile, sonra G25'e "git merge origin/wip/gkadro-paket" mesajı).
+  Bekçi `bash $S/bekle_g25.sh 7000` (devir/gorev/bekle_g25.sh).
+- 0.99.133 adayı 5aba7aac1 (D1 + yürüyen + zemin + G-model paketi + 20 aşama-4 çiti/taşıyıcı + 20 canlı görüş çizgisi +
+  24 Niko): tam133 (ilk) 458/458, 2 denetim (ikisi de düzeltildi, 20 ×32 + 24 ×4 temiz) → tam133b koşuyor (setsid).
+- Kadro onay bekleyen 11 (bekle dosyası): fatih, hikmet, hasan, huseyin, niko, kadri, tellal, ordu_pazarci, tuccar,
+  servis_soforu, asir. Onay gelince: bekle dosyalarını sil (düz yol), `KADRO=ozel.json ISCI_SAYI=2 ./kadro.sh uc_b 0/1`
+  + ozel2.json (setsid). Kredi 10.065 (17:17); ~7.000 eksik, sahibine söylendi.
