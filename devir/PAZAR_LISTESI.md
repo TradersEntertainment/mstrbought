@@ -325,3 +325,9 @@ Görsel (görsel programa, G/H/K ile birlikte):
   kadro2.json 32: Büro'nun tarihî konukları + Edirne/1453 kalanlar). Zincir: çizim (A tarzı) → t_pose → 4 görünüş → H3.1 3B
   → rig v1.0 → 2×5 animasyon (rol: asker/lider/isci/sivil/modern). Sahibi: "gerçekçi" = A tarzında GERÇEK BENZERLİK
   (karikatür yok); Hitler dahil, gamalı haç/kol bandı YOK.
+- G-MODEL PAKETİ (30.11 13:15): oyun deposu `wip/ist2-birlesik` acbae062 — `assets/models/g/<kategori>/` 240 model + katalog.json
+  (durum: onayli/incelenmedi/zayif). Önce çizip sonra 3B (concept-first) çok daha iyi: bundan sonra hep bu yol.
+- G24 AÇILDI (13:20): session_01RAjzxLf7LnzsPPwBXVsTRT → `wip/gmodel24`, v2 şehrinin anıt/kiliseleri yeni modelle
+  (yazı `gorev/prompt_G24_anit.txt`, danışmanın 16 düzeltmesi ekli). Bekçi `gorev/bekle_g24.sh`.
+- Hayvanlar (13 + quadruped rig/yürüme), karakterler (54 + 32), yeniden üretimler (yeniden3) arka planda; deve tarihen doğru
+  (Türkmen deveciler; ağırlık/ikmal tarafında), atlar/öküz/katır eklendi.
