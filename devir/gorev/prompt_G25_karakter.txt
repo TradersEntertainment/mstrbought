@@ -2,7 +2,7 @@
 
 # G25 (Opus): Yeni karakter modelleri oyuna (Person / Soldier / Hikmet "deri" katmanı)
 
-Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` (en son hâli; 0.99.133 adayı). Kendi dalın: `wip/karakter25` (tabandan aç, yalnız buraya gönder). Modeller ayrı dalda gelir: `wip/gkadro-paket` (yalnız `assets/models/g/kadro/` ve `assets/models/g/hayvan/` ekler; ara ara güncellenir, kendi dalına `git merge origin/wip/gkadro-paket` ile al, sonra `godot --headless --import`).
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **5aba7aac1** (0.99.133 adayı; model paketi + 13 hayvan dahil). Kendi dalın: `wip/karakter25` (tabandan aç, yalnız buraya gönder). Modeller ayrı dalda gelir: `wip/gkadro-paket` (= 63dc37f8d: 33 karakter + `asker_yeniceri`; yalnız `assets/models/g/kadro/` ekler; ara ara güncellenir, kendi dalına `git merge origin/wip/gkadro-paket` ile al, sonra `godot --headless --import`).
 
 ## Neden
 Oyun sahibi büyük bir görsel yenileme başlattı: oyunun bütün varlıkları ve İNSANLARI yapay zekâ 3B servisi (Tripo) ile yeniden üretiliyor. Sahibinin kararları: karakterler "A tarzı" (animasyon filmi), tarihî kişiler gerçek yüz ve kıyafetleriyle (karikatür yok). Bugünkü insanlar yordamsal (kapsül/küre parçalardan `CharKit` ile kurulan) bebekler; yeni modeller elle boyanmış, iskeletli ve animasyonlu. Bu görev yeni modelleri oyundaki BÜTÜN insanlara giydirir; bölümlerin davranışı, replikleri, akışı DEĞİŞMEZ.
