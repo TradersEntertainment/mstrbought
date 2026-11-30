@@ -310,3 +310,14 @@ Görsel (görsel programa, G/H/K ile birlikte):
   (`scenes/kum/editor.tscn`; 15 varlık, nokta, tetik, `.kum` v1, F5/F9, geri al 200). Rapor + tam boy kareler kabul.
   Bilinen zayıflar: top arena'nın kutu kundaklı modeli (G-model işi), merdiven yalnız yatık, tepeden sis, ayar adları ham.
   0.99.132'den sonra birleşik dala alınır, tam paket, 0.99.133.
+
+## P. G-MODEL / TRIPO (30 Kasım)
+- Sahibi Tripo API kredisi aldı; anahtar sohbette verildi ("silene kadar kullan"): yalnız satır içi env, dosyaya/kayda yazılmaz,
+  iş bitince sahibine sildirilecek. CLI `tripo-cli` (npm -g), TRIPO_HOME=/root/is/tripo/home.
+- KOTA: sahibi ikinci bir oyun için de aynı hesabı kullanıyor. Bu oyunun payı 30.11 11:03'ten itibaren en çok 18.000 kredi;
+  bakiye 14.500'ün altına inmez (`/root/is/tripo/kota.sh <tahmin>` her toplu işten önce). Başlangıç bakiyesi 32.500.
+- Kararlar: asker yönü A (sinema animasyonu), top 2a, yapılar hemen seri üretim (106 varlık, `/root/is/tripo/seri/`).
+- Boru hattı: yazı/çizim → (karakterde T-poz → 4 görünüş) → H3.1 detailed + smart_low_poly → oyunda `tests/_model/karsilastir.tscn`
+  (Props.model: toon + kontur) ve `tests/_model/animasyon.tscn`. Önemli anıtlar önce 2B çizimle doğrulanır (ilk Ayasofya minareli çıktı).
+- Yeni yeniçeri: silahsız gövde + iskelet v3.0 + 5 animasyon; silahlar ayrı model (BoneAttachment R_Hand). Koşu fazla çömelik.
+- Kareler `kareler/g_model/`. Oyuna bağlama (ölçek, çarpışma, yerleşim) seri üretimden sonra.
