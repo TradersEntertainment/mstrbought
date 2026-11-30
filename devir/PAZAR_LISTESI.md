@@ -314,8 +314,8 @@ Görsel (görsel programa, G/H/K ile birlikte):
 ## P. G-MODEL / TRIPO (30 Kasım)
 - Sahibi Tripo API kredisi aldı; anahtar sohbette verildi ("silene kadar kullan"): yalnız satır içi env, dosyaya/kayda yazılmaz,
   iş bitince sahibine sildirilecek. CLI `tripo-cli` (npm -g), TRIPO_HOME=/root/is/tripo/home.
-- KOTA: sahibi ikinci bir oyun için de aynı hesabı kullanıyor. Bu oyunun payı 30.11 11:03'ten itibaren en çok 18.000 kredi;
-  bakiye 14.500'ün altına inmez (`/root/is/tripo/kota.sh <tahmin>` her toplu işten önce). Başlangıç bakiyesi 32.500.
+- KREDİ: sahibi (30.11): "tasarruf yapma, işini tam yap, diğer oyundan kısarız". Alt sınır yok; kalite önce: önemli parça
+  önce 2B çizimle doğrulanır, gerekirse çok aday, kötü çıkan yeniden. Kredi biterse sahibine söylenir (exit 4'te durulur).
 - Kararlar: asker yönü A (sinema animasyonu), top 2a, yapılar hemen seri üretim (106 varlık, `/root/is/tripo/seri/`).
 - Boru hattı: yazı/çizim → (karakterde T-poz → 4 görünüş) → H3.1 detailed + smart_low_poly → oyunda `tests/_model/karsilastir.tscn`
   (Props.model: toon + kontur) ve `tests/_model/animasyon.tscn`. Önemli anıtlar önce 2B çizimle doğrulanır (ilk Ayasofya minareli çıktı).
