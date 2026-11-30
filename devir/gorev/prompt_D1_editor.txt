@@ -2,7 +2,7 @@
 
 # KUM HAVUZU D1 (Opus): mini editör — düz ovada 15 varlık, adlı nokta, tetik hacmi, `.kum` v1
 
-Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **{TABAN}** (0.99.131 + D0 ölçüm sahnesi). Kendi dalın: `wip/kum_d1` (tabandan aç, yalnız buraya gönder).
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **3f8ae324** (0.99.131 + D0 ölçüm sahnesi). Kendi dalın: `wip/kum_d1` (tabandan aç, yalnız buraya gönder).
 
 ## Neden
 Oyun sahibi bir "kum havuzu" istiyor:
@@ -194,3 +194,94 @@ Her adımın sonunda ayrıştırma ve o ana dek yazılan testler geçer; bozuk a
   - `.git/` içine ve `.gitignore`'a yazma; `git config` ve `git clean` kullanma.
 - **Kayda eklenmeyenler:** Godot'nun ürettiği `.import`/`.translation` yan dosyaları (bu görevde değiştirdiğin dizelerin `.translation`'ı HARİÇ) ve ilgisiz `.uid`'ler kayda girmez. Yeni `.gd` dosyalarının `.uid`'si eklenir.
 - **Disk:** Payı sınırlı; ham kare yığınlarını iş bitince sil.
+
+## DÜZELTMELER (danışman incelemesi, kod okumasıyla; yukarıdakiyle çelişirse BU BÖLÜM geçerli)
+
+**A. Taban ve depo**
+1. D0 tabanda: `wip/ist2-birlesik` = 3f8ae324 (ölçüm sahnesi, `kum_olcum.png` kapağı, envanterler kayıtlı; `creator_check` PASS, 70 kart).
+2. Kapakların `.png.import` dosyaları izleniyor: `kum_editor.png` ve `kum_editor.png.import` kayda girer. PNG eklendikten sonra `--import` yeniden koşulur (`creator_check` `ResourceLoader.exists` kullanır).
+3. **Paket bloğu:** D0 bloğu parça 2'de ve `LIST` korumalı (`run_tests.sh`: `if [ "${LIST:-0}" != "1" ] && { [ -z "${SHARD:-}" ] || [ "$SHARD" = "2" ]; }; then`).
+   - D1 bloğu bu kalıbı aynen kullanır (öneri parça 1) ve parça çıkışından önce durur.
+   - QUICK'te de koşar; blok toplamı 5 dakikanın altında kalmalı.
+4. **Paketin kapsamadıkları:**
+   - `parse_check` yalnız `res://scripts`'i gezer; `tests/_kum/*.gd` hataları orada görünmez. D1 bloğu `SCRIPT ERROR|Parse Error` da arasın.
+   - `sur_sozlesme` ve `sur_oyun_denetim` pakette yok; elle koşulur.
+   - `check_keys.py` yalnız tam yazılmış `"UI_…"` dizgilerini görür; anahtarlar tam adla yazılsın (`tr("UI_KUM_ED_" + x)` değil).
+
+**B. Kurucular (imza ve bağımlılık)**
+5. **Çadır:** `ordugah_cadir.gd:32 mesh(kind)` yalnız BİRİM ölçekli ağ verir; malzeme, ölçek ve çarpışma yok.
+   - Doğru sarmalayıcı: `ekle(host, kind, xf, renk, lod, ad)` (`:641`) + `Basis().scaled(Vector3(sx, 1, sz))`.
+   - Ölçüler `_tur`'un `sx/sz` alanlarında (`:103-128`; büyük 8×5,5, paşa 12×8). Türler: koni, can, catma, buyuk, pasa, otag, kil, barinak; LOD önekleri `orta_`, `uzak_`.
+   - Taban y = 0,1 (`:18`): oba 0,1 m aşağı koyar (`ordugah_oba.gd:195`), otağ +0,06 (`ordugah_otag.gd:42`). Katalog testi en alçak köşeyi ölçüp kayda yazar.
+   - Çarpışmayı sarmalayıcı kurar (örnek `ordugah_yerleske.gd:38 solid_box`). Kumaş gölgelendiricisi köşeyi oynatır: AABB ve karma duran ağdan.
+6. **Evler:** `build_*` tek başına kurulur ama `ev()` onlarca `Props.solid` gövdesi üretir.
+   - Önerilen yol, şehirde görünen pişmiş ağ: `mesh(v, tip, lod)` (`evler.gd:680`) + `shapes(v, tip)` (`:824`). Seçim rapora yazılır.
+   - Disk önbelleği `user://ist_onbellek/ev/`; testte `IST_ONBELLEK=yok` (`sokak.gd:256-264`).
+   - `IstSehir.v2` statik bayrağı pencere yüksekliğini ve önbellek yolunu değiştirir (`evler.gd:503, 718`). Sarmalayıcı bayrağı açıkça kurar ve geri alır (kalıp `surlar.gd:423-425`). Sabit harita v2 olduğu için `true`.
+   - `build_kule_ev` ve `build_kulube` `k`'yi yok sayar: bu kayıtlarda `olcek` kilitli.
+7. **Ağaç:** `catalog_all()` bütün `ist` modüllerini yükler; kullanma.
+   - Doğrudan `BitkiKit.dugum(tur, lod, olcek, kati)` (`scripts/level/bitki_kit.gd:625`) ya da `IstBitki.build_<tur>(host, k, lod)` (`bitki.gd:270-279`).
+   - Tohum etkisiz (ağ türe göre sabit); çeşitlilik `yaw` ve `olcek` ile.
+   - Çarpışma yalnız gövde silindiri.
+8. **Eşya:** `Kit.prop` çarpışma eklemez ve oyunda hiç çağrılmıyor.
+   - Oyunun yolu `Dressing.model("Ad#renk")` → `Kit.prop_parts` (`kit.gd:107`): görünüş aynı, sancak rengi bununla.
+   - Çarpışma `Props.solid_model(inst)` ile (yalnız çağrılır, `Props` değişmez).
+   - `toon` malzeme ilk kurulumdaki `Props.outlines`'a göre önbelleğe alınır.
+9. **At:** tek görsel dil için oyunun binek atı `Horse.new(coat, cloth)` (`scripts/npc/horse.gd:27`, kutu parça yok) kullanılır, `Kit.horse` (FBX) değil.
+   - Karma canlandırma durumunu içermez.
+   - Çarpışmayı sarmalayıcı ekler (ölçü örneği `kit.gd:215-219`).
+10. **Merdiven:** `Ladder.new(height, tilt, color)` (`ladder.gd:16`); gövde `_ready`'de kurulur.
+    - AABB ve simge ağaca eklendikten sonra alınır; hayalet de ağaçta olur.
+    - Maskesi `0xFFFFFFFF` olan `Area3D` taşır; seçim ve çarpışma ölçümünde sayılmaz.
+    - Düz ovada yatık durup üstü boşta kalmasın: kayıtta "bir yüzeye yaslanır" notu ve `egim`/`boy` ayarı. Ovada YERE YATIK konur (havada duran yok).
+11. **Asker:** `Crowd.ottoman/byzantine` yalnız `ArrayMesh` verir.
+    - Sarmalayıcı `MeshInstance3D` + `material_override = Crowd.material()` + gölge kurar.
+    - Çarpışma `place(..., solid=true)` kutusu: 0,5 × min(boy, 1,75) × 0,44.
+    - İlk pişirme ≈ 0,1 sn ve `user://crowd_cache`'e yazar: bütçe ikinci kurulumdan ölçülür.
+    - Karmaya köşe baytları girmez; yalnız kayıt kimliği, yuvarlanmış dönüşüm ve ayarlar.
+12. **Top:** `arena.gd:344` doğru; kopyalanacak görsel yalnız `:349-362` (kundak, iki teker, `Pivot`, namlu, `Muzzle`).
+    - `CannonCrew` kopyalanmaz.
+    - Çarpışmayı sarmalayıcı ekler.
+    - Görsel `Props.box/cyl`: "birebir aynı görünüş" kuralı geçerli, rapora yazılır.
+
+**C. Ova, kamera, menü**
+13. **Ova ve kamera:** Ova `ova.gd`'ye çıkarılırsa şunlar korunur: `Zemin.yore("ordugah", sahne_koku)` (çıkışta geri alınır), `_gunes/_cam/_kok`, "Ova" adı, 900 m levha.
+    - RTS kamerası için ayrı `KumKamera` yazılır; ölçüm sahnesinin kamera koduna dokunulmaz.
+    - Ölçüm `--autotest`'i yeniden koşulur.
+14. **Çıkış ve test kalıbı:**
+    - Ana menü `res://scenes/main.tscn`, `GameState.change_scene` ile.
+    - Editör testi `AUTOTEST PASS chapter=kum_editor` basar ve `get_tree().quit(kod)` ile biter; argümanlar `_arg()` kalıbıyla.
+15. **Menü kartı:** `scene`+`setup` çifti tekil. `sub` boş olamaz, `UI_` ile başlayamaz, `^\d+[a-zA-Z]?$` olamaz. Kart "kum" bölümünde ve en sonda.
+
+**D. Belge, tetik, testler**
+16. **JSON bayt eşitliği:**
+    - Godot `JSON` bütün sayıları `float` okur: `surum` ve `tohum` yazarken `int`'e çevrilir.
+    - Sayılar elle biçimlenir (`"%.3f"`, `-0.000` → `0.000`); anahtar sırası elle yazılır. `JSON.stringify`'a güvenilmez.
+    - `yaw` DERECE saklanır.
+    - Editör bellekte yuvarlanmış değeri tutar; sahne belgeden kurulur.
+17. **Tetik:** `Person` ve `Soldier` `Node3D`'dir; `Area3D.body_entered` onları görmez.
+    - Tetik `persons` ve `soldiers` üyelerini ve "player" grubunu (CharacterBody3D) konumla, fizik karesinde yoklar.
+18. **Hata satırları:** `push_error` testi düşürmez (paket yalnız `SCRIPT ERROR` arar). `KUMREF eksik=ad` `print` ile de basılır ve test bu satırı arar. Kasıtlı hata içeren test kendi PASS/FAIL satırıyla değerlendirilir.
+19. **Genel durumlar:**
+    - `Props.outlines` kalite ayarından gelir; karma malzeme içermez.
+    - `Props.share_meshes`'e dokunulmaz.
+    - `Look` ertelenmiş uygulanır: kare almadan önce en az 2 kare beklenir.
+    - `Unclip.settle` otomatik testte çalışmaz.
+    - GameState otomatik testte `persons` için "havada" denetimi yapar.
+20. **Başsız koşu:** `SubViewport` görüntüsü yoktur.
+    - Simge üretimi `DisplayServer.get_name() == "headless"` iken atlanır; testler simgeye bağlı olmaz.
+    - Hayalet tonu `material_overlay` ile verilir (gölgelendiricili malzemelerde `material_override` görünüşü bozar); pencereli karede doğrulanır.
+21. **Dosya yarışı:** Editör `--autotest` sahibinin `user://kum/deneme.kum` dosyasını ezmez. Ayrı ad (`user://kum/_oto_<pid>.kum`) kullanır, bitince siler.
+
+**E. Kurallar, süre, sıra**
+22. **Kuralların açılımı:**
+    - Eksik çarpışmaları `scripts/kum/` sarmalayıcısı ekler.
+    - Seçim çerçevesi, tetik kutusu ve nokta direği editör yardımcısıdır (oyunda görünmez): KUTU YASAĞI'ndan muaf.
+23. **Süre:** 10–16 saat alt sınırda; ilk içe aktarma okuma sırasında arka planda başlatılır.
+    - Yetişmezse kesilecekler, sırayla:
+      a. dosya listesi yerine yalnız F5/F9;
+      b. tetikte yalnız iki tık;
+      c. sağ panelde yalnız tohum;
+      d. "G" önizlemede sabit bakış.
+    - Çekirdek, üç test ve 15 kayıt KESİLMEZ.
+24. **Sıra:** `KUMKATALOG` testi 2. adıma alınır (ilk 5 varlıkla). Kart, kapakla aynı kayıtta eklenir.
