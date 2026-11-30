@@ -331,3 +331,9 @@ Görsel (görsel programa, G/H/K ile birlikte):
   (yazı `gorev/prompt_G24_anit.txt`, danışmanın 16 düzeltmesi ekli). Bekçi `gorev/bekle_g24.sh`.
 - Hayvanlar (13 + quadruped rig/yürüme), karakterler (54 + 32), yeniden üretimler (yeniden3) arka planda; deve tarihen doğru
   (Türkmen deveciler; ağırlık/ikmal tarafında), atlar/öküz/katır eklendi.
+- 30.11 14:50 UTC: kredi 19.340 kaldı (~15.650 harcandı). Kadro çizimleri 46/54 (biz_muhafiz, ceneviz_tuccar, deniz 429 →
+  kadro.sh uc_b aşaması önce eksik çizimi yeniden dener, yoksa atlar). Hayvanlar 8/13 hazır (at_sipahi, at_sultan, at_yuk,
+  katir, manda, deve, esek iyi; okuz fotogerçekçi + iç içe boynuz → hayvan2.sh "okuz2" yeniden). Oyun içi yürüyüş
+  kareleri `tests/_model/animasyon.gd kam=hayvan` (assets/models/g/hayvan/*.glb, kayıtsız). yeniden3: 13/16 iyi;
+  böğürtlen/yaban gülü 3B topak → oyunda kart (alfa) olacak; 3 parça (okuz boyunduruğu, saray kapısı, barut odası →
+  "storage chamber" diye yeniden yazıldı, içerik politikası) `yeniden3/tekrar.sh`.
