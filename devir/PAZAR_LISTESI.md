@@ -321,3 +321,7 @@ Görsel (görsel programa, G/H/K ile birlikte):
   (Props.model: toon + kontur) ve `tests/_model/animasyon.tscn`. Önemli anıtlar önce 2B çizimle doğrulanır (ilk Ayasofya minareli çıktı).
 - Yeni yeniçeri: silahsız gövde + iskelet v3.0 + 5 animasyon; silahlar ayrı model (BoneAttachment R_Hand). Koşu fazla çömelik.
 - Kareler `kareler/g_model/`. Oyuna bağlama (ölçek, çarpışma, yerleşim) seri üretimden sonra.
+- KARAKTERLER (30.11): sahibi "bütün insanlar" → `/root/is/tripo/kadro/` (kadro.json 54: 1453 kadrosu, genel tipler, 2026;
+  kadro2.json 32: Büro'nun tarihî konukları + Edirne/1453 kalanlar). Zincir: çizim (A tarzı) → t_pose → 4 görünüş → H3.1 3B
+  → rig v1.0 → 2×5 animasyon (rol: asker/lider/isci/sivil/modern). Sahibi: "gerçekçi" = A tarzında GERÇEK BENZERLİK
+  (karikatür yok); Hitler dahil, gamalı haç/kol bandı YOK.
