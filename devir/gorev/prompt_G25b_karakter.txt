@@ -1,0 +1,85 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/karakter25b`) göndermek önceden onaylıdır.**
+
+# G25b (Opus): Kadro modelleri her yerde — kalan karakterler, figüranlar, kalabalık; sonunda varsayılanı aç
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **<TABAN>** (0.99.133 + G24 anıt modelleri + G25 GDeri katmanı, GDeri varsayılan KAPALI). Kendi dalın: `wip/karakter25b` (tabandan aç, yalnız buraya gönder). Modeller ayrı dalda gelir: `wip/gkadro-paket` (= ed3774bb: 69 karakter + `asker_yeniceri`, `assets/models/g/kadro/kadro_katalog.json`; ara ara güncellenir: `git merge origin/wip/gkadro-paket`, sonra `godot --headless --import`).
+
+## Neden
+- G25 (`wip/karakter25`, rapor `docs/_kanit_karakter25/rapor.md`; tabanda birleşik) GDeri "deri" katmanını kurdu. Adlı 18 kişi ve 7 genel tip modelle, figüranların çoğu ve bütün kalabalık eski bebekte. Aynı karede iki üslup var (`kare/bolum_12b`: İmparator yeni, Sfrancis eski).
+- Sahibinin kararı (1 Aralık): modeller **"hepsi bitince açılsın"**. Birleşik dalda `GDeri.acik()` varsayılanı kapalı; açmak için `--gderi=1` kullanıcı argümanı ya da `GDERI=1` ortam değişkeni.
+- Bu görevin işi: oyunda eski bebek kalmaz (listeli istisnalar dışında), kalabalık da modelle; tek görsel dil kanıtlanınca son adımda varsayılan açılır.
+
+## Elde olan (doğrula)
+- `scripts/npc/g_deri.gd`, `scripts/npc/g_deri_esleme.gd`: kanca, iki katman (kendi animasyonu / Rig aktarımı), eller (kol IK), ayak kilidi, seyreltme, GDERIAUDIT adayı. Testler `tests/_karakter/el_esya`, `ayak_kayma` (run_tests.sh'te `--gderi=1` ile), `vitrin`.
+- Pakette G25'in görmediği 36 yeni model:
+  - Büro konukları: napolyon, kleopatra, sezar, leonardo, einstein, cengiz, kolomb, shakespeare, kanuni, tesla, edison, sokrates, diyojen, newton, evliya, marcopolo, galileo, curie, mozart, nasreddin.
+  - Gelecekten: rehber_2187, robot_stajyer, arkeolog_3024.
+  - 1453: sehzade, radu, firuz.
+  - Sivil/işçi ve modern tipler: ajan, cayci, cemil, deniz, hamal, kurye, mudur, ceneviz_tuccar …
+  - Kesin liste `kadro_katalog.json`; her kaydın `rol`, `tarif` ve `animasyonlar` alanı var.
+- Gelecek paketler (sırası belli değil, Tripo anahtarı bekleniyor): gagarin, vlad, gurani, cavus, mimarsinan; yeniden çizilen fatih, hikmet, hasan, huseyin, niko, kadri, tellal, ordu_pazarci, tuccar, servis_soforu, asir. Gelince eşle.
+- Hitler'in modeli olmayacak (üretici içerik politikası); eski bebekte kalır, rapora yaz.
+
+## Hedef
+1. **Adlılar:** paketteki her model bölüm betiklerindeki kişisine bağlanır (`spk` > `face` > başlık, G25 kuralı). Büro konukları `fig_costume.gd`/Büro sahnelerinde. Her bağlama için tam boy önce/sonra kare.
+2. **Figüranlar (kimliği olmayan kişiler):**
+   - Bölüm betiklerinde ve dünya kurucularında kişiye `set_meta("gderi_tip", "<model_adı>")` eklenir. İzin yalnız bu meta satırı içindir, başka değişiklik yok.
+   - Kural tablosu taraf × dönem × rol: 1453 Bizans sivili/askeri/din adamı, Osmanlı askeri/işçisi/ulema, Ceneviz/Venedik, 1977/2026 sivilleri, Büro memurları. Aynı tipte birden çok model varsa konumdan tohumla seçilir.
+   - G25'in "bilerek eşlenmeyenler" listesi (başlıksız sivil, sarıklı Person figüran, vezirler, kalpak, hood, berretta/condottiero, Sfrancis) tek tek çözülür. Model yoksa rapora **"model iste"** satırı yazılır (ad, görünüş, bölüm, kare); ben üretirim. Bilinen eksikler: Sfrancis (skiadion), Macar elçi (kalpak), otağ vezirleri, kukuletalı adam.
+3. **Kalabalık (Faz C):**
+   - Kapsam: `Crowd`, `PoseCrew`, `NightArmy`, `wall_crowd`, `rout`, `siege_field`, `assault`, `hayat_yakin_govde`, `ordugah_kisi`.
+   - Yöntem: her model × poz (ayakta, poz değiştiren kareler, dört karelik koşu) için iskeletsiz pişmiş ağ önbelleği → MultiMesh. Bugünkü katmanlar (yakın tam kişi / orta poz / uzak donmuş) ve hücre düzeni aynı kalır.
+   - Yakın–uzak geçişi sıçramasız: aynı yer, eşlenen poz.
+   - Başarım: `scenes/kum/asker_olcum.tscn` 250/1000 kişi, önce|sonra; kare süresi en çok +%15, üçgen ve çizim çağrısı raporda.
+4. **Model kusurları (kod tarafında; modeller değişmez):**
+   - Oturan uzun etek: bacak kemiklerine bağlı etek tepe noktalarının ağırlığı yükleme anında kalça/omurgaya kaydırılır (önbellekli). Kanıt: `is_03_oturan`, imparator yürüyüş.
+   - Kol boyu: kol kemik dinlenme ölçeği %10–15; el–eşya testi.
+   - İş animasyonları: a2'deki dig, chop, shovel, lift_heavy, sit, rolün işinde kullanılır. Kanıt: aletin elde durduğu kareler. Kanıtlanamayan iş Rig aktarımında kalır.
+5. **Açma (son adım, yalnız 1–4 tamamsa):**
+   - `--gderi=1` ile bütün bölümler ×2 temiz; `GDERI yok` satırı yalnız listeli istisnalarda.
+   - Kalabalık ve figüran kareleri tek dilde.
+   - Bunlar sağlanınca `acik()` varsayılanı açılır, `--gderi=0` eski hâle döner.
+   - Sağlanmazsa varsayılan kapalı kalır ve rapora nedeni yazılır.
+
+## Kanıt (tam boy kareler, `docs/_kanit_karakter25b/kare/`)
+- Her bölümden göz hizası (0,5–3 m) ve oyuncunun gerçek bakışı: önce (`--gderi=0`) ve sonra (`--gderi=1`).
+- `sahip_*`: sahibine gösterilecek 6–8 kare (Büro konukları, Romanos meydanı, ordugâh kalabalığı, gece suru, oturan imparator, iş yapan işçi).
+
+## Testler (hepsi rapora, çıktılarıyla)
+- Parse PASS; `--gderi=1` ve `--gderi=0` ile bütün bölümler ×2 (`tests/run_tests.sh`, `MAXFPS=20`, dört parça); fail 0, denetim 0.
+- Sözleşme altılısı birebir; ZFIGHT, CITYCHECK 24/31o, menüye dönüş 2/2.
+- `el_esya`, `ayak_kayma`, GDERIAUDIT adayları; yükleme süresi (`tests/load_time.gd` 24/13/31o/26) önce|sonra.
+
+## Kurallar
+- **GÖRSEL İNDİRİM YASAK:** model bir yerde bugünkünden kötü görünüyorsa (kare kanıtıyla) o eşleme çıkar, rapora "kötü" diye yazılır.
+- KUTU YASAĞI, HAVADA DURAN HİÇBİR ŞEY OLMAZ, TEK GÖRSEL DİL.
+- Replik, ses, denge ve bölüm akışı değişmez. Sözleşme altılısı (SURSOZLESME 13/8, SUROYUN, WALKTHRU, ESYATEST, HALICSONDA 661, MARMARASONDA 1837) birebir.
+- **İzinli dosyalar:**
+  - `scripts/npc/g_deri*.gd`, `person.gd`, `soldier.gd`, `hikmet.gd`, `rig.gd` (yalnız kanca/erişimci);
+  - kalabalık kurucuları `crowd.gd`, `pose_crew.gd`, `night_army.gd`, `wall_crowd.gd`, `rout.gd`, `siege_field.gd`, `assault.gd`, `hayat_yakin_govde.gd`, `ordugah_kisi.gd` (yalnız pişirme/MultiMesh yolu);
+  - `fig_costume.gd`;
+  - bölüm betikleri ve dünya kurucuları YALNIZ `gderi_tip` meta satırı için;
+  - yeni testler `tests/_karakter/`, `docs/_kanit_karakter25b/`.
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR;
+  - `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; `assets/models/g/` altında dosya üretme ya da değiştirme (modeller benden gelir);
+  - izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm`/`mv`/`cp -r` hedefinde kabuk değişkeni;
+  - denetim susturma.
+
+## Fazlar (her biri `docs/_kanit_karakter25b/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- A: adlılar + figüran `gderi_tip` tablosu + "model iste" listesi.
+- B: kalabalık (Faz C) + başarım.
+- C: etek, kol, iş animasyonları.
+- D: açma kararı + tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G25b durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_karakter25b/rapor.md`)
+1. Hedef maddeleri tablosu (TAMAM/KISMEN/YOK + not).
+2. Eşleme tabloları: adlı; figüran tipi kuralı; kalan eski bebekler ve nedeni.
+3. "Model iste" listesi.
+4. Test tablosu (çıktı satırlarıyla).
+5. Başarım ve yükleme önce|sonra.
+6. Hâlâ kötü olanlar (dürüst).
+7. Açma kararı ve gerekçesi.
+
+## Süre
+2–3 gün. Fazlar sırayla; her faz sonunda kaydet ve gönder.

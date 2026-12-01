@@ -1,5 +1,17 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 02:45 UTC (en güncel):**
+> - **0.99.133 CI #351 düştü:** 36b VISAUDIT overlap, geri çekilmede köprüdeki savunucu sıraya karşı yürüyordu. Düzeltme 542b600fc; sonda `$S/t36c.sh`/`t36e.sh`, 80 koşu, denetim 0.
+> - **Yeniden yayın:** main 9ef44dd6 (`wip/0.99.133`, release-mirrors `#` satırıyla tetik). CI bekçisi `$S/bekle_ci.sh`.
+> - **G24 ve G25 BİTTİ**, birleşik dala alındı (ecf8a8c7, 01af35db). GDeri yayında varsayılan KAPALI (155e2b52; sahibinin kararı: "hepsi bitince açılsın"). Kadro paketi ed3774bb (70 model) birleşik dalda (03ca7963).
+> - **Sıradaki:**
+>   - içe aktarma, hedefli koşular, tam paket `tam134` → 0.99.134 (G24 anıt modelleri; GDeri kapalı);
+>   - G25b görevi (`gorev/prompt_G25b_karakter.txt`): Fable okur, DÜZELTMELER, sonra açılır.
+> - **Tripo:** anahtar kap yeniden başlayınca kayboldu. Sahibi ortamın Network secrets'ına ekleyecek (host `openapi.tripo3d.ai`, `Authorization: Bearer`). `kadro.sh` yer tutucu anahtarla vekile bırakır.
+>   - Bekleyenler: gagarin, vlad, gurani, cavus, mimarsinan (yeni çizim); onaylı 11 (fatih, hikmet, hasan, huseyin, niko, kadri, tellal, ordu_pazarci, tuccar, servis_soforu, asir); G24'ün kötü 5'i (Bukoleon, Tekfur, Lykos köprüsü, Polyeuktos, Aya İrini bazilika); G25'in "model iste" listesi (Sfrancis, Macar elçi, vezirler).
+>   - Hitler: Tripo adıyla reddediyor, filtre dolanılmıyor; eski bebek kalır.
+> - **Bilinen aday:** 26/26o `VISAUDIT_ADAY float Horse/Canli_at` (gedik rampası, 0,6–0,8 m), 0.99.131'den beri var.
+
 > **DURUM 23 Kasım 11:40 UTC:** A, B ve C yapıldı. **0.99.125 yayında** (main 88ed3d3c, site 0578246; CI Release #339
 > başarılı, indirmeler yüklendi). Birleşik dal `wip/ist2-birlesik` = f1f007c5. Tam paket 456/456 PASS, menüye dönüş 2/2; tek denetim satırı
 > (17'de Müfide'nin yolu) düzeltildi, hedefli 13 koşuda temiz. Henüz eski surda: 31o (yeni surun ardında şehir yok; E
