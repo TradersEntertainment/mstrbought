@@ -1,5 +1,17 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 15:05 UTC:**
+> - **Makine 14:28'de gerçekten yeniden başladı.** Tripo işçileri öldü ve kaldıkları yerden yeniden başlatıldı (ev2, duzelt26b, sur3 1, kadro5, kadro6 ×2). Bekçiler: `bekle_g27.sh`, `bekle_uretim.sh`.
+> - **Paket dalı** `wip/gkadro-paket` fe6c1257: 95 parmaklı karakter (yeni: Tolga'nın üç kıyafeti, parmak denetimi 3/3), 71 eşya (esya3/4/5 dahil). `nakil_tum.py` çok dizinli; `paketle_kadro.py` kadro4/5/5b/6'yı yalnız a2 + r3 bitince alıyor.
+> - **sehzade2 ve azap2 yeniden üretiliyor** (`kadro5b.json`). İlkleri `_ret_*` dizinlerinde; 3B'de başlık yine Noel Baba şapkası gibi çıkmıştı. Yeni istem: ponpon, kürk, beyaz kenar yok; Mehmed'de beyaz sarık.
+> - **G26b yazısı** `gorev/prompt_G26b_mekan.txt` + `gorev/G26b_duzeltmeler.md` (Fable 34 madde). Kararlarım:
+>   - sur kiti ayrı görev G26c; yuvarlak `otag3`; toplar oyun boyunda;
+>   - Büro'da etkileşimli eşya prosedürel kalabilir;
+>   - kimlikler: `anit_sutun` = `konstantin_sutun`; `sergios` dilimli kubbe tarihe uygun.
+> - **Mekân paketi:** `/root/is/mekan_paket/paketle_mekan2.py` + `dal.sh`. Taban `wip/mekan26`; kayıtlar `katalog.json`'da (`gercek`, `ref`, `doygunluk`). Modeller bitince → `wip/gmekan-paket` → G26b açılır.
+> - **Üretimde:** `duzelt26c` (otag3, beton direk), `doku26` (8 iç mekân dokusu).
+> - **Kredi** 6.965 (14:45).
+
 > **DURUM 1 Aralık 13:35 UTC:**
 > - **G25b BİTTİ ve birleşti** (birleşik 211a72872): G25b + parmaklı paket (9697ba51) + Ayarlar "Yeni karakter modelleri (deneme)" (varsayılan kapalı) + bekleyen adlıların eşlemesi + 12b Sfrancis. Parse PASS; hızlı testler (12b, 9, 3, 14, 6) GDERI=0/1 PASS.
 > - **G25b görsel denetimi** (Fable, 96 kare; `gorev/G25b_gorsel_denetim.md`) kabul DEĞİL: gerilmiş kol, gömülen diz, kalkandan geçen el, Noel Baba şapkalı çocuk, yetişkin boyda 12 yaşındaki Mehmed, bebek ve model karışık sahneler. Anahtar düzeltmeden açılmaz → 0.99.135 yarın akşam.
