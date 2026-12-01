@@ -416,3 +416,10 @@ KARAR 1, 3, 4, 5 ve 9 yazıya işlenmeden başlatılmamalı. Bunlar işlenirse k
 - **Denetim:** `tests/_model/parmak_denetim.tscn`, iki el yumruk, üç açı; 86/86 PASS. Taban karşılaştırması için kareler `docs/_kanit_aa27/` altına alınabilir.
 - **Eşya kataloğu** `assets/models/g/esya/esya_katalog.json`: 47 eşya + `silah_kilic` (15. yy kilij, balçaklı) + `silah_kilic_kin` (kın). Modeller `assets/models/g/silah/`. Her kayıtta `kalibrasyon: null`; doldurmak senin işin.
 - **Dokular:** `assets/models/g` dokuları yayında kayıplı WebP 0,9 olarak içe aktarılır (iş akışı adımı; 0.99.134'te paket 2 GB sınırını aşıyordu). Yeni eklenen modelin `.import`'u kayıpsız gelse de yayında düzelir; yerelde de aynı ayarı kullan (`compress/mode=1`, `lossy_quality=0.9`, `detect_3d/compress_to=0`).
+
+## EK NOT (1 Aralık 12:30; G28 ile sınır, en son söz)
+- **Çanta eşyaları (`Items.build`) G28'in.** Anahtar açıkken `Items.build` Tripo modelini döndürecek ve köke `esya_tur` metası (katalog adı) yazacak. NPC elinde (`Rig.hold_item`: `chapter4/6/12/24o`, `handover.gd`, `interlude_edirne.gd`) sen yalnız kavrarsın: bu eşyaya ikinci bir model TAKMA; `esya_tur` metası varsa kalibrasyonu ondan bulursun. `Items.build` gövdesine yine dokunma.
+- **`cannon_crew.gd` G28'in**; senin olan yalnız `_crew_tool` satırları (tayfanın aletleri `Items.attach_tool` yolundan).
+- **Kayık küreği:** `esya_kurek` kayık küreği değil, bel küreğidir. Kayık küreği `esya_kayik_kuregi` adıyla pakete gelecek; `oar_grip.gd` (sende) onu kullanır. Gelmediyse kürek bugünkü gibi kalır.
+- **Ayarlar anahtarı tabanda:** Ayarlar → "Yeni karakter modelleri (deneme)" (ayar `gderi`, varsayılan kapalı). `acik()` önce `GDERI` ortam değişkenine ve `--gderi=` argümanına, yoksa ayara bakar. Testlerde `GDERI=0|1` aynen geçerli.
+- **Pakete yeni gelecekler** (tümü parmaklı ya da kalibrasyonsuz eşya): `tolga_fessiz`, `tolga_pijama`, `tolga_kaftan` ve 24 yeni eşya. Bunların NPC tarafı (ör. bir NPC'nin elindeki fotoğraf makinesi, `chapter17.gd:1335`) senin kavrama tablona girer.
