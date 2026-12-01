@@ -407,3 +407,12 @@ KARAR 1, 3, 4, 5 ve 9 yazıya işlenmeden başlatılmamalı. Bunlar işlenirse k
     - `tools/model/glb.py`, `parmak_nakil.py`, `profil2.py` (yollar düzeltilmiş, numpy ister);
     - kanıt kareleri `docs/_ajan/gorev/G27_kanit/`.
     Pilotun sağ ele sabit yerleri ve kendi ölçeği GDeri'ye taşınırken DÜZELTME 4–6'ya göre genelleştirilir. Faz A'nın ilk işi sol el ve en az 5 farklı gövdede (zırhlı, etekli, çocuk, kadın, işçi) eksen doğrulamasıdır.
+
+## PAKET NOTU (1 Aralık 07:10; `wip/gkadro-paket` 78f99aa5, en son söz)
+- 86 kadro modeli (yeniçeri dahil) parmaklı. Kemik sayısı 83: eski 41 + 40 parmak (`L_|R_` + `Thumb|Index|Middle|Ring|Pinky` + `1..4`; 4 ağırlıksız uç) + 2 ağırlıksız **avuç ortası** kemiği `L_Avuc`/`R_Avuc` (v3 bileği ile orta parmak kökünün ortası, v3 bilek yönelimi; ebeveyn `L_Hand`/`R_Hand`).
+- **Avuç kemiğini kullan.** Bazı modellerde (ör. Fatih: geniş yenli kaftan) v1 `R_Hand` bileği yenin içinde, gerçek elin gerisinde kalıyor. Kavrama, IK hedefi ve denetim avuç ortasını `R_Avuc`'tan alır, v1 bileğinden değil. Parmak yönü bilekten değil parmak zincirinden (`Middle1 → Middle4`) hesaplanır (`tests/_model/parmak_pilot.gd` ve `parmak_denetim.gd` düzeltildi).
+- **Katalogdaki `parmak` alanı** (`kadro_katalog.json`): `{"nakil", "sag_kose", "sol_kose", "sag", "sol"}`. `sag`/`sol` false olan elde parmak pozu UYGULANMAZ; el bugünkü gibi kalır. Şu an yalnız **Halil**, iki el: kürk yen kapakları yüzünden otomatik iskelet parmakları bileğin gerisine koyuyor; üç deneme ve yeni model aynı sonucu verdi.
+- **Fatih:** modelin parmakları ikişer kaynaşık, el ayrıntısı düşük; kavrama kısmen görünür. Yakın planda kötüyse rapora "model iste" (Fatih el).
+- **Denetim:** `tests/_model/parmak_denetim.tscn`, iki el yumruk, üç açı; 86/86 PASS. Taban karşılaştırması için kareler `docs/_kanit_aa27/` altına alınabilir.
+- **Eşya kataloğu** `assets/models/g/esya/esya_katalog.json`: 47 eşya + `silah_kilic` (15. yy kilij, balçaklı) + `silah_kilic_kin` (kın). Modeller `assets/models/g/silah/`. Her kayıtta `kalibrasyon: null`; doldurmak senin işin.
+- **Dokular:** `assets/models/g` dokuları yayında kayıplı WebP 0,9 olarak içe aktarılır (iş akışı adımı; 0.99.134'te paket 2 GB sınırını aşıyordu). Yeni eklenen modelin `.import`'u kayıpsız gelse de yayında düzelir; yerelde de aynı ayarı kullan (`compress/mode=1`, `lossy_quality=0.9`, `detect_3d/compress_to=0`).
