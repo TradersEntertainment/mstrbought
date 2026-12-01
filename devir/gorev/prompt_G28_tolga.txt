@@ -1,0 +1,97 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/tolga28`) göndermek önceden onaylıdır.**
+
+# G28 (Opus): Tolga'nın birinci şahıs kolları, eşyaları, top doldurma ve mini oyunlar gerçek modellerle
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **<TABAN28>** (G27'nin `wip/aa27` dalında "Faz A: TAMAM" kaydı: parmaklar, rahat el, kalibrasyon aracı ve tablosu). Kendi dalın: `wip/tolga28` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`).
+
+## Neden
+- Sahibinin isteği (1 Aralık): "Tolga'nın eşyaları, top doldurma oyunları vs, oralarda hep gerçek görüntü gibi olsun istiyorum; her şey artık Tripo sayesinde."
+- Bugün oyuncunun gördüğü her şey ilkel parçalardan:
+  - Birinci şahıs el `HandRig` (`scripts/player/hand_rig.gd`): kutu avuç, kapsül parmaklar, eşyaya göre elle yazılmış tutuş tablosu (`GRIPS`). Sol el `free_rig` aynısı (`player.gd:1641`).
+  - `Items.build(id)` (`scripts/level/items.gd:88`): garajın 10 eşyası (telefon, çakmak, kitap, leblebi, powerbank, bant, termos, selfie çubuğu, kolonya, küp) ve cepteki 3 eşya (yedek fes, misafir izni, tezkire) `Props` kutu ve silindirleri. `bureau_camera`, `camera_print`, `open_book` da öyle.
+  - Telsiz-Kumanda (`player.gd:1800` `_build_hand`), Nihat'ın kimlik kartı (`show_badge`) ve tarayıcısı (`_build_scanner`).
+  - Top doldurma (`scripts/combat/cannon_crew.gd`): barut, tapa ve gülle `_item_mesh` (`:970`) silindir ve küre; harbi `_rammer_mesh` (`:986`) iki silindir; malzeme yığınları `_spawn_supply` (`:993`).
+  - Oyuncunun üçüncü şahıs modeli (`_me_person`, `player.gd:2039`: ayna, fotoğraf kipi) ve yalnız gölge atan gövde (`scripts/player/shadow_body.gd`: 14 kemikli ~450 üçgen) prosedürel.
+  - Oyuncunun kılıcı `Blades.kilij/spathion` (`duel.gd:868,879,1442,1449`).
+
+## Girdiler (benden, paket dalı `wip/gkadro-paket`; başlarken `git fetch`, son hâlini birleştir; izlenmeyen `.uid` çakışırsa yalnız çakışan yerel `.uid`'leri sil)
+- Kadro (parmaklı, 83 kemik): `tolga`, `hikmet`, `nihat` ve Tolga'nın üç kıyafeti `tolga_fessiz`, `tolga_pijama`, `tolga_kaftan` (yüzü Tolga'nın çiziminden, aynı adam). `kadro_katalog.json`'daki `parmak` bayraklarına bak.
+- Eşya (`assets/models/g/esya/`, `esya_katalog.json`): garaj ve cep eşyalarının hepsi (`esya_telefon`, `esya_cakmak`, `esya_kitap`, `esya_leblebi`, `esya_powerbank`, `esya_koli_bandi`, `esya_termos`, `esya_selfie_cubugu`, `esya_kolonya`, `esya_zaman_kupu`, `esya_yedek_fes`, `esya_misafir_karti`, `esya_tezkire`), top doldurma (`esya_barut_torbasi`, `esya_tapa`, `esya_gulle`, `esya_harbi`, `esya_barut_kepcesi`, `esya_fitil_cubugu`, `esya_mesale`, `esya_fitilli_tufek`), ayrıca `esya_telsiz_kumanda`, `esya_fotograf_makinesi`, `esya_ok`, `esya_nisan_hedefi`, `esya_kazan`, `esya_mangala`, `esya_mangala_tasi`, `esya_kayik_kuregi`, `esya_kova`, `esya_sepet`, `esya_mektup`, `esya_kartvizit`, `esya_fener`, `esya_el_feneri`.
+- Silah (`assets/models/g/silah/`): `silah_kilic` (balçaklı kilij), `silah_kilic_kin`, `silah_spathion`, `silah_yay`, `silah_sadak`, kalkanlar.
+- Seri (`assets/models/g/seri/`): `sahi_top`, `barut_fici`, `fici`, `gulle_yigini`.
+- G27'den: kalibrasyon aracı ve tablosu (kabza merkezi, uzun eksen, uç yönü, gerçek boy, kabza yarıçapı), kıvırma ekseni, başparmak IK, iki el kavrama.
+
+## Hedef
+1. **Birinci şahıs kollar (en önemli).**
+   - El ve kol, oynanan karakterin kendi Tripo modelinden gelir: Tolga (o anki kıyafeti: fesli, fessiz, pijama, kaftan), Hikmet, Nihat. Kol ve kollukta doku, kıyafetle aynı; avuç ve parmaklar gerçek.
+   - Model yalnız kol ve el olarak çizilir (gövde, baş ve bacaklar birinci şahısta görünmez; ağırlığı kol kemiklerinde olan köşeler; kesik kenar kamera görüşünde kalmaz).
+   - `HandRig`'in arayüzü (`pose`, `press`, `curl`, `attach`, `restyle`) ve kamera yerleşimi (`_hand_base`) aynı kalır; çağıranlar değişmez. İçi yeni kollara bağlanır. Sol el (`free_rig`, tutunma ve taşıma) aynısı.
+   - Her eşyanın tutuşu G27'nin kalibrasyonu ve kavramasıyla: parmaklar eşyayı sarar, başparmak IK, eşya avuçta oturur (iç içe yok, havada yok). Basma (`press`: çakmak, telefon, deklanşör) başparmak ya da işaret parmağıyla.
+   - Yürüme, koşu, zıplama, tırmanma ve taşıma sırasında kol salınımı bugünkü his kuralıyla (`hareket_his.gd`, `carry.gd`).
+2. **Eşyalar gerçek modelle.**
+   - `Items.build(id)` aynı kimliklerle Tripo modelini döndürür (ölçek ve eksen kalibrasyondan). `hit_size`, `name_key`, `comment_key`, `CHAPTER_HOLD` aynı.
+   - Eşyadaki yazılar (Büro makinesindeki "Z-0", "ZAMAN BÜROSU"; tezkire, misafir izni) bugünkü `Props.label` yazılarıyla modelin yüzeyine oturtulur. Tripo modelinde yazı yok.
+   - Açılan kitap (`open_book`, `flip_pages`) ve baskı (`camera_print`): model kapağın dokusu ve rengiyle uyumlu; sayfa çevirme aynı kalır.
+   - Telsiz-Kumanda `esya_telsiz_kumanda`; Büro makinesi `esya_fotograf_makinesi`.
+3. **Top doldurma (mini oyunların en önemlisi).**
+   - Barut torbası, tapa, gülle, harbi, barut kepçesi, fitil çubuğu ve meşale gerçek modelle. Gülle iki elle ve ağır taşınır (bugünkü `speed_mult` 0,6). Harbi iki elle, sıkıştırma vuruşlarında eller sapta kayar.
+   - Malzeme yığınları: barut fıçısı, gülle yığını, tapa sepeti modelle; yere oturur.
+   - Top modeli (`sahi_top` ya da bölümün topu) bölümde prosedürelse ve oranı tutuyorsa modelle (namlu ağzı, falya, kundak bugünkü noktalarda kalır). Tutmuyorsa rapora "model iste".
+   - NPC top mürettebatının aletleri G27'nin işi (`_crew_tool` → `Items.attach_tool`); sen yalnız oyuncunun elindekiler ve sahnedeki malzemeler.
+   - `GunDrill` arayüzü, adımlar, denge ve süreler aynı.
+4. **Öteki mini oyunlar ve el işleri:**
+   - Okçuluk (`minigame_archery.gd`, Hasan'la): yay `silah_yay` sol elde, ok `esya_ok` sağ elde, hedef `esya_nisan_hedefi`, sadak.
+   - Kadri'nin kazanı: `esya_kazan`. Mangala (Konstantinos'la): `esya_mangala` tahtası + `esya_mangala_tasi` taşları (MultiMesh), taşlar çukurlara oturur.
+   - Kayık küreği (Bölüm 17, `row_meter`): `esya_kayik_kuregi` iki elde. Pazarlık: şarap fıçısı `fici`.
+   - Fitilli tüfek (Bölüm 20): `esya_fitilli_tufek` nişanda omuzda, iki elle.
+   - Taşıma (`Carry`): kova, sepet, fener, mektup modelle.
+5. **Oyuncunun kılıcı:** `Blades.kilij/spathion` oyuncu için `silah_kilic`/`silah_spathion` modeli, gerçek boy, G27 kavramasıyla. Düello vuruşları, isabet ve çarpışma kutuları aynı.
+6. **Oyuncunun üçüncü şahıs modeli ve gölgesi:**
+   - `_me_person` (ayna, fotoğraf kipi, oyuncunun kendini gördüğü ara sahneler): kıyafete göre Tripo modeli (fesli, fessiz, pijama, kaftan; Hikmet, Nihat).
+   - `ShadowBody`: aynı modeli yalnız gölge atacak biçimde kullan (kollar eldeki eşyaya uzansın). Kare maliyeti bugünkünden belirgin büyükse eskisi kalır ve rapora ölçüm yazılır.
+7. **Anahtar:** hepsi aynı ayarın arkasında: `GDeri.acik()` (Ayarlar → "Yeni karakter modelleri (deneme)"). Kapalıyken bugünkü yol bit bit aynı. Varsayılanı açma; bu karar benim.
+
+## Dışında
+- NPC'lerin elleri, eşyaları ve dövüşü G27'nin. Dokunma: `scripts/npc/`, `Items.attach_tool/tool_model/_tool_pose/_two_hands/_grip2_point`, `Soldier`, `Assault`, `WaveRunner`, `Duelist`, `Melee`.
+- Surlar, mekânlar ve şehir evleri G26b/G29'un. Dokunma: `scripts/world/`, `level/` dünya kurucuları, `gmodel*.gd`, `gorsel_dil.gd`.
+- `assets/models/g/` altında üretim ya da değişiklik yok; modeller benden gelir ("model iste" satırı).
+- Replik, ses, müzik, denge ve bölüm akışı değişmez.
+
+## Kanıt (tam boy kareler, `docs/_kanit_tolga28/kare/`)
+- Her eşya: oyuncunun gerçek bakışı (1920×1080), dinlenme ve kullanma anı; önce/sonra aynı karede.
+- Top doldurma: her adım (barut, tapa, gülle, sıkıştırma, nişan, ateş), iki bölümde.
+- Her mini oyun: oyunun anı + birinci şahıs el.
+- Ayna ve fotoğraf kipi: dört Tolga kıyafeti, Hikmet, Nihat. Gölge: güneşte yürürken ve eşya tutarken.
+- `sahip_*`: sahibine gösterilecek 10 kare.
+
+## Testler (hepsi rapora, çıktılarıyla)
+- Parse PASS.
+- Bütün bölümler ×2, iki kipte (`GDERI=0` ve `GDERI=1`): `tests/run_tests.sh`, `MAXFPS=20`, dört parça. Fail 0, denetim 0 (eldeki eşya denetimleri, `VISAUDIT`, `KAVRAMAAUDIT` dahil).
+- Top doldurma bölümleri (17o, 18b, 20o, 28o, 32o, 33o, 34o, arena) bütün çeşitleriyle ×2, iki kipte. Mini oyun bölümleri ×2.
+- Başarım: birinci şahıs kol derisi + gölge modelinin kare maliyeti önce|sonra; yükleme süresi; YUKLEMEAUDIT_KESIN 0.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL.
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR;
+  - `main`'e ya da başka dala gönderim;
+  - görev dışı dosya düzenleme;
+  - izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri;
+  - denetim susturma.
+
+## Fazlar (her biri `docs/_kanit_tolga28/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- A: birinci şahıs kollar (bütün kıyafetler) + garaj ve cep eşyaları + Telsiz-Kumanda + Büro makinesi + kitap.
+- B: top doldurma + fitilli tüfek + oyuncunun kılıcı.
+- C: mini oyunlar (okçuluk, kazan, mangala, kürek, pazarlık) + taşıma eşyaları.
+- D: ayna, fotoğraf kipi, gölge + tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G28 durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_tolga28/rapor.md`)
+1. Hedef tablosu.
+2. Eşya → model → tutuş tablosu (kare).
+3. Testler.
+4. Başarım ve yükleme.
+5. Hâlâ kötü olanlar.
+6. "Model iste" ve "animasyon iste" listeleri.
+
+## Süre
+2–3 gün.

@@ -1,5 +1,20 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 11:50 UTC:**
+> - **Sahibinin sorusu:** "Bütün oyun ne zaman Tripo modelleriyle olur?" Verilen tahmin:
+>   - 0.99.135 bu akşam ya da yarın sabah: karakterler (deneme anahtarı) + surlar, ordugâh, iç mekânlar;
+>   - ~5 Aralık: G27 (eller, kavrama, dövüş) + G26b (sur renkleri);
+>   - ~9 Aralık: G28 (Tolga, top doldurma, mini oyunlar); yeni modeller varsayılan açık;
+>   - ~14–16 Aralık: şehir evleri (G29), deniz surları, Blakherna, Galata, gemiler.
+> - **G25b ve G26 son testlerde** (11:00 oturum özeti). Bekçiler `bekle_g25b.sh`, `bekle_g26.sh`.
+> - **Tripo üretimleri (arka plan):**
+>   - Ev kiti, 32 model (1453 soluk paleti, `IstEvler` tip ve ölçüleri): `/root/is/tripo/ev2/` (liste_yap.py, yap.sh × 2 işçi; bekçi `bekle_ev2.sh`).
+>   - Ek eşyalar, 8 adet: telsiz-kumanda, Büro makinesi, ok, nişan hedefi, kazan, mangala + taşı, kayık küreği. Yer: `/root/is/tripo/esya3/`.
+>   - Tolga'nın üç kıyafeti `tolga_fessiz`, `tolga_pijama`, `tolga_kaftan`: Tolga'nın çiziminden image-to-image (yüz aynı), sonra uc_b ve rig3. Betik `kadro/tolga_varyant.sh`, liste `kadro4.json`.
+>   - Hepsi bitince: `paketle_kadro.py`'ye kadro4 eklenir → nakil → esya3 → paket dalı.
+> - **G28 taslağı** `gorev/prompt_G28_tolga.txt` (Tolga'nın kolları, eşyaları, top doldurma, mini oyunlar, ayna ve gölge modeli). Fable okuyor.
+>   - Taban: G27 "Faz A: TAMAM" kaydı (kalibrasyon aracı ondan gelir). G27 ile paralel koşar; dosya sınırı yazıda.
+
 > **08:15 UTC: 0.99.134 YAYINDA** (CI #354 başarılı; açık depoda v0.99.134, `guncelleme.json` 0.99.134; exe 1,49 GB, macOS zip 1,42 GB).
 
 > **DURUM 1 Aralık 07:10 UTC:**
