@@ -1,6 +1,19 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
-> **DURUM 1 Aralık 06:00 UTC (en güncel):**
+> **DURUM 1 Aralık 07:10 UTC (en güncel):**
+> - **0.99.134 CI #353 düştü:** testler geçti, ama macOS zip'i (iki işlemcili ikili + 1,72 GB paket) GitHub'ın dosya başı 2 GB sınırını aştı. Paketin dökümü: seslendirme 990 MB, G-model dokuları 425 MB (kayıpsız), müzik 112 MB.
+>   - Düzeltme (birleşik 4d2180daa): `assets/models/g` dokuları kayıplı WebP 0,9 (425 → 88 MB; PSNR 43–51 dB, `tests/_model/doku_kiyas.tscn`). Yayın iş akışına aynı düzeltmeyi yapan adım eklendi.
+>   - Yeniden yayın: main 8f90c7bb (release-mirrors `#` satırı), CI #354 koşuyor (bekçi `bekle_ci.sh`).
+> - **Parmaklı kadro paketi** `wip/gkadro-paket` 78f99aa5:
+>   - 86 model, 83 kemik: 41 + 40 parmak + 2 avuç ortası (`L_/R_Avuc`). Denetim 86/86 (`tests/_model/parmak_denetim.tscn`).
+>   - Katalogda el başına geçerlilik var. Halil parmaksız: kürk yen kapakları otomatik iskeleti bozuyor; 3 deneme + yeni model aynı sonuç. Fatih'in parmakları ikişer kaynaşık (zayıf el).
+>   - Pakette ayrıca 47 eşya (`esya_katalog.json`), `silah_kilic` (balçaklı 15. yy kilij), `silah_kilic_kin`.
+>   - Araç ve betikler: `/root/is/parmak/paket_tum.sh` (paketle → nakil → kılıç), `nakil_tum.py`, `silah_ekle.py`, `/root/is/tripo/arac/paket_dal2.sh`.
+> - **G27 yazısı hazır** (`gorev/prompt_G27_aa.txt`: Fable 28 düzeltme + 16 karar + paket notu). G25b BİTTİ deyince G25b birleştirilir, taban sabitlenir, G27 açılır (`wip/aa27`).
+> - **G26** Faz 0 TAMAM (154 model ölçüldü; GModel kabuk/koy/coklu altyapısı). Bekçi `bekle_g26.sh`.
+> - Gürani tamam (yeniden çizimle). Kredi 16.575 (07:05).
+
+> **DURUM 1 Aralık 06:00 UTC:**
 > - **0.99.134 yayında** (tam paket temiz: 458 PASS, fail 0, denetim 0, menüye dönüş 2/2). main 7b720dc6 (`wip/0.99.134`), birleşik 161ed4232, site 5cc87d1. CI #353 koşuyor (bekçi `bekle_ci.sh`).
 > - **G26 AÇILDI** (surlar ve mekânlar): session_01RAjzxKwjgVXXwBWVwdRq2k → `wip/mekan26`, taban 023dfbc42. Yazı `docs/_ajan/gorev/G26_mekan.md` (Fable 25 düzeltme + 17 karar). Faz sırası 0, B, C, A, D. Bekçi `$S/bekle_g26.sh`.
 > - **Sur kiti yeniden üretildi** (doğru oranlar): `sur_dis_sur_dilim2`, `sur_ic_kule_kare2`, `sur_dis_kule2`, `sur_mazgal_sirasi2`, `sur_sur_merdiveni2`, `sur_gedik_etek`. G24'ün 5 kötü anıtı da yeniden üretildi: `bukoleon2`, `tekfur2`, `kopru2`, `polyeuktos2`, `aya_irini2`. Paket dalı `wip/gsur-paket` 5ec9d207; G26 sur fazında alır. Kareler `kareler/aa/sur_kiti_anit_sayfa.jpg`.
