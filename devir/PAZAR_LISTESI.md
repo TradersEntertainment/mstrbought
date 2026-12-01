@@ -1,5 +1,23 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 22:20 UTC — 0.99.135 GÖNDERİLDİ:**
+> - **Dallar ve CI:**
+>   - main e9835bb01 (`docs/_*` hariç, parent 8f90c7bb9) ve `wip/0.99.135`.
+>   - Birleşik `wip/ist2-birlesik` 7f9ddbd45.
+>   - Site notu 38b1397.
+>   - CI Release #355 koşuyor; bekçi `bekle_yayin.sh 0.99.135`.
+> - **İçerik:**
+>   - Ayarlar → Yeni karakter modelleri (deneme), varsayılan kapalı.
+>   - G27'nin bütün kayıtları (b1f2ee20c'ye dek: kucak ve çimdik tutuşu dahil).
+>   - Benim dinlenme yönü, kol erimi ve sivil eni düzeltmelerim.
+>   - CITYCHECK örneklemesi sağlamlaştırıldı.
+> - **Testler:**
+>   - tam135: 458 PASS, denetim 0, menüye dönüş 2/2. Tek düşüş CITYCHECK 31o (tesadüfi örnekleme); düzeltildi, 3/3.
+>   - G27 sonrası GDERI=1 12 bölüm ve GDERI=0 4 bölüm temiz.
+> - **Boyut:** yeni ikili ~280 MB; macOS zip 1.359 MB → ~1,65 GB (sınır 2 GB). CI sonrası `ls` ile doğrula.
+> - **G27 hâlâ çalışıyor** ("Faz 0: TAMAM" yok); bekçi `bekle_g27.sh`. Yeni kayıtları `yerel/aa27fix` / birleşiğe birleştirilir.
+> - **G26b:** kendi tam koşusunda; bekçi `bekle_g26b.sh`.
+
 > **DURUM 1 Aralık 20:05 UTC:**
 > - **G27 boşta** (18:09'dan beri kayıt yok; "Faz 0: TAMAM" yazmadı). İşini yerel `yerel/aa27fix` dalında birleşikle birleştirdim
 >   ve G27 denetiminin kusurlarını düzelttim. Yedek: `wip/aa27fix` a6bfde0ba.
