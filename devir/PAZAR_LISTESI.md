@@ -1,5 +1,21 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 17:40 UTC:**
+> - **Mekân paketi** `wip/gmekan-paket` 8c9327d7: 52 model + 8 doku.
+>   - `otag3` ikinci üretim: ilkinde beyaz üçgen perde vardı; v2'de alem ve kapı doğru.
+>   - Tek şüpheli `kis_agaci_3` (kar fazla).
+> - **Ders (QA'ya):** `esya_kare` stüdyosunda `Look.apply_env` parıltısı açık zeminde ince parçaları beyaza boğuyordu.
+>   - Direkleri bozuk sanıp yeniden ürettirdim (~150 kredi boşa); doku rengini örnekleyince yanılgı çıktı.
+>   - Stüdyo düzeltildi (bb45ebcce). Bundan sonra şüphede önce dokuyu örnekle.
+> - **G26b açıldı:** session_01RAjzxKpcob4p2DAEmCzmfa → `wip/mekan26b`; bekçi `bekle_g26b.sh`.
+>   - Açılırken okuduğu yazıda direkler "reddedildi, prosedürel" diyordu; düzeltme sonradan birleşik dala (bb45ebcce) girdi.
+>   - Teslimde: direkler prosedürelse mekan2 modelleriyle değiştir.
+> - **G27 Faz 0 denetimi** `gorev/G27_faz0_denetim.md` (birleşikte de var). G27'ye mesaj gitmiyor (bulut oturumu listede yok).
+>   - Faz 0 birleşince düzeltmeleri ben yaparım: meşale yönü, sipahi el kalkanı, kılıç yönü, mızrakçı kolu, saf aralığı, ince siviller.
+>   - Sonra 0.99.135.
+> - **Karakter paketi** (`paket_ve_dal.sh`): kadro 116 bitti, parmak nakli sürüyor.
+> - **Kredi 855.**
+
 > **DURUM 1 Aralık 16:45 UTC:**
 > - **Tripo üretimi bitti (16:23):**
 >   - mekân: ev2 32, duzelt26b 25, sur3 17, duzelt26c 2 (otag3, beton direk);
