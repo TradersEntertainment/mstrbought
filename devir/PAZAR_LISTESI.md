@@ -11,6 +11,10 @@
 >   - Bekleyenler: gagarin, vlad, gurani, cavus, mimarsinan (yeni çizim); onaylı 11 (fatih, hikmet, hasan, huseyin, niko, kadri, tellal, ordu_pazarci, tuccar, servis_soforu, asir); G24'ün kötü 5'i (Bukoleon, Tekfur, Lykos köprüsü, Polyeuktos, Aya İrini bazilika); G25'in "model iste" listesi (Sfrancis, Macar elçi, vezirler).
 >   - Hitler: Tripo adıyla reddediyor, filtre dolanılmıyor; eski bebek kalır.
 > - **Bilinen aday:** 26/26o `VISAUDIT_ADAY float Horse/Canli_at` (gedik rampası, 0,6–0,8 m), 0.99.131'den beri var.
+> - **02:55 UTC:**
+>   - Birleşik dal 1d8c5f75d. Hedefli koşu 12/12 PASS, denetim 0 (`$S/d134.sh`); ayak_kayma 60 FPS'de 3/3 hata 0, 20 FPS'de 5 hata (test yalnız 60 FPS ile koşar).
+>   - Tam paket `tam134` (bekçi `bekle_bitti.sh`) temizse 0.99.134.
+>   - **G25b AÇILDI:** session_01RAjzxJZrmNdUxc2P66ZUZD → `wip/karakter25b`. Yazı `docs/_ajan/gorev/G25b_karakter.md` (25 düzeltme + K1–K9). Bekçi `$S/bekle_g25b.sh`.
 
 > **DURUM 23 Kasım 11:40 UTC:** A, B ve C yapıldı. **0.99.125 yayında** (main 88ed3d3c, site 0578246; CI Release #339
 > başarılı, indirmeler yüklendi). Birleşik dal `wip/ist2-birlesik` = f1f007c5. Tam paket 456/456 PASS, menüye dönüş 2/2; tek denetim satırı
