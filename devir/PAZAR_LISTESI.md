@@ -1,5 +1,21 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 06:00 UTC (en güncel):**
+> - **0.99.134 yayında** (tam paket temiz: 458 PASS, fail 0, denetim 0, menüye dönüş 2/2). main 7b720dc6 (`wip/0.99.134`), birleşik 161ed4232, site 5cc87d1. CI #353 koşuyor (bekçi `bekle_ci.sh`).
+> - **G26 AÇILDI** (surlar ve mekânlar): session_01RAjzxKwjgVXXwBWVwdRq2k → `wip/mekan26`, taban 023dfbc42. Yazı `docs/_ajan/gorev/G26_mekan.md` (Fable 25 düzeltme + 17 karar). Faz sırası 0, B, C, A, D. Bekçi `$S/bekle_g26.sh`.
+> - **Sur kiti yeniden üretildi** (doğru oranlar): `sur_dis_sur_dilim2`, `sur_ic_kule_kare2`, `sur_dis_kule2`, `sur_mazgal_sirasi2`, `sur_sur_merdiveni2`, `sur_gedik_etek`. G24'ün 5 kötü anıtı da yeniden üretildi: `bukoleon2`, `tekfur2`, `kopru2`, `polyeuktos2`, `aya_irini2`. Paket dalı `wip/gsur-paket` 5ec9d207; G26 sur fazında alır. Kareler `kareler/aa/sur_kiti_anit_sayfa.jpg`.
+> - **47 eşya üretildi** (Tolga'nın eşyaları, top doldurma parçaları, aletler). Motor kareleri `kareler/aa/esya_47_sayfa.jpg`. Dört eşya yeniden üretiliyor: fitilli tüfek (tabanca gibi kısaydı), harbi (kısa), gülle (süslüydü), fitil çubuğu (ucu yanlış).
+> - **Parmaklı el pilotu BAŞARILI** (`tests/_model/parmak_pilot.*`, araçlar `/root/is/parmak/arac/`):
+>   - Aynı Tripo modelinden v3.0 mixamo iskelet (65 kemik) üretilir; ağ v1.0 iskeletiyle birebir aynı.
+>   - `parmak_nakil.py` 40 parmak kemiğini ve parmak ağırlıklarını oyundaki v1.0 GLB'ye taşır. 41 kemik, adlar ve animasyonlar aynen kalır; G25'in işi bozulmaz.
+>   - Otomatik kıvırma ekseni, silah kalibrasyonu (gerçek boy, kabza, eksenler) ve başparmak IK ile İmparator spathion'u gerçekçi kavrıyor, yürürken de. Kareler `kareler/aa/parmak_*.jpg`.
+> - **Tripo işleri sürüyor:**
+>   - `kadro/rig3.sh`, 2 işçi: 84 karakter + yeniçeri v3.0 iskelet (karakter başına 25 kredi). Bitince `/root/is/parmak/nakil_tum.py` (önce `paketle_kadro.py`) → `paket_dal.sh` (eşyalar da) → `wip/gkadro-paket`.
+>   - Gürani: T-poz filtresine takılmıştı, yeniden çiziliyor.
+> - **G27 yazısı** (`gorev/prompt_G27_aa.txt`: parmaklar, kavrama, dövüş, NPC eşyaları) Fable'da. G25b bitince düzeltmelerle açılır (taban: G25b birleşik).
+> - **Sonra G28:** Tolga'nın birinci şahıs eli, eşyaları ve mini oyunlar gerçek modellerle. Yardımcı sayısı 2'yi geçmez.
+> - **Kredi:** 21.190 (05:10).
+
 > **DURUM 1 Aralık 02:45 UTC (en güncel):**
 > - **0.99.133 CI #351 düştü:** 36b VISAUDIT overlap, geri çekilmede köprüdeki savunucu sıraya karşı yürüyordu. Düzeltme 542b600fc; sonda `$S/t36c.sh`/`t36e.sh`, 80 koşu, denetim 0.
 > - **Yeniden yayın:** main 9ef44dd6 (`wip/0.99.133`, release-mirrors `#` satırıyla tetik). CI bekçisi `$S/bekle_ci.sh`.

@@ -1,0 +1,115 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/aa27`) göndermek önceden onaylıdır.**
+
+# G27 (Opus): AA karakter: parmaklar, eşya kavrama, dövüş, eşyaların gerçek modelleri (NPC'ler)
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **<TABAN>** (G25b birleşik + bu görev yazısı). Kendi dalın: `wip/aa27` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`).
+
+## Neden
+- Sahibinin isteği (1 Aralık): "Hepsinin eline eşyaları tam oturuyor mu dikkat et, mükemmel odaklan; oyun içinde sırıtmasınlar… savaşma sahnelerinde yeteri kadar eklemleri olsun; tam bir AA çalışma bekliyorum."
+- Bugün karakter derisi (GDeri, G25/G25b; `scripts/npc/g_deri*.gd`) Tripo v1.0 iskeleti kullanıyor: 41 kemik, parmak yok. El tek parça bir eldiven; eşya elin önünde ya da üstünde duruyor, parmaklar sarmıyor.
+- Silah modelleri (`assets/models/g/silah/`, 8 adet) oyunda kullanılmıyor. Yeni eşya modelleri (`assets/models/g/esya/`, 51 adet) yeni geldi.
+
+## Benim pilotum (çalışıyor; tam boy kareler `docs/_ajan/gorev/G27_kanit/`)
+1. **Parmak nakli** (`tools/model/parmak_nakil.py`):
+   - Her karakterin aynı Tripo modelinden bir de v3.0 mixamo iskeleti (65 kemik, parmaklı) ürettim. İki iskeletin ağı birebir aynı: köşe sırası ve indeks aynı, ölçek farkı %0,2.
+   - Nakil v3.0'dan 40 parmak kemiğini ve parmak bölgesinin ağırlıklarını oyundaki v1.0 GLB'ye taşır. Öbür 41 kemik, adları, öteki ağırlıklar ve bütün animasyonlar (a1 + a2) aynen kalır.
+   - Yeni kemik adları: `L_`/`R_` + `Thumb|Index|Middle|Ring|Pinky` + `1..4`. 1–3 eklemlerdir (1 kök), 4 uçtur (ağırlıksız, IK ucu). Ebeveyn `L_Hand`/`R_Hand`.
+   - Bu yüzden GDeri'nin kemik adları ve animasyonları değişmez; yalnız parmaklar eklenir.
+2. **Otomatik kıvırma ekseni** (`tests/_model/parmak_pilot.gd`, `_kivirma_hazirla`):
+   - Her eklemde dünya ekseni = parmak yönü × avuç normali. Pozitif açı parmağı avuca doğru büker. Eksen kemiğin dinlenme uzayına çevrilir.
+   - Tripo kemiklerinin yerel eksenleri parmaktan parmağa farklı. Sabit bir eksen kullanma; pilotta denendi, işaret parmağı yana büküldü.
+   - Avuç normali T-pozda aşağı. Boğum hattı serçeden işarete; parmak yönü bilekten orta parmak köküne.
+3. **Silah kalibrasyonu ve yerleşim** (`_silah_yerlestir`):
+   - Kalibrasyon: kabza merkezi (eşyanın kendi uzayında), uzun eksen ve uç yönü, en ekseni, gerçek boy (m), kabza yarıçapı.
+   - Yerleşim: kabza avuç ortasına konur, avuç normali yönünde (avuç kalınlığı + r) kadar. Uzun eksen boğum hattına (serçeden işarete), en ekseni parmak yönüne hizalanır.
+   - Tripo modelleri en uzun kenarı 1 birim gelir; gerçek boy kalibrasyondan gelir. Spathion 0,9 m; pilottan önce 1,8 m çıkıyordu.
+4. **Kavrama ve başparmak IK** (`_kavra`, `_bas_ik`):
+   - Dört parmak: kök, orta ve uç eklem açıları ~65/85/45° (1,7 cm yarıçaplı kabza).
+   - Başparmak: CCD ile, uç kabzanın altından dolanır (kalan ≤ 0,2 mm).
+   - Sonuç (kareler): İmparator spathion'u dinlenmede ve yürürken gerçekçi kavrıyor; dört parmak deri sargıyı sarıyor, topuz ve balçak yerinde.
+5. **Araçlar:**
+   - `tests/_model/parmak_tani.tscn`: iskelet ölçüsü, el ve parmak eksenleri, silah kutuları.
+   - `tools/model/profil2.py`: eşyanın uzun ekseni boyunca dilim genişlikleri; kabza, balçak ve namlu bulmak için.
+   - `tests/_model/esya_kare.tscn`: eşya stüdyo kareleri.
+
+## Girdiler (benden, paket dalı `wip/gkadro-paket`)
+- Faz A'ya başlarken `git fetch origin wip/gkadro-paket`, son hâlini birleştir. İzlenmeyen `.uid` çakışırsa yalnız çakışan yerel `.uid`'leri sil.
+- Kadro: `assets/models/g/kadro/*.glb`, ~85 karakter (yeniçeri dahil), hepsi parmaklı; `kadro_katalog.json`.
+- Eşya: `assets/models/g/esya/*.glb`, 51 adet; `esya_katalog.json` (ad, istem, üçgen, kutu). Kalibrasyon yok; senin işin.
+- Silah: `assets/models/g/silah/*.glb`, 8 adet, zaten tabanda.
+- Paket gecikirse pilot modeli (`docs/_ajan/gorev/G27_kanit/imparator_parmakli.glb`) ve var olan modellerle başla.
+
+## Hedef
+1. **Parmaklar GDeri'de.**
+   - **Rahat el:** boşta parmaklar hafif kıvrık (kök 15–25°, orta 20–30°, uç 10–15°, başparmak hafif içe). Her karede animasyonun üstüne uygulanır; yalnız yakın LOD'da ve görünürken.
+   - **Kalabalık:** pişmiş ve uzak katmanda parmak güncellemesi yok (G25b `g_deri_pisir.gd`); bütçe korunur.
+   - **Animasyon:** Tripo animasyonları parmak kemiğine dokunmaz. Gerekirse animasyona göre jest (selam, işaret) eklenir.
+2. **Kavrama sistemi** (yeni dosya, ör. `scripts/npc/kavrama.gd` + kalibrasyon tablosu `scripts/npc/esya_tutus.gd` ya da JSON).
+   - **Tutuş türleri:**
+     - güç (silindir; açılar kabza yarıçapına göre): kılıç, yatağan, balta, çekiç, satır, bıçak, kazma, kürek, süpürge, meşale, harbi, tokmak;
+     - iki el (ikinci el IK ile sapın üstünde, doğal aralıkta): mızrak, teber, harbi, barut kepçesi, fitilli tüfek, kürek, kazma, kalas;
+     - kanca: kova, fener, kandil, sepet kulpu;
+     - çimdik: mektup, kartvizit, tezkire, misafir kartı, telefon;
+     - düz: kitap, kalkan iç kayışı (kalkan sol önkol + el);
+     - kucak: çuval, barut torbası, gülle, çömlek (iki el yanlardan).
+   - **Kalibrasyon** her eşya ve silah için: gerçek boy (m), kabza noktası, uzun eksen ve uç yönü, en ekseni, kabza yarıçapı, tutuş türü, ikinci el noktası. Her satır kareyle doğrulanır (pilot `el` kareleri kalıbı: üst, avuç, ön, uç).
+   - **Denetim** (yeni sonda/denetim, `^KAVRAMAAUDIT `), her karede:
+     - kabza ile avuç ortası arası ≤ 1,5 cm;
+     - parmak uçlarının kabza yüzeyine uzaklığı ≤ 1 cm;
+     - eşya elden kopmaz, havada durmaz, ele ya da gövdeye gömülmez.
+     - Denetim satırı sayılır; susturulmaz.
+3. **Eşyaların gerçek modeli (NPC'ler).**
+   - Kapsam: G25b'nin `_kok_esyasi_ele`, `_dirsek_esyasi_ele`, `EL_ESYA`; Rig aletleri (`Items.attach_tool`, `tool_model`, `_tool_pose`, `_two_hands`, `_grip2_point`); askerlerin silahları (`Soldier`, `Assault`, `WaveRunner`, `Duelist`, `Melee`).
+   - Model katmanı açıkken (`--gderi=1`) `silah_*` ve `esya_*` modelleri gelir, parmaklar sarar. Prosedürel alet ya da silah yalnız modeli olmayan şey için kalır.
+   - Eski bebek (GDeri yok) yolu bit bit aynı kalır.
+4. **Dövüş.**
+   - Dövüş sahnelerinde (20, 22, 26, 26o, 0, 30, 31o, 36b, 43o, 10h, 8y, 13, 24) model askerler silahlarını kavrayarak dövüşür.
+   - Vuruş, kalkan, düşüş ve yaralanma pozlarında el ile silah doğru durur; düşen askerin silahı elden düşer ya da elde kalır, havada kalmaz.
+   - **Eklem kalitesi:** dirsek, omuz, kalça ve diz büyük açılarda deri çökmez, kol ve bacak incelmez (kareyle). Gerekirse ağırlık düzeltmesi, GDeri'nin etek kalıbıyla; çalışma anında ve önbellekli.
+   - **Animasyonlar:** Tripo v1.0 dövüş animasyonları (slash, hurt, hit_to_body_01, fall, flee_01) ve oyunun Rig dövüş pozları. Eksik olan için rapora "animasyon iste" satırı (kim, ne, hangi sahne); onları ben üretirim.
+5. **Kanıt "aynı karede":** model askerler surların ve mekânların önünde (G26 ayrı çalışıyor). Oyuncunun gerçek bakışından da kare alınır.
+
+## Dışında
+- Oyuncu (Tolga) birinci şahıs eli, Tolga'nın eşyaları ve mini oyunlar ayrı görev (G28). Dokunma: `scripts/player/`, `Items.build` ve oyuncu yolu, mini oyun sahneleri.
+- Surlar ve mekânlar G26'nın (`wip/mekan26`, çalışıyor). Dokunma: `scripts/world/`, `level/` dünya kurucuları, `gmodel*.gd`, `gorsel_dil.gd`.
+- `assets/models/g/` altında üretim ya da değişiklik yok; modeller benden gelir.
+
+## Kanıt (tam boy kareler, `docs/_kanit_aa27/kare/`)
+- Her tutuş türü × en az 2 karakter: yakın plan (el, dört açı) + tam boy; dinlenme, yürüyüş, koşu, iş/dövüş anı.
+- Dövüş sahnelerinden en az 8 kare: oyuncunun gerçek bakışı + yakın.
+- Önce/sonra: G25b hâli (parmaksız) ile senin hâlin aynı karede.
+- `sahip_*`: sahibine gösterilecek 8 kare.
+
+## Testler (hepsi rapora, çıktılarıyla)
+- Parse PASS.
+- Bütün bölümler ×2, iki kipte: varsayılan (GDeri kapalı) ve `--gderi=1`. `tests/run_tests.sh`, `MAXFPS=20`, dört parça. Fail 0, denetim 0 (`KAVRAMAAUDIT` dahil).
+- G25 ve G25b testleri (el_esya, ayak_kayma, GDERISAYIM vb.) PASS.
+- Yükleme süresi ve başarım önce|sonra: yakın 30 kişilik sahne, parmak güncellemesinin kare maliyeti. YUKLEMEAUDIT_KESIN 0.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL.
+- Replik, ses, denge ve bölüm akışı değişmez.
+- GDeri varsayılanını açma; bu karar benim.
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR;
+  - `main`'e ya da başka dala gönderim;
+  - görev dışı dosya düzenleme;
+  - izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni;
+  - denetim susturma.
+
+## Fazlar (her biri `docs/_kanit_aa27/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- A: parmaklar + rahat el + kalibrasyon aracı ve tablosu (8 silah + 51 eşya) + güç ve iki el kavrama (askerler, kareler).
+- B: dövüş sahneleri (silah, kalkan, düşüş) + eklem kalitesi.
+- C: NPC eşyaları (işçiler, satıcılar, Büro konukları, aletler) + kanca, çimdik, düz ve kucak tutuşları.
+- D: tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G27 durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_aa27/rapor.md`)
+1. Hedef tablosu.
+2. Kalibrasyon tablosu (eşya → tutuş, kare).
+3. Testler.
+4. Başarım ve yükleme.
+5. Hâlâ kötü olanlar.
+6. "Model iste" ve "animasyon iste" listeleri.
+
+## Süre
+2–3 gün.
