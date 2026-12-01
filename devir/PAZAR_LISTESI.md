@@ -13,7 +13,7 @@
 > - **G27 Faz 0 denetimi** `gorev/G27_faz0_denetim.md` (birleşikte de var). G27'ye mesaj gitmiyor (bulut oturumu listede yok).
 >   - Faz 0 birleşince düzeltmeleri ben yaparım: meşale yönü, sipahi el kalkanı, kılıç yönü, mızrakçı kolu, saf aralığı, ince siviller.
 >   - Sonra 0.99.135.
-> - **Karakter paketi** (`paket_ve_dal.sh`): kadro 116 bitti, parmak nakli sürüyor.
+> - **Karakter paketi** `wip/gkadro-paket` d56a2754: 116 karakter, 73 eşya. Yeni 21'in parmak denetimi 21/21 PASS; çizim | 3B sayfaları sadık (`kareler/uretim/kadro5*`, `kadro6_*`). sehzade2 beyaz sarık; azap2'nin kırmızı külahı fese benziyor (küçük not).
 > - **Kredi 855.**
 
 > **DURUM 1 Aralık 16:45 UTC:**
