@@ -1,5 +1,19 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 12:30 UTC — G26 BİTTİ ama görünüş kabul DEĞİL (sahibi otağı yakaladı):**
+> - Sahibi: "burası olmamış… küçük bir çadırı büyütmüş gibi, bu tarz şeyleri fark etmiyor musun". Kareleri yeniden inceledim. Kusurlar:
+>   - otağ: büyütülmüş süs çadırı, kapı kara boşluk, kumaş değil ahşap;
+>   - sancaklar: dev, kaskatı, kemik gibi okunan işaret;
+>   - taşlar pembe;
+>   - Tekfur: Rönesans sarayı, kulelere giriyor;
+>   - 34o: iki oyuncak fırın, uzakta kutu binalar, pembe ağaçlar;
+>   - otağ içi ve arşiv: düz renk oda içine dokulu modeller (iki üslup), masa kutu, harita masası kırık.
+> - **Karar:** G26 0.99.135'e girmez. G26b: düzeltmeler + iç mekânların tam dokulu yeniden kurulması + sur kitinin tek dilde yeniden döşenmesi.
+> - **Yeni üretimler:**
+>   - `/root/is/tripo/duzelt26/`: otag2, sancak2, tekfur3, urban_firin, urban_kalip, tas_grubu_gri.
+>   - `/root/is/tripo/sur3/`: iç ve dış sur dilimi, dış kule (geçitli), iç kule (yan kapılı), Romanos kapısı, deniz suru (dilim, iki kule, kapı), Blakherna, Galata, gülle yığını, düz halı, karsız Edirne kapısı, at kazığı.
+> - **Süreç dersi:** her yardımcı karesi tam boy + kontrol listesi (ölçek, kara boşluk, iki üslup, kutu, havada, tarih, renk, tekrar, boşluk) + Fable görsel denetimi. G26'nın 88 karesi Fable'da.
+
 > **DURUM 1 Aralık 11:50 UTC:**
 > - **Sahibinin sorusu:** "Bütün oyun ne zaman Tripo modelleriyle olur?" Verilen tahmin:
 >   - 0.99.135 bu akşam ya da yarın sabah: karakterler (deneme anahtarı) + surlar, ordugâh, iç mekânlar;
