@@ -2,7 +2,29 @@
 
 # G27 (Opus): AA karakter: parmaklar, eşya kavrama, dövüş, eşyaların gerçek modelleri (NPC'ler)
 
-Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **<TABAN>** (G25b birleşik + bu görev yazısı). Kendi dalın: `wip/aa27` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`).
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik`'in şimdiki ucu (399a5a088: G25b + parmaklı paket + ayar anahtarı; üstünde bu görev yazısının kaydı). Kendi dalın: `wip/aa27` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`).
+
+## FAZ 0 — ÖNCE BU (1 Aralık 13:30, en son söz): G25b görsel denetim düzeltmeleri
+Sahibi bir ordugâh karesinde büyütülmüş bir çadırı yakaladı. G25b'nin 96 karesini danışmana tam boy denetlettim; yargı: "bu hâliyle deneme anahtarı arkasında bile sahibine açılmamalı". Liste: `docs/_ajan/gorev/G25b_gorsel_denetim.md` (kareler `docs/_kanit_karakter25b/kare/`). Anahtar (Ayarlar → "Yeni karakter modelleri (deneme)") sahibine sen Faz 0'ı bitirince açılacak (0.99.135); bu yüzden Faz 0 her şeyden önce gelir.
+- Düzeltilecek (listedeki 1–14 ve küçük kusurlar; kendi alanındaki her şey):
+  - gerilmiş kol (çekiç animasyonu kemik ölçeği); baş gövdeye göçmesi; diz çökme ve oturmada toprağa gömülme (kök yüksekliği);
+  - kalkanın içinden geçen kol; T-poz okçu (yay çekme pozu ya da havuzdan çıkar); oturan pelerin ve etek; yatma pozunda havadaki kollar;
+  - eşyaların ele bağlanması: kalkan, yay, kılıç, kürek, bayrak (Büro rehberinin bayrağı dik), elma, kitap, tüy kalem, meşale; zırhlının sırtındaki kendi kalkanı varken elindeki eski bebek kalkanı kaldırılır;
+  - Bölüm 17 Edirne'de havada asılı kahverengi kare;
+  - **sahne başına ya hep ya hiç**: bir sahnede modeli olmayan adlı bir konuşan varsa o sahnenin kişileri eski kalır, ya da herkes model olur. Bilerek eski kalan Hitler bu kuralı Büro'da tetiklemez (Büro konukları ayrı tutulur);
+  - gece sahnelerinde modellere dolgu ışığı (kara siluet olmasın);
+  - kalabalıkta renk ve yüz çeşidi (yeniçeri kaftan tonları);
+  - kontur kalınlığı eşit; Büro konuklarına dinlenme pozu (A-poz değil); yırtık ağ (Sokrates) ve yanmış el ve ten dokuları (gen, cle) için ya düzelt ya "model iste".
+- Benden gelecek modeller (paket dalı `wip/gkadro-paket`, parmaklı; gelince eşle, gelmezse o kişi eski kalır):
+  - `sehzade2` (12 yaşında Mehmed, çocuk oranlı, sivri ve kürklü başlık YOK; çocuk boyu ~0,8);
+  - `azap2` (yetişkin, gerçekçi; eski `azap` çizgi film çocuğu gibiydi);
+  - `rehber_2187b` (pembe saçlı rehber; eski model kimlik değiştirmişti);
+  - `osm_cocuk` (Osmanlı çocuğu, börklü; 31o'daki "Noel Baba şapkalı" çocuk yerine);
+  - ilk dalga 17 kişi: `galata_balikci`, `galata_sarapci`, `galata_noter`, `galata_ikiz`, `latin_kaptan_c`, `latin_kaptan_v`, `latin_halk_1`, `latin_halk_2`, `biz_saray_1`, `biz_saray_2`, `buro_riza`, `buro_cemal`, `buro_sabri`, `buro_hatice`, `buro_nuran`, `osm_ulema`, `vezir2`;
+  - Tolga'nın kıyafetleri `tolga_fessiz`, `tolga_pijama`, `tolga_kaftan` (G28 kullanır; sen yalnız eşleme kancasını bozma).
+- Kanıt: sahip_4–sahip_8 ve denetimdeki her kusurlu karenin önce/sonra hâli yeniden çekilir (`docs/_kanit_aa27/kare/faz0/`). Kareleri bitirince kendin kontrol listesiyle denetle: ölçek, kara boşluk, iki üslup, gömülme ve havada, eşya elde mi, tarih, renk, tekrar.
+- Testler: `GDERI=0` ve `GDERI=1` tam paket (dört parça), `el_esya`, `ayak_kayma`. Faz 0 bitince durum.md'ye `## Faz 0: TAMAM` yaz, kaydet ve gönder; ben birleştirip 0.99.135'i çıkaracağım. Sonra Faz A'dan devam.
+- Not: "bekleniyor" adlılar (Fatih, Hasan, Hüseyin, Niko, Kadri, Gagarin, Sinan, Vlad, Gurani, Çavuş, şoför) ve Macar elçi, kukuletalı, vezir, Sfrancis artık eşli (taban 399a5a08). Hikmet'in modeli var (`hikmet`) ama yüzü sözlük; eşleyebilirsen eşle.
 
 ## Neden
 - Sahibinin isteği (1 Aralık): "Hepsinin eline eşyaları tam oturuyor mu dikkat et, mükemmel odaklan; oyun içinde sırıtmasınlar… savaşma sahnelerinde yeteri kadar eklemleri olsun; tam bir AA çalışma bekliyorum."
@@ -98,6 +120,7 @@ Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-b
   - denetim susturma.
 
 ## Fazlar (her biri `docs/_kanit_aa27/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- 0: G25b görsel denetim düzeltmeleri (yukarıdaki FAZ 0; önce bu).
 - A: parmaklar + rahat el + kalibrasyon aracı ve tablosu (8 silah + 51 eşya) + güç ve iki el kavrama (askerler, kareler).
 - B: dövüş sahneleri (silah, kalkan, düşüş) + eklem kalitesi.
 - C: NPC eşyaları (işçiler, satıcılar, Büro konukları, aletler) + kanca, çimdik, düz ve kucak tutuşları.
