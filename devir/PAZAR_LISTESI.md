@@ -1,6 +1,8 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
-> **DURUM 1 Aralık 07:10 UTC (en güncel):**
+> **08:15 UTC: 0.99.134 YAYINDA** (CI #354 başarılı; açık depoda v0.99.134, `guncelleme.json` 0.99.134; exe 1,49 GB, macOS zip 1,42 GB).
+
+> **DURUM 1 Aralık 07:10 UTC:**
 > - **0.99.134 CI #353 düştü:** testler geçti, ama macOS zip'i (iki işlemcili ikili + 1,72 GB paket) GitHub'ın dosya başı 2 GB sınırını aştı. Paketin dökümü: seslendirme 990 MB, G-model dokuları 425 MB (kayıpsız), müzik 112 MB.
 >   - Düzeltme (birleşik 4d2180daa): `assets/models/g` dokuları kayıplı WebP 0,9 (425 → 88 MB; PSNR 43–51 dB, `tests/_model/doku_kiyas.tscn`). Yayın iş akışına aynı düzeltmeyi yapan adım eklendi.
 >   - Yeniden yayın: main 8f90c7bb (release-mirrors `#` satırı), CI #354 koşuyor (bekçi `bekle_ci.sh`).
