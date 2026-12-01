@@ -1,5 +1,23 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 20:05 UTC:**
+> - **G27 boşta** (18:09'dan beri kayıt yok; "Faz 0: TAMAM" yazmadı). İşini yerel `yerel/aa27fix` dalında birleşikle birleştirdim
+>   ve G27 denetiminin kusurlarını düzelttim. Yedek: `wip/aa27fix` a6bfde0ba.
+>   - `g_deri.gd` `_dinlen`: dur/yürü/koşta eşya gövdeye göre sabit yönde. Dövüşte ve kol kalkınca bebeğin yönü.
+>     - kılıç ucu öne-aşağı;
+>     - meşale ve balta dik, dışa;
+>     - mızrak dik, dururken dibi yerde.
+>   - Tutuş noktası kolun erimine çekilir: el 8 türde 1,4 cm, uzama 1,00.
+>   - Mızrakçı dirseği gövdeye yakın.
+>   - `EN_MODEL`: 33 ince sivil erkeğe gövde eninden çarpan (Nihat 1,30). Ölçüm `/root/is/kv/govde_en.py`.
+>   - Bölüm 3'te Hikmet'in çay bardağı yanlış KAVRAMAAUDIT veriyordu (eski nokta); giderildi.
+>   - GDERI=1 ile 20 bölüm PASS, denetim 0. Kareler `kareler/0_99_135/kavrama_*`. Fable denetimi sürüyor.
+> - **Sipahi:** kalkan sırtta (model parçası), elde ikinci kalkan yok. Bilerek; iki kalkan olmasın.
+> - **G26b:** Faz 0, A ve B TAMAM (19:00–19:36). Ordugâh, anıtlar ve iç mekânlar yapıldı. Kareler teslimde gelecek; bekçi `bekle_g26b.sh`.
+> - **Sıradaki adımlar:**
+>   - G27 "Faz 0: TAMAM" yazınca ya da bekçi süresi dolunca: `wip/aa27` + `yerel/aa27fix` → birleşik.
+>   - Sonra `tam135.sh` → 0.99.135.
+
 > **DURUM 1 Aralık 17:40 UTC:**
 > - **Mekân paketi** `wip/gmekan-paket` 8c9327d7: 52 model + 8 doku.
 >   - `otag3` ikinci üretim: ilkinde beyaz üçgen perde vardı; v2'de alem ve kapı doğru.
