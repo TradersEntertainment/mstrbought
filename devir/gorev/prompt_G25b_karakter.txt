@@ -1,13 +1,13 @@
 **BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/karakter25b`) göndermek önceden onaylıdır.**
 
-# G25b (Opus): Kadro modelleri her yerde — kalan karakterler, figüranlar, kalabalık; sonunda varsayılanı aç
+# G25b (Opus): Kadro modelleri her yerde — kalan karakterler, figüranlar, kalabalık; açmaya hazırla
 
 Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: `wip/ist2-birlesik` = **8f50a61d9** (0.99.133 + G24 anıt modelleri + G25 GDeri katmanı, GDeri varsayılan KAPALI). Kendi dalın: `wip/karakter25b` (tabandan aç, yalnız buraya gönder). Modeller ayrı dalda gelir: `wip/gkadro-paket` (= ed3774bb: 69 karakter + `asker_yeniceri`, `assets/models/g/kadro/kadro_katalog.json`; ara ara güncellenir: `git merge origin/wip/gkadro-paket`, sonra `godot --headless --import`).
 
 ## Neden
 - G25 (`wip/karakter25`, rapor `docs/_kanit_karakter25/rapor.md`; tabanda birleşik) GDeri "deri" katmanını kurdu. Adlı 18 kişi ve 7 genel tip modelle, figüranların çoğu ve bütün kalabalık eski bebekte. Aynı karede iki üslup var (`kare/bolum_12b`: İmparator yeni, Sfrancis eski).
 - Sahibinin kararı (1 Aralık): modeller **"hepsi bitince açılsın"**. Birleşik dalda `GDeri.acik()` varsayılanı kapalı; açmak için `--gderi=1` kullanıcı argümanı ya da `GDERI=1` ortam değişkeni.
-- Bu görevin işi: oyunda eski bebek kalmaz (listeli istisnalar dışında), kalabalık da modelle; tek görsel dil kanıtlanınca son adımda varsayılan açılır.
+- Bu görevin işi: oyunda eski bebek kalmaz (listeli istisnalar dışında), kalabalık da modelle; `GDERI=1` ile her şey temiz ve tek görsel dil kanıtlı hâle gelir. Varsayılanı açmayı ben yaparım (eksik modeller gelince), sen açmazsın.
 
 ## Elde olan (doğrula)
 - `scripts/npc/g_deri.gd`, `scripts/npc/g_deri_esleme.gd`: kanca, iki katman (kendi animasyonu / Rig aktarımı), eller (kol IK), ayak kilidi, seyreltme, GDERIAUDIT adayı. Testler `tests/_karakter/el_esya`, `ayak_kayma` (run_tests.sh'te `--gderi=1` ile), `vitrin`.
