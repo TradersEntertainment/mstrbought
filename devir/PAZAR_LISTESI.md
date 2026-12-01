@@ -1,5 +1,15 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 13:35 UTC:**
+> - **G25b BİTTİ ve birleşti** (birleşik 211a72872): G25b + parmaklı paket (9697ba51) + Ayarlar "Yeni karakter modelleri (deneme)" (varsayılan kapalı) + bekleyen adlıların eşlemesi + 12b Sfrancis. Parse PASS; hızlı testler (12b, 9, 3, 14, 6) GDERI=0/1 PASS.
+> - **G25b görsel denetimi** (Fable, 96 kare; `gorev/G25b_gorsel_denetim.md`) kabul DEĞİL: gerilmiş kol, gömülen diz, kalkandan geçen el, Noel Baba şapkalı çocuk, yetişkin boyda 12 yaşındaki Mehmed, bebek ve model karışık sahneler. Anahtar düzeltmeden açılmaz → 0.99.135 yarın akşam.
+> - **G27 AÇILDI:** session_01RAjzxK6PoaZWq4VZm8EbM5 → `wip/aa27`. Faz 0 = G25b düzeltmeleri, sonra A–D. Bekçi `bekle_g27.sh`.
+> - **Üretim (arka plan):**
+>   - Karakterler: `kadro5.json` (sehzade2, azap2, rehber_2187b, osm_cocuk); `kadro6.json` (17 kişi: Galata, Latin kaptanlar, Bizans saray, Büro memurları, ulema, vezir2; 2 işçi); Tolga kıyafetleri.
+>   - Modeller: `duzelt26b` (25 model, görsel denetimden), `sur3` (17), `ev2` (32), `esya3–5`.
+>   - `kadro.sh` artık yalnız vekil yer tutucu anahtarı kullanıyor (konuşma kaydından anahtar okumuyor).
+> - **Kredi** 12.550 (13:15). Kalan karakterler için ~10.000 daha gerekiyor; sahibinden istendi.
+
 > **DURUM 1 Aralık 12:30 UTC — G26 BİTTİ ama görünüş kabul DEĞİL (sahibi otağı yakaladı):**
 > - Sahibi: "burası olmamış… küçük bir çadırı büyütmüş gibi, bu tarz şeyleri fark etmiyor musun". Kareleri yeniden inceledim. Kusurlar:
 >   - otağ: büyütülmüş süs çadırı, kapı kara boşluk, kumaş değil ahşap;
