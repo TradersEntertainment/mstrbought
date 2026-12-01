@@ -147,7 +147,7 @@ Danışmanın düzeltmeleri: `docs/_ajan/gorev/G26b_duzeltmeler.md` (34 madde, d
 5. **"En çok iki özdeş kopya" yalnız kahraman eşya için.** Çadır, örtü, arşiv rafı için dönüş ve ton çeşidi yeter.
 6. **Büro:** duvar ve zemin dokulu + durağan mobilya modelli; etkileşimli eşya (çekmece, daktilo, saat, pnömatik tüp) prosedürel kalabilir. "Oda başına ya hep ya hiç" Büro için bu biçimde uygulanır.
 7. **Büro duvarı:** doku yalnız koridorda, tonu bugünkü krem/petrol yeşiline çekilir; odalar bugünkü desenle kalır. "Somon" önce çekim farkı olarak doğrulanır.
-8. **2026 sokağı:** `sokak_lambasi_1977` kullanılabilir (boy bina katına göre 6–8 m). Elektrik direği `beton_direk_2026` (mekan2'de); gelmediyse G26'nın direği inceltilip kalır.
+8. **Direkler ve lambalar prosedürel** (aşağıdaki SON DURUM'a bakın): `sokak_lambasi_1977`, `elektrik_diregi_1977`, `beton_direk_2026` pakette YOK.
 9. **Anıt kimlikleri:**
    - `anit_sutun` (mor somaki, tunç kuşaklı) = Çemberlitaş → `konstantin_sutun` yerine.
    - `arkadius` bugünkü hâlinde kalır (minareye benzediği karede yeniden üretim isteği: "Arkadios sütunu, sarmal kabartmalı mermer"; rapora yaz, model benden).
@@ -158,3 +158,19 @@ Danışmanın düzeltmeleri: `docs/_ajan/gorev/G26b_duzeltmeler.md` (34 madde, d
 11. **Yükleme bütçesi:** bölüm başına mutlak ≤ +0,4 sn ya da ≤ +%15 (hangisi büyükse).
 12. **Model insanla kanıt:** G26b G27'yi beklemez (DÜZELTME 34).
 13. **Paket:** `wip/gmekan-paket` `wip/mekan26`'nın üstüne kurulu. Yeni modeller `assets/models/g/mekan2/` altında, kayıtları doğrudan `assets/models/g/katalog.json`'da: `gercek` (`boy`, `uzun`, `kisa`, m), `ref`, `doygunluk`, `kategori: "mekan2"`. Dokular `assets/models/g/mekan2/doku/`. Kötü ya da eksik çıkan her model "yeniden üret" satırı.
+
+## SON DURUM (1 Aralık 17:15; benim görsel denetimimden sonra; yukarıdakilerle çelişirse bu geçerli)
+- **Paket:** `wip/gmekan-paket` ba14d74d. 49 model + 8 doku (`otag_kumas`, `otag_tavan`, `kilim`, `ahsap_doseme`, `arsiv_duvar`, `arsiv_zemin`, `buro_duvar_1977`, `buro_karo_1977`). Kayıtlar `assets/models/g/katalog.json`'da (`mekan2_katalog.json` yok). `durum` alanı "onayli" ya da şüphe notu.
+- **`otag3` ikinci üretim** (ilkinde kapının önünde beyaz üçgen perde vardı). Kapı perdesi ve iki direkli saçak doğru. Tepede alem yok: tepeye prosedürel yaldızlı alem (≈ 0,8 m) koy. Koni ucu soluk.
+- **Reddedilenler** (iki üretimde de ince gövdenin üstü arka plan rengiyle beyaz dokulandı): `sokak_lambasi_1977`, `elektrik_diregi_1977`, `beton_direk_2026`.
+  - Bunları prosedürel kur: silindir/konik gövde + kol + izolatör ya da lamba başı, gerçek ölçüde (6–9 m), PBR doku (ahşap, boyalı çelik, beton). Bina değil, ince donatı; KUTU YASAĞI'na girmez.
+  - G26'nın direği varsa inceltilip bu tarife getirilir.
+- **Şüpheliler** (katalog `durum`'da not):
+  - `sur_dis_kule3`: G26c'nin; dokunma.
+  - `kis_agaci_3`: dallar tümüyle beyaz; yalnız uzakta.
+  - `anit_sutun`: üst tamburlar soluk; yakın plan verme.
+- **Tripo modellerinin ortak zayıfı:** uzun ince parçaların üst ucu soluk ya da beyazımsı dokulu olabilir (tuğ, çadır tepeleri, sütun başı).
+  - Her yerleşimde oyunun ışığında, göz hizasından ve tepeden kare al.
+  - Sırıtıyorsa: `doygunluk`/ton ayarı ya da küçük prosedürel tepe parçası (alem, kapak).
+- **Evler** (`ev2`, 32 model) bu paketlerde YOK; G29'un işi.
+- **Kredi azaldı.** Yeniden üretim isteğini rapora "yeniden üret: ad — neden — istem önerisi" satırıyla yaz; ben sırayla üretirim. Beklerken o yerleşimi eski kurucuda bırak.
