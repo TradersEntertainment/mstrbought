@@ -1,5 +1,20 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 1 Aralık 16:45 UTC:**
+> - **Tripo üretimi bitti (16:23):**
+>   - mekân: ev2 32, duzelt26b 25, sur3 17, duzelt26c 2 (otag3, beton direk);
+>   - doku26 8/8 (buro_karo yeniden denendi);
+>   - karakterler: rehber_2187b, osm_cocuk, sehzade2, azap2 ve kadro6'nın 17'si; hepsinde `c t mv m r a1 a2 r3` tamam.
+> - **Kredi 1.065.** İkinci karakter dalgası (~25 kişi) ve G26c sur parçaları için ~10.000 gerek; sahibinden istenecek.
+> - **G27 (`wip/aa27` 845664475):**
+>   - Faz 0'ın ilk iki işi yapıldı: boy (tepe = bebek tepesi), en ×1,15, parmakla kavrama.
+>   - Kareler `docs/_kanit_aa27/kare/faz0/`. Kendi bakışım: boy ve en düzelmiş, mızrak ve kılıç avuçta, kalkanın içinden kol geçmiyor; mızrakçının boştaki kolu yana havada (kusur).
+>   - Fable denetimi sürüyor. "Faz 0: TAMAM" bekleniyor (oturum GDERI=0/1 testlerini koşuyor); bekçi `bekle_g27.sh` (yalnız TAMAM/BİTTİ).
+> - **Sürenler:**
+>   - mekân modellerinin stüdyo kareleri (`/root/is/mekan_kare/`);
+>   - karakter paketi `paket_ve_dal.sh` → `wip/gkadro-paket`.
+>   - Sonra: mekân denetimi → `wip/gmekan-paket` → G26b açılır.
+
 > **DURUM 1 Aralık 15:05 UTC:**
 > - **Makine 14:28'de gerçekten yeniden başladı.** Tripo işçileri öldü ve kaldıkları yerden yeniden başlatıldı (ev2, duzelt26b, sur3 1, kadro5, kadro6 ×2). Bekçiler: `bekle_g27.sh`, `bekle_uretim.sh`.
 > - **Paket dalı** `wip/gkadro-paket` fe6c1257: 95 parmaklı karakter (yeni: Tolga'nın üç kıyafeti, parmak denetimi 3/3), 71 eşya (esya3/4/5 dahil). `nakil_tum.py` çok dizinli; `paketle_kadro.py` kadro4/5/5b/6'yı yalnız a2 + r3 bitince alıyor.
