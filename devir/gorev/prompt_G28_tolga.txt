@@ -337,7 +337,7 @@ Kanıtlar `/home/user/nothistorygame` (`wip/ist2-birlesik`, fae8e091f) ve `/root
    - Karede (a) ile (c) arasında kalırsan (c)'yi seç.
 4. **Eksik modeller:** Şunlar üretiliyor ve paket dalına gelecek:
    - `tolga_fessiz`, `tolga_pijama`, `tolga_kaftan`;
-   - `esya_telsiz_kumanda`, `esya_fotograf_makinesi`, `esya_ok`, `esya_nisan_hedefi`, `esya_kazan`, `esya_mangala`, `esya_mangala_tasi`, `esya_kayik_kuregi`;
+   - `esya_telsiz_kumanda2` (oyundakinin aynısı: siyah TV kumandası gri telsizin üstünde, iki kahverengi koli bandı, uçta kırmızı düğme; `esya_telsiz_kumanda` sarı telsizli ve gümüş bantlı ilk denemedir, kullanılmaz), `esya_fotograf_makinesi`, `esya_ok`, `esya_nisan_hedefi`, `esya_kazan`, `esya_mangala`, `esya_mangala_tasi`, `esya_kayik_kuregi`;
    - `esya_yuzuk`, `esya_ahize`, `esya_tornavida`, `esya_terlik`, `esya_sehzade_defteri`;
    - top parçaları `esya_bombard_namlu`, `esya_bombard_kizak`, `esya_top_namlu_kucuk`, `esya_top_kundak_kucuk`.
    Görev bunlar pakete girdikten sonra açılır; yine de biri eksikse o eşya prosedürel kalır ("model iste").
