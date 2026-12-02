@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 04:05 UTC:**
+> - **G26c Faz 0 TAMAM** (eca728ce8):
+>   - Kara surlarında ölçüye ve sur yoluna birlikte uyan kule modeli yok: modellerde sur yolunun 12,03 m'deki yan kapısı yok.
+>   - Pilot Marmara'ya (`deniz_kule_kare`) kaydı.
+>   - Paneller pakete girmeden başladığı için görmedi.
+> - **Çözüm (ben):** Blender boolean (`devir/tripo/kapi_kes.py`). Kuleyi oyun yuvasına oturtur (k=1: en 9, derinlik 11,15, teras 19), sur yolu geçidini keser (x yüzleri, z ±1,1, y 12,03–15,03).
+>   - `sur_ic_kule_kare3k` (tür 0) ve `sur_ic_kule_sekiz4k` (tür 1, tür 2 için de) → paket 9aa708936.
+>   - Köken: kule merkezi, y=0, z sur ekseni; ölçek 1, dönüş 0.
+>   - **G26c teslim edince:** kara surlarının iç kulelerini bu ikisiyle ben bağlarım (G26c'nin `SurKit`'i üstüne; mesaj gitmediği için o bilmiyor).
+>   - Sıradaki aday: dış kule teras ağzı (1,8 m) ve Haliç kulesi geçidi (9 m) aynı yolla.
+
 > **DURUM 2 Aralık 03:40 UTC:**
 > - **Kredi:** sahibi ekledi → 25.435.
 > - **Paket `wip/gmekan-paket` f51705a65:**
