@@ -1,5 +1,25 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 07:55 UTC:**
+> - **0.99.136 yayına gönderildi:** main 7ac89260, site c02ba14; CI bekleniyor.
+>   - İçerik: G26b mekânları, G28 eşyaları varsayılan açık, 21o, GModel koruması.
+>   - tam137: 458 PASS, denetim 0.
+> - **0.99.137 adayı** `wip/aa27fix` 656edb09:
+>   - kadro7 paketi (`wip/gkadro-paket` a1b2ef87: 141 karakter, 88 eşya) ve eşlemesi; GDERI=1 hedefli 20 koşu temiz;
+>   - ev3 paketi (61 ev, dalga dalga);
+>   - G26c birleşti.
+> - **G26c kararı** (danışman: koşullu):
+>   - Marmara model kuleleri KAPALI (`SurKit.KABUL = []`): şehir yüzünde surdan taşan silme/denizlik, gecede ışık alan yüzde kule sarı ve gövde mavi-gri.
+>   - Lağım G26b hâlinde: G26c toprağı tünel ağzında kara boşluk ve dikmesiz kiriş bırakıyordu.
+>   - Edirne camisi/saray dokulu ve Büro çakarları alındı. Saray hâlâ kutu silüet (KUTU YASAĞI).
+> - **Sıradaki sur işi (ev3 yöntemi):** prosedürel sur dilimini ve kule tiplerini stüdyoda çek → Tripo "aynı biçim" → model → AABB'ye oturt. Korkuluk, geçit ve dendan oyunla bire bir gelir. Ev üretimi bitince; kredi gerekebilir.
+> - **Danışmanın "önceden var olan" listesi:**
+>   - gecede deniz yüzü simsiyah (ortam ışığı yok);
+>   - lod1 gövdesi dendansız;
+>   - Edirne arkasında beyaz küp evler;
+>   - lağımda çizgi film figürleri.
+> - **G29:** Faz 0/A/B/C TAMAM. Kod hazır; bir bölümün bütün ev sınıfları gelince kendiliğinden açılır. Hub (ByzCity) ve eski dünya evleri prosedürel: ev3 yöntemiyle model iste.
+
 > **DURUM 2 Aralık 05:10 UTC:**
 > - **ev2 oranları tutmuyor** (danışman + Blender ölçümü): dar sıra evler kareye yakın ve %30–130 yüksek çıktı; kapı oranı bozulmadan şehre oturmaz.
 > - **Yeni yöntem `ev3`** (pilot başarılı):
