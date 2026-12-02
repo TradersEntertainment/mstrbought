@@ -1,5 +1,18 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 11:25 UTC:**
+> - **tam138g1** (GDERI=1, 3d5947094) ısındı 11:04, parçalar ~15/114. Bitene dek ana ağaçta kod değişmez; Godot koşusu yok (4 çekirdek dolu).
+> - **Birleştirme ağacı** `/root/is/b137` (dal `yerel/b137`):
+>   - f465ac89f: GDeri her zaman açık, Ayarlar satırı kalktı (eski bebek yalnız GDERI=0).
+>   - G29 (origin/wip/ev29) temiz birleşti.
+>   - Sırada: G28b (BİTTİ bekleniyor), kalkan yaması `/root/is/kalkan/duel_kalkan.patch`.
+> - **Düello kalkanı:** model kalkan + aynalı model sol el; tutamak modelden ölçülür, ön kol sol omza.
+>   - Osmanlı kalkanı yeniden: `/root/is/tripo/esya8/yap_kalkan.sh`. Akış: ön çizim (iyi: kırmızı-altın ipek sarmal, çelik göbek) → arka görünüş (deri, tutamak, kol kayışı) → çok görünüşlü 3B.
+>   - Eski `silah_kalkan`: hasırda delikler, yakında kötü.
+> - **kadro8** (`/root/is/tripo/kadro/kadro8.json`, `kadro8_uret.sh`, log `log_k8.txt`): dragan, novo_madenci, biz_erkek2/3/4, biz_kadin2/3.
+>   - Neden: 26'daki esir kafilesinde 4 özdeş biz_erkek; 31o kuyruğu; 44b komşular.
+> - Bekçi: `$S/bekle_uretim8.sh`. ev3 152/171.
+
 > **DURUM 2 Aralık 10:40 UTC — SAHİBİNİN KARARI:** "oyundan eski karakterleri görmek istemiyorum, kaldırabilirsin ama yedek olarak sakla".
 > - **Yedek:** dal `yedek/eski-karakterler-0.99.136` (main 7ac89260). Bebek kodu oyunda kapalı kalır (iç geri dönüş GDERI=0).
 > - **0.99.137:** GDeri her zaman açık, Ayarlar satırı kalkar. Hitler bilerek bebek kalır (eski karar; Tripo da reddediyor).
