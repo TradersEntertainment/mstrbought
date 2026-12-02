@@ -1,0 +1,63 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/kol28b`) göndermek önceden onaylıdır.**
+
+# G28b (Opus): Birinci şahıs kollar gerçek modelle (parmak iskeletli), Tolga'nın kalan elde-tutulanları
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/aa27fix` <TABAN28b>** (0.99.136 + G28 eşyaları + ikinci karakter dalgası + G26c; 0.99.137 adayı). Kendi dalın: `wip/kol28b` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`). Blender için `pip install bpy` (Blender'ın Python modülü; paket kayıtlarına erişim açık) ya da Blender 4.2 LTS ikili dosyası.
+
+## Neden
+- Sahibinin isteği: "her şey artık Tripo sayesinde gerçek", "tam bir AA çalışma". G28 Tolga'nın eşyalarını gerçek modele geçirdi (0.99.136'da varsayılan açık), ama birinci şahıs el bugün çizgi film `HandRig`: düz renk avuç, silindir parmaklar. Aynı karede gerçekçi eşya + oyuncak el = iki üslup (G28 rapor §5).
+- G28 KARAR 3: kişi modelinin eli birinci şahısta kullanılamaz (3,6 doku px/cm, köşeli parmak). Bu yüzden yalnız ön kol + el modelleri üretildi.
+
+## Girdiler (paket dalı `wip/gmekan-paket` 24a40d09 ve sonrası; her faz başında `git fetch` + birleştir)
+- `assets/models/g/kol/`: `kol_tolga` (siyah redingot kolu), `kol_tolga_pijama` (açık mavi-beyaz çizgili), `kol_tolga_kaftan` (kızıl-kahve kaftan kolu redingotun üstünde), `kol_hikmet` (kahve hırka + pijama manşeti, bilekte koli bandı), `kol_nihat` (gri 1920 takım + beyaz manşet). Her biri ~29 bin üçgen, doku 2048 (küçültülmedi). İskeletsiz, dinlenme pozunda düz açık sağ el, ön kol dirsekten bileğe. Katalog `kol` kategorisi.
+- Bugünkü el: `scripts/player/hand_rig.gd` (`HandRig`: `pose(g)`, `press(v)`, `curl(c)`, `attach(model)`, `GRIPS` tablosu: avuç dönüşü `rig`, parmak açıları `fingers` [kök, uç], `spread`, `thumb` [4], soket `at/rot/s/grip`), `scripts/player/player.gd` (`_update_focus` sağ el `rig`, `_build_free_hand` sol el `free_rig` = sağın x aynası, `_animate_free_hand`, `_sleeve_color/_cuff_color`, `hand_style` tolga/hikmet/nihat, kıyafet: pijama/kaftan/fes), `scripts/player/esya_model.gd` (G28 eşya oturtma; tutuş tablosu değişmeden).
+- Kişi modelleri ve parmak nakli (G27): `assets/models/g/kadro/` (mixamo parmaklı, 65 kemik): yalnız kemik adları ve kıvrım eksenleri için örnek.
+
+## Hedef
+1. **Kol iskeleti (Blender, `tools/kol/`):** her kol modeline iskelet: ön kol (dirsek→bilek), bilek/avuç, 4 parmak × 3 boğum, başparmak × 3 boğum. Kemikler modelin gerçek parmak eksenlerine oturur (eklem çizgisi ve parmak ortası ağdan ölçülür; elle sabit sayı değil). Otomatik ağırlık + boğum sınırlarında elle düzeltme; parmak kıvrılınca deri kırılmadan, el sırtı ezilmeden bükülür. Çıktı `assets/models/g/kol/iskeletli/<ad>.glb` (iskelet + deri, doku aynı). Yön: oyunun HandRig yereli (sağ el; parmaklar −Z, el sırtı +Y, başparmak −X; bilek orijinde).
+2. **`HandRig` model kipi:** `GModel.acik()` iken `HandRig` görünen eli kol modeliyle kurar; arayüz (`pose/press/curl/attach`, `fingers/thumb/palm/socket` düğümleri ya da eşdeğerleri) ve `GRIPS` açıları AYNI anlamda çalışır: her `fingers[i][0..1]` ve `thumb[0..2]` açısı ilgili kemiğe uygulanır, üçüncü boğum ikincisini oranla izler. Kapalıyken bugünkü prosedürel el bit bit aynı.
+   - Kıyafet ve kişi: `hand_style` + kıyafet durumu → kol modeli (tolga/pijama/kaftan, hikmet, nihat). Kıyafet değişince el yeniden kurulur.
+   - Sol el (`free_rig`): sağ modelin aynası (ağ ve iskelet aynalanır, sargı düzeltilir; negatif ölçekle bırakılmaz).
+   - Soket ve tutuş: her `GRIPS` girdisi model elde yeniden ölçülür (`at`, `rot`, `s`, `grip`); eşya avuçta oturur, parmaklar eşyayı sarar, eşyanın içine girmez (parmak ucu–eşya yüzeyi ≤ 4 mm, iç içe ≤ 2 mm; ölçüm betiği). G28'in eşya modelleri ve prosedürel kalanlar (küp, açık kitap) ikisi de.
+   - Işık ve renk: kol modeli oyunun görünüş katmanında (Look, sis, gece) doğru tonda; dış hat yok (model eşyalarla aynı kural).
+3. **Kol hareketi:** yürürken/koşarken hafif kol salınımı (bugünkü el hareketinin ölçüsünde, başı döndürmeyen); tırmanma, tutunma, kulaç, savrulma (`_animate_free_hand`) model elle; tekme (`kick`) varsa bacak modeli gerekmez ama tekme anında el/kol tutarlı.
+4. **Kalan elde-tutulanlar (G28 §6 "Kalan"):** fitilli tüfek (`esya_fitilli_tufek`/`2`), düello kılıcı (`silah_kilic` / `silah_spathion`) oyuncu elinde model; iki el tutuşu (harbi, gülle) model ellerle. Bölüm 20 (fitilli tüfek), 30/33o (düello), 17o/18b/arena (top doldurma).
+5. **Gölge (`ShadowBody`):** model kollar açıkken gölgedeki kol ve el biçimi modelle uyumlu (kemikler aynı; gerekirse yalnız kol kemiklerinin uzunluğu). Ayrı karakter gölge modeli bu görevde yok.
+
+## Dışında
+- NPC'ler ve kişi modelleri (`scripts/npc/`, GDeri), surlar, evler (G29), mekânlar. Eşya modellerinin kendisi (`EsyaModel` oturtması) değişmez; yalnız tutuş soketi model ele göre.
+- `assets/models/g/` altında yeni model üretimi yok (Tripo yasak); gereken model "model iste" satırı. İskeletli kol çıktısı `assets/models/g/kol/iskeletli/` serbest (kendi ürettiğin türev).
+- Replik, ses, müzik, denge ve bölüm akışı değişmez.
+
+## Kanıt (tam boy kareler, `docs/_kanit_kol28b/kare/`)
+- Her kol modeli × her `GRIPS` tutuşu: önce (prosedürel) | sonra (model), oyuncu kamerasından (1920×1080, oyunun FOV'u) ve 0,3 m yan yakın planda.
+- Sol el: tutunma, kulaç, yumruk (`curl` −85), açık el.
+- Fitilli tüfek nişan, düello kılıcı, harbi ve gülle iki elle.
+- Yürüme/koşma kol salınımı: 6 karelik dizi.
+- Gece (Bölüm 20 ya da 31o) ve iç mekân (Büro) ışığında el.
+- Doku yoğunluğu ölçümü: oyuncu bakışında elin doku px/cm (G28 KARAR 3 yöntemi), hedef ≥ 15.
+- `sahip_*`: sahibine 10 kare.
+
+## Testler (hepsi rapora, çıktılarıyla)
+- Parse PASS. ESYATEST PASS. `ladder_test`.
+- Hedefli bölümler `MAXFPS=20` hem varsayılan hem `GMODEL=0`: garaj (`--autotest`, `=kick`, `=red`, `=next`), 1, 2, 3, 5, 8y, 10a, 14, 17o ×4, 18b ×2, 20 ×9, 20o, 22o, 26, 28o, 29, 30, 32o, 33o, 34o, arena (`=cannon`, `=osm_cannon`, düello).
+- Tam paket `tests/run_tests.sh` dört parça (GDERI=0). Fail 0, denetim 0 (`VISAUDIT`, `HELDAUDIT`, `ESYAAUDIT`, `ALETAUDIT`, `HAREKETAUDIT`).
+- Başarım: birinci şahıs el çizim ve üçgen önce|sonra; ilk kurulum süresi (kıyafet değişimi dahil).
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL.
+- **Yasaklar:** oturum, zamanlayıcı, bildirim ve ajan açma araçları; Tripo ya da başka model üretim isteği; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR; `main`'e ya da başka dala gönderim; görev dışı dosya; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma ve ölçüt gevşetme.
+- Uzun koşuyu arka planda bırakıp turunu bitirme; her faz sonunda durum.md'ye yaz ve gönder.
+
+## Fazlar (her biri `docs/_kanit_kol28b/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- 0: paket birleştirme; kol modellerinin ölçüsü (uzunluk, avuç eni, parmak boyları) ile `HandRig` sabitlerinin karşılaştırması; doku yoğunluğu; iskelet planı.
+- A: tek kol (`kol_tolga`) iskeletli + `HandRig` model kipi + 3 tutuş (kumanda, telefon, termos) + sol el; kanıt.
+- B: beş kol, bütün tutuşlar, kıyafet geçişleri, kol salınımı, tırmanma.
+- C: fitilli tüfek, düello kılıcı, iki el tutuşları, gölge.
+- D: tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G28b durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_kol28b/rapor.md`)
+1. Hedef tablosu (madde → sonuç → kare). 2. Kol → iskelet → ölçü tablosu; tutuş → soket. 3. Testler. 4. Başarım. 5. Hâlâ kötü olanlar. 6. "Model iste" listesi.
+
+## Süre
+1,5–2 gün.
