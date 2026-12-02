@@ -1,5 +1,21 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 05:10 UTC:**
+> - **ev2 oranları tutmuyor** (danışman + Blender ölçümü): dar sıra evler kareye yakın ve %30–130 yüksek çıktı; kapı oranı bozulmadan şehre oturmaz.
+> - **Yeni yöntem `ev3`** (pilot başarılı):
+>   - oyunun prosedürel evini (`IstEvler.mesh`, v2 kipi) 3/4 önden çek (`tests/_model/ev_kare.gd`);
+>   - Tripo resim dönüştürme ("aynı biçim, gerçekçi", chat_image_2) → 3B (v3.1);
+>   - Blender'da prosedürel AABB'ye oturt (`devir/tripo/oturt.py`, yaw −90).
+>   Kapı, sundurma, pencere, çıkma ve çatı üst üste geliyor.
+> - **Üretim:** şehirde kullanılan 363 (v, tip) → 171 çarpışma sınıfı; `yap3.sh` 2 işçi (~12 bin kredi). Paket `paketle_ev3.py` + `dal8.sh` → `wip/gmekan-paket`.
+> - **G29 açıldı:** session_01RAjzxLEdSUyjnAqVJeD5Pt → `wip/ev29` (yazı `docs/_ajan/gorev/G29_ev.md` @ birleşik 17301c642, danışman 13 düzeltme + 6 karar); bekçi `bekle_g29.sh`.
+> - **0.99.136 adayı** `yerel/aa27fix` dc3fb1832:
+>   - G28 birleşti; eşya modelleri varsayılan açık (`EsyaModel.acik` → `GModel.acik`);
+>   - 21o kuyu tabanı ZFIGHT düzeltildi.
+>   - Hızlı denetim 16/16 (yük altında 6 c, 16 leb temiz). tam137 koşuyor.
+> - **kadro7:** 22/25 tam boy bakıldı, temiz. `s1977_erkek` T-pozunda 4 kol → T-pozdan yeniden. Kalan: astronot, yeniçeri mavi/yeşil.
+> - **G26c Faz A TAMAM:** Marmara'da 181 kule modeli; kara surları prosedürel. Ders: oranı ve geçidi oyundan türetilmiş model gerek (ev3 yöntemi surlara da uygulanabilir).
+
 > **DURUM 2 Aralık 04:50 UTC:**
 > - **Şehir ev kiti pakette:** 32 model → `wip/gmekan-paket` f50af6c20, `assets/models/g/ev2/`, katalog `ev2` (gerçek taban ölçüsü, `kat`, `tur`).
 >   - `konak`/`han` eski `seri/` adlarıyla çakışmasın diye `ev2k_*`.
