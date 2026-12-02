@@ -1,5 +1,13 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 10:40 UTC — SAHİBİNİN KARARI:** "oyundan eski karakterleri görmek istemiyorum, kaldırabilirsin ama yedek olarak sakla".
+> - **Yedek:** dal `yedek/eski-karakterler-0.99.136` (main 7ac89260). Bebek kodu oyunda kapalı kalır (iç geri dönüş GDERI=0).
+> - **0.99.137:** GDeri her zaman açık, Ayarlar satırı kalkar. Hitler bilerek bebek kalır (eski karar; Tripo da reddediyor).
+> - **tam138g1** (bütün paket GDERI=1) koşuyor → "GDERI yok" listesi → kadro8.
+>   - Bilinen eksikler: Dragan (`SPK_MINER`; 9, 10l, 21o), Novo Brdo madencisi (`SPK_NOVOMINER`; 21), kasaba halkı (`SPK_TOWNSMAN`; 31o, 34o, 38o, 44b, city_life, hayat_yakin) ve adsız figüranlar (26, 31o).
+>   - Sonra eşleme ve tam koşu.
+> - **Sahibi:** "sol eldeki kalkan çok kötü": düello kalkanı ve sol eli gerçek modelle (G28b birleşince ben).
+
 > **DURUM 2 Aralık 09:50 UTC:**
 > - **G28b Faz A TAMAM** (9fe25448): beş kola numpy ile parmak iskeleti (17 kemik), `HandRig` model kipi, `GRIPS_MODEL`, aynalı sol el, dirsek uzantısı.
 >   - Tutuş: 5 kol × 11 tutuşta iç içe en çok 1,9 mm.
