@@ -1,5 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 11:30 UTC:**
+> - **G29b açıldı:** session_01RAjzxMb4XqEn7Mv2ysKasP → `wip/ev29b`.
+>   - Yazı: `docs/_ajan/gorev/G29b_ev.md` @ 771599598; danışman 15 düzeltme + 5 karar.
+>   - İş: eğme oyun içinde, tabloyla; ekler ezme + ek_*; pilot İstanbul gezisi.
+>   - Bekçi `bekle_g29b.sh`: faz ya da `model_iste.md` değişince uyanır; ByzCity ve tutmayan sınıflar için model üret.
+> - **Osmanlı kalkanı** `silah_kalkan_osm2` hazır (çok görünüşlü, 50 kredi) → `yerel/b137` 19e19920f. Kavrama `shield_osm` da bu modele geçti.
+>   - Düello yaması `/root/is/kalkan/duel_kalkan.patch`: tutamak ekseni kalkana göre (Bizans dikey, Osmanlı yatay).
+> - Ek parçalar üretimde: `/root/is/tripo/ek29/` (tente ×2, tezgâh, sundurma).
+
 > **DURUM 2 Aralık 11:25 UTC:**
 > - **tam138g1** (GDERI=1, 3d5947094) ısındı 11:04, parçalar ~15/114. Bitene dek ana ağaçta kod değişmez; Godot koşusu yok (4 çekirdek dolu).
 > - **Birleştirme ağacı** `/root/is/b137` (dal `yerel/b137`):
