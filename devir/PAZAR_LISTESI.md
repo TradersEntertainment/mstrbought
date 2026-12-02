@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 20:25 UTC:**
+> - **tam139 bitti (19:45):** 457 koşu PASS, menüye dönüş 2/2. Kalan satırlar:
+>   - 5 koşuda "Parse Error" (32o ×4 çeşit, 39o=late): paket sürerken çalışma ağacına yazdığım ok demeti kodu girdi. Geri alındı; son kodla yeniden koşuluyor (QA dersi yazıldı).
+>   - 10b `=next`'te bir kez "Nil → PackedVector3Array" (yarım yüklenmiş kaynak; 0.99.136 paketinde de vardı). 21 yeniden koşuda çıkmadı. Kök: yük altında `surface_get_arrays` boş dönüyor. 21 okuma yerine koruma eklendi (karakter, dünya, şehir).
+>   - STREETCHECK başarım ölçümü yükte %20 (yeniden koşuluyor).
+>   - 17o yükleme 7,7 sn boşluk: Blender paketleme ile aynı ana denk geldi; yeniden ölçülüyor.
+> - **Ok demeti (42):** `Blades.ok_demeti` (37 ok, ahşap sap, demir temren, tüy, ip; dış çizgi yok); 26'da demetler kapağa oturuyor, yandakiler sandığa yaslı. Kareler + hedefli koşular (`hedef139.sh`) sürüyor.
+> - **G29b BİTTİ** (`wip/ev29b` c3311fdd4): eğme tablosu 164/176 sınıf, B24 evlerinin %91,9'u; hedef %97 tutmadı → v2 bayrağı KAPALI. ev3_200–212 (yeni üretim) tabloda yok: sonraki adım eğme tablosunu yeniden üretmek. Kareler 0.99.137'den sonra incelenecek.
+> - **G31b Faz A–C TAMAM** (`wip/yuz31b` 5afe0f132): ağız içi, diş, kavisli kapak, YUZTEST 0 hata; YUZTASMA 5 modelde kalan. BİTTİ bekleniyor.
+> - **ev3_212** (5×6 dükkân) paket dalında (43bd4a94); 7×10 dükkân kredi bittiği için yapılmadı.
+
 > **DURUM 2 Aralık 17:45 UTC:**
 > - **0.99.137 adayı `yerel/aa27fix` 375a97753** (= `wip/aa27fix`). İçerik:
 >   - tüfek tutuşu;
