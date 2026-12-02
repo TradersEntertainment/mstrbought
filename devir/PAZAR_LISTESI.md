@@ -1,5 +1,31 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 15:50 UTC:**
+> - **Tüfek tutuşu (görev 37) bitti:** `yerel/aa27fix` f7fa1ba78.
+>   - Sol el ön kundağın ölçülen kesit ortasında; parmaklar sağdan sarıyor.
+>   - Nişanda tüfek 9° yatık; horoz görüşü kapatmıyor.
+>   - Doldurma pozu yakın ve dik; boynuz ağza döküyor.
+>   - Model tüfeğin gerçek ağzı `MUZ_MODEL`.
+>   - Elleri yalnız kendi katmanında aydınlatan dolgu ışığı (gece kaftan kolu kara leke değil).
+>   - Test: arena 4 kip + 8 tüfekli bölümde 51 koşu PASS, denetim 0.
+> - **Top başında boş el (görev 39):** `Player.hand_tuck`, CannonCrew stow ile kadrajdan iner (hold_both önceliklidir).
+>   - Kare: `kareler/0_99_137/top_bos_el_once_sonra.jpg`.
+> - **Kadro9 birleşti** (sorucu_aga, venedik_terzi, usta_mahmud, ulak, rizzo).
+>   - Kapsam: 10, 10b, 17, 18, 29, 32o, 33o, 34o tamamı PASS.
+>   - Eksik yalnız Hitler (bilerek).
+> - **Nötr yüz (G31 model_iste):** giustiniani2, niko2, tolga2 üretildi (820 kredinin ~650'si), pakette, `YENISI` eşlemesiyle oyunda.
+>   - Kalan 27 boyalı model kredi bekliyor: ≈5.800 kredi; sahibine soruldu.
+> - **Çeviri dosyaları:** kayıtlı `.translation` eskiydi; Yaratıcı Menüsü dizesi eksikti. Yeniden üretildi: e9151aba8.
+> - **G29b Faz A–C TAMAM.** Model istediği 12 sınıf (ev3_200–211) ve 2 kulübe (doku_44/76) paket dalında (9f06b925); kıyas sayfaları `docs/_ajan/ev3/sayfa_b_*`.
+> - **G31 Faz 0 ve A TAMAM:** 146 yüzlü model, YUZTEST PASS. Faz B (duygu) sürüyor.
+> - **Açık:**
+>   - B20 sol yumruk (38);
+>   - mızrak sapı ve ok demeti (41);
+>   - 19 `=flee` havada tayfa;
+>   - uzak kalabalık ve hayvanlar (G30);
+>   - kaftan GRIPS_MODEL yeniden uydurma;
+>   - 0.99.137 tam paket + yayın.
+
 > **DURUM 2 Aralık 13:20 UTC:**
 > - **tam138g1** (GDERI=1, 3d5947094): 457 PASS, fail 0. Tek denetim satırı: VISAUDIT float 19 `=flee` tayfa (arms_folded, 0,55 m); kökü bakılacak.
 > - **0.99.137 adayı:** `yerel/aa27fix` = `wip/b137` = `wip/aa27fix` 18036cdd9. İçerik:
