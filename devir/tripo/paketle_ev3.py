@@ -19,6 +19,8 @@ for l in open(E + "/evkare.txt"):
     if m:
         ab[(int(m.group(1)), m.group(2))] = ([float(x) for x in m.group(3).split(",")], [float(x) for x in m.group(4).split(",")])
 sin = json.load(open(E + "/siniflar.json"))
+subprocess.run(["git", "-C", "/home/user/nothistorygame", "fetch", "-q", "origin", "wip/gmekan-paket:refs/remotes/origin/wip/gmekan-paket"])
+# Taban katalog paket dalının SON hâli (başka işlerin kayıtları — kol, sur — düşmesin)
 kat = json.loads(subprocess.run(["git", "-C", "/home/user/nothistorygame", "show", "origin/wip/gmekan-paket:assets/models/g/katalog.json"],
                                 capture_output=True, text=True).stdout)
 def oku(p):
