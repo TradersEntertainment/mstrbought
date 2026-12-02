@@ -1,5 +1,15 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 21:10 UTC:**
+> - **0.99.137 main'de** (b084ec15; `wip/0.99.137`; site notu e47fbf7). CI Release 46967421689 koşuyor; bekçi `bekle_yayin.sh 0.99.137`.
+>   - Son kod (2ffbe44ea ok demeti + 26 ok deposu gerçek sandık; 6d82cdb05 yüzey koruması 21 yer; 94d7eac27 VERSION/QA) 35 hedefli koşuda PASS, err 0, denetim 0, STREETCHECK PASS; 17o en uzun boşluk 0,8–1,2 sn.
+>   - Ok demeti Fable üç tur: KABUL. Kareler `kareler/0_99_137/ok_*`.
+> - **Uzaktaki askerler model:** Crowd/PoseCrew/Garrison.far_men hep `Crowd._bake` → `GDeriPisir` (G25b); 0.99.136'da GDeri ayarda kapalıydı. 28o karesi `uzak_askerler_28o_yakinlastirma.jpg`.
+> - **G30 hayvanlar açıldı:** session_01RAjzxNeALRAXCm28trAYLM → `wip/hayvan30` (taban `wip/hayvan30-taban` 06742cc5b). Yazı `devir/gorev/prompt_G30_hayvan.txt` + danışman 18 düzeltme + 4 karar (tür bazında ya hep ya hiç; tavuk/kedi prosedürel; don boyanır, Sultan atı hariç; araba/boyunduruk/ayrıntı kitaplığı dahil). 2,5–3 gün. Bekçi `bekle_g30.sh`.
+> - **G29b incelendi:** model evler prosedürelden iyi; ama aynı karede prosedürel ekler (saçak, tezgâh kutusu) ve tentenin lacivert izi var. Bayrak kapalı → 0.99.138'de birleşir. Açmak için: ek modeller (tente ×2, tezgâh, sundurma) + 7×10 dükkân + 2 kulübe = kredi.
+> - **Kaftan kolu tutuşları** (`HandRig.GRIPS_MODEL` kol_tolga_kaftan): ölçüm kötü (uzama 4–13, eşyaya giriş 20–26 mm; ölçüt 1,5 / 2). Uydurma aracının önerisi doğal değil (termosta üç parmak düz) → yeni kaftan elinin parmak eksenleri bakılacak; değerler konmadı. `/root/is/kaftan_olc`, `/root/is/kaftan_uydur`.
+> - **19 `=flee`** (tam138g1'de bir kez 0,55 m): 4 koşuda ve tam139'da çıkmadı; açık.
+
 > **DURUM 2 Aralık 20:25 UTC:**
 > - **tam139 bitti (19:45):** 457 koşu PASS, menüye dönüş 2/2. Kalan satırlar:
 >   - 5 koşuda "Parse Error" (32o ×4 çeşit, 39o=late): paket sürerken çalışma ağacına yazdığım ok demeti kodu girdi. Geri alındı; son kodla yeniden koşuluyor (QA dersi yazıldı).
