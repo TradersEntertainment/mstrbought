@@ -1,5 +1,15 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 04:50 UTC:**
+> - **Şehir ev kiti pakette:** 32 model → `wip/gmekan-paket` f50af6c20, `assets/models/g/ev2/`, katalog `ev2` (gerçek taban ölçüsü, `kat`, `tur`).
+>   - `konak`/`han` eski `seri/` adlarıyla çakışmasın diye `ev2k_*`.
+>   - Şüpheli: `ev2k_kulube_1` (kiremit iri), `ev2k_kulube_2` (kuleye benziyor).
+> - **G29 yazısı** `devir/gorev/prompt_G29_ev.txt`: `IstEvler.mesh` varyantları → model, çarpışma/tırmanma aynı, gece pencere ışıkları modele, LOD ve bütçe, eski dünya. Danışman okuyor; sonra açılır (taban f5bbf0f74, dal `wip/ev29`).
+> - `wip/ist2-birlesik` = f5bbf0f74 (GModel yarım yüklü kaynak koruması).
+> - **tam136:** parça 0/3 temiz; 1 ve 2'de yalnız bilinen SCRIPT ERROR (Bölüm 6/16, korumayla düzeldi; yük altında doğrulanacak).
+> - **esya6** (kepçe, testere, mızrak) ve **kol/** (5 ön kol + el) stüdyoda tam boy bakıldı: temiz. Kollar G28b için.
+> - **Kredi 20.585.**
+
 > **DURUM 2 Aralık 04:20 UTC:**
 > - **G28 Faz A TAMAM** (5f8e3d9e3; kareler tam boy bakıldı):
 >   - Çanta/cep eşyaları, Telsiz-Kumanda ve Büro makinesi Tripo modelinde (`EsyaModel`); önce/sonra belirgin iyi.
