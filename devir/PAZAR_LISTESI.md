@@ -1,5 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 09:30 UTC:**
+> - **G29 Faz D sürüyor:** ev3 ilk iki dalgası oyunda; sınıf sondası, ayna, renk ölçümü. Kareler `kareler/0_99_137/g29_*`.
+>   - İyi: sokakta model ev gerçekçi; gece pencere ışıkları modelin pencerelerinde.
+>   - Kalan (G29 sonrası):
+>     - (1) 0,5 m'de cephe dokusu bulanık (1024 doku bütün eve). Çözüm: yakında üç düzlemli ince ayrıntı dokusu (taş/sıva) gölgelendiricide. 2048 doku boyut sınırını zorlar.
+>     - (2) Çatı rotası `c_*` parçaları (basamaklı merdiven bloğu, köprü) prosedürel: ev3 yöntemiyle üretim.
+>     - (3) Hub (ByzCity) ve eski dünya evleri: ev3 yöntemi.
+> - **G28b Faz 0:** kol modelleri ölçüldü. `kol_tolga`, pijama ve nihat modelde sol el (aynalandı); `kol_tolga_kaftan` ALTI parmaklı → el sırtı yukarı, beş parmak ayrık istemiyle yeniden üretiliyor.
+
 > **DURUM 2 Aralık 08:20 UTC:**
 > - **0.99.136 YAYINDA:** `guncelleme.json` 0.99.136. Boyutlar: exe 1,738 GB (en büyük), macOS zip 1,671, Linux ikili 1,710.
 > - **Boyut riski:** GitHub öğe sınırı 2 GB; pay ~410 MB. 0.99.137'nin ekleri ~150–250 MB:
