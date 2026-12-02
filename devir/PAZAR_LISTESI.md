@@ -1,5 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 09:50 UTC:**
+> - **G28b Faz A TAMAM** (9fe25448): beş kola numpy ile parmak iskeleti (17 kemik), `HandRig` model kipi, `GRIPS_MODEL`, aynalı sol el, dirsek uzantısı.
+>   - Tutuş: 5 kol × 11 tutuşta iç içe en çok 1,9 mm.
+>   - Kareler büyük iyileşme (`kareler/0_99_137/g28b_*`).
+>   - Kusurlar:
+>     - Hikmet sol kolunda kulaç/tutunma pozunda dirsek uzantısının dokusu bozuk görünüyor (birleştirmede kontrol);
+>     - kenar uzaması ölçütü (1,5×) parmak aralarında tutmadı.
+> - **ev3:** 110/171 pakette (946d3653). Teras/kule sınıflarında oran düzeltmesi %25–38 (Tripo çardak ve merdiveni uzun çiziyor), görsel olarak oturuyor.
+
 > **DURUM 2 Aralık 09:30 UTC:**
 > - **G29 Faz D sürüyor:** ev3 ilk iki dalgası oyunda; sınıf sondası, ayna, renk ölçümü. Kareler `kareler/0_99_137/g29_*`.
 >   - İyi: sokakta model ev gerçekçi; gece pencere ışıkları modelin pencerelerinde.
