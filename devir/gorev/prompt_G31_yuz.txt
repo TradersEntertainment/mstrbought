@@ -34,6 +34,14 @@ Sahibi (2 Aralık): "konuşurlarken ağızları oynamıyor", "yüz ifadeleri de 
      - Sonra elle tablo: `i18n/` replik anahtarı → duygu, en çok konuşan 15 kişi için önemli sahneler (Tolga, Hikmet, Nihat, Fatih, Giustiniani, Hasan, Konstantin…). Tablo dosyası `scripts/npc/yuz_duygu.gd` (ya da json).
    - Animasyon jestleriyle uyum: `laugh_01` → gülümse, `angry_01` → kaş çat.
    - Dinlerken: konuşana bakan kişi hafif tepki (kaş kalkar, küçük gülümseme; her satırda değil).
+4b. **Boyalı ifade (sahibi: "bu adam hep sırıtıyor, herkesin ortama göre surat ifadesi olmalı"):** bazı modellerin dokusunda ifade BOYALI (Giustiniani: geniş sırıtma, dişler dokuda). Morph boyalı dişi silmez.
+   - Faz 0'da bütün modeller taranır: dudak arasında açık renkli diş bölgesi, dudak köşelerinin yüksekliği, kaşların konumu (doku + geometri).
+   - Liste `docs/_kanit_yuz31/model_iste.md`: ad, neden (sırıtma / açık ağız / kızgın kaş …), yakın kare. Hemen gönder; ben nötr yüzle (ağız kapalı, rahat kaş) yeniden ürettirip `wip/gkadro-paket`'e koyarım, her fazın başında birleştir.
+   - O gelene dek: boyalı sırıtan modelde `gulumse` ağırlığı 0, `uzgun`/`kas_cat` sınırlı (yüz bozulmasın).
+4c. **Ortama göre ifade (asıl istek):** yalnız noktalama değil, sahne bağlamı da belirler.
+   - Bölüm/sahne duygu tablosu (`scripts/npc/yuz_duygu.gd`): sahne kipi → varsayılan yüz. Örnekler: savaş/hücum → gergin ve kararlı (kaş hafif çatık, ağız sıkık); kayıp ve ölüm → üzgün; şaka/Büro → rahat, ara ara gülümseme; korku/kaçış → kaş kalk; zafer → gülümseme.
+   - Kaynak: bölüm dosyalarının durum değişkenleri (dalga, alarm, kayıp) ve repliklerin duygusu. Satır etiketi sahne varsayılanının üstüne biner.
+   - Figüranlar da sahneye uyar (savaşta gülen asker olmaz).
 5. **Görünüş:** abartısız, gerçekçi ölçek (komedi ama yüz kauçuk olmasın). Dokunun yırtılması, dişin içinden kafatası görünmesi yok: ağız açılınca iç ağız koyu (ağız içi küçük bir koyu yüz ya da `agiz_ac`'ta dudak arası koyu dokuya düşmeli). Kare kanıtı şart.
 6. **Başarım:** blend shape'ler yalnız ≤ 15 m ve ekranda görünen kişilerde güncellenir; ötekiler 0. Bölüm başına çizim/üçgen değişmez; işlemci süresi ölçülür (önce|sonra, 26 ve 13 gibi kalabalık bölümler).
 
