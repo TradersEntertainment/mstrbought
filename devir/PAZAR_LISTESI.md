@@ -1,5 +1,18 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 08:20 UTC:**
+> - **0.99.136 YAYINDA:** `guncelleme.json` 0.99.136. Boyutlar: exe 1,738 GB (en büyük), macOS zip 1,671, Linux ikili 1,710.
+> - **Boyut riski:** GitHub öğe sınırı 2 GB; pay ~410 MB. 0.99.137'nin ekleri ~150–250 MB:
+>   - kadro7;
+>   - ev3 171 model;
+>   - kol (4096 doku).
+> - **Kaldıraçlar:**
+>   - kullanılmayan model dizinlerini dışa aktarımdan çıkarmak (`export_presets` exclude: `ev2/` 13 MB, `sur3` dilimleri, eski `seri/ev_*`);
+>   - kol dokusunu 2048'e indirmek (G28b kararı 4);
+>   - gerekirse PCK'yı exe'den ayırmak (iş akışı değişir).
+>   - 0.99.137 öncesi ölç.
+> - **G28b açıldı:** session_01RAjzxJQE5QcpUJBt81WxpH → `wip/kol28b` (yazı `docs/_ajan/gorev/G28b_kol.md` @ wip/aa27fix 3d594709; danışman 18 düzeltme + 5 karar); bekçi `bekle_g28b.sh`.
+
 > **DURUM 2 Aralık 07:55 UTC:**
 > - **0.99.136 yayına gönderildi:** main 7ac89260, site c02ba14; CI bekleniyor.
 >   - İçerik: G26b mekânları, G28 eşyaları varsayılan açık, 21o, GModel koruması.
