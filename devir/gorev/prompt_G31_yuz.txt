@@ -1,0 +1,78 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/yuz31`) göndermek önceden onaylıdır.**
+
+# G31 (Opus): Karakter yüzleri — konuşurken ağız, yüz ifadeleri, göz kırpma
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/b137`** (0.99.137 adayı: yeni karakter modelleri HER ZAMAN açık, G28b model kollar, askerler %12 geniş). Kendi dalın: `wip/yuz31` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`). Python + numpy + scipy kur (pip).
+
+## Neden
+Sahibi (2 Aralık): "konuşurlarken ağızları oynamıyor", "yüz ifadeleri de yok".
+- Karakterler Tripo modeli: `assets/models/g/kadro/*.glb`, 141 model + kadro8'den 7 model daha gelecek. Her birinde 83 eklemli vücut iskeleti var (Mixamo adları: `Head`, `NeckTwist01/02`, parmaklar, `R_Avuc`/`L_Avuc`) ve gövde animasyonları var. YÜZ İSKELETİ YOK: çene, göz kapağı, kaş kemiği ya da biçim (morph) hedefi yok. Tripo'nun iskeleti yüz vermiyor; modeller yeniden üretilmeyecek, yüz kendi aracımızla eklenecek. Önceki örnek: G28b, kol modellerine parmak iskeletini numpy ile ekledi (`tools/kol/iskelet.py`, `olc.py`, `ortak.py`). Aynı yaklaşım.
+- Eski bebekte ağız seslendirmeyle oynuyordu: `scripts/npc/lip_sync.gd` (`LipSync.level/mouth`: Voice veri yolundaki sesin anlık şiddeti), `person.gd:873` `mouth_open`, `talking` bayrağı, `chatting`. Yeni modelde bu değeri alacak bir ağız yok. GDeri modeli bebeğin yerine giyer: `scripts/npc/g_deri.gd` (kurulum, etek, en çarpanı ağı yeniden kurar, kemik sürme), eşleme `g_deri_esleme.gd`.
+
+## Hedef
+1. **Yüz iskeleti/biçimleri (araç, `tools/yuz/`):** her kadro modeline şunlar eklenir:
+   - çene kemiği `Jaw` (Head'in çocuğu) ve alt yüz köşelerine ağırlık;
+   - morph hedefleri (glTF morph target → Godot blend shape):
+     - `agiz_ac` (çene açık; ses şiddeti), `agiz_o` (yuvarlak: o/u/ö/ü), `agiz_e` (yayvan: e/i/ı);
+     - `gulumse` (dudak köşeleri yukarı-dışa, yanak), `uzgun` (köşeler aşağı);
+     - `kas_kalk` (iki kaş yukarı: şaşkınlık/soru), `kas_cat` (kaşlar aşağı-içe: kızgın);
+     - `goz_kirp` (göz kapakları kapanır);
+     - kişi başına bir de `alay` (tek dudak köşesi; komedi oyunu).
+   - Yüz bulma ölçümle yapılır: `Head` ağırlıklı köşeler, ön yön (Head kemiğinin ileri ekseni ve burnun çıkıntısı), dokudan gözler (ak/koyu), kaşlar (koyu bant), dudaklar (kırmızı-kahve bant) UV üstünde. Ağız çizgisi, göz çizgileri ve kaş bandı köşelere eşlenir.
+   - Sakal, bıyık, miğfer yanağı ve peçeli yüzler: sakal çeneyle iner; miğferin yanak parçası oynamaz (Head katı). Yüz bulunamayan model rapora "yüz yok" diye yazılır (ör. robot, astronot kaskı).
+   - Çıktı: aynı GLB'ye morph hedefleri ve Jaw (yeni dosya `assets/models/g/kadro/<ad>.glb` üzerine; doku aynı). Ölçüler `tools/yuz/olcu.json`'a.
+2. **GDeri ağ yolu morph'u korur.** GDeri ağı yeniden kurarken (etek, `en_carpan` genişletme, ayna, pişirme) blend shape'ler kaybolmamalı: `surface_get_blend_shape_arrays` ile taşınır ve aynı köşe dönüşümü (en, etek) morph farklarına da uygulanır. Pişmiş kalabalık (`GDeriPisir`, `Crowd`) yüzsüz kalabilir (uzak).
+3. **Konuşma (dudak senkronu):**
+   - `talking` olan modelde `agiz_ac` = `LipSync.mouth` (sesin şiddeti; mevcut ölçü). Ek olarak replik metninden ünlü dizisi (Türkçe a/e/ı/i/o/ö/u/ü; İngilizce yaklaşık): satır süresine yayılır, `agiz_o`/`agiz_e` karışımı.
+   - Ses yoksa (test, ses kapalı) metne göre ritmik.
+   - Konuşmayan ama `chatting` olan figüran hafif oynar.
+   - Kapanış: satır bitince ağız 0,15 sn'de kapanır.
+4. **İfadeler:**
+   - Göz kırpma: herkes, 2–6 sn'de bir, 0,12 sn; konuşurken biraz sık.
+   - Replik başına duygu etiketi:
+     - Önce kuralla: `!` → heyecan/kızgın (kişiye göre), `?` → kaş kalk, `...` → üzgün/düşünceli, gülme sözcükleri ("ha ha", "hah", "heh") → gülümse.
+     - Sonra elle tablo: `i18n/` replik anahtarı → duygu, en çok konuşan 15 kişi için önemli sahneler (Tolga, Hikmet, Nihat, Fatih, Giustiniani, Hasan, Konstantin…). Tablo dosyası `scripts/npc/yuz_duygu.gd` (ya da json).
+   - Animasyon jestleriyle uyum: `laugh_01` → gülümse, `angry_01` → kaş çat.
+   - Dinlerken: konuşana bakan kişi hafif tepki (kaş kalkar, küçük gülümseme; her satırda değil).
+5. **Görünüş:** abartısız, gerçekçi ölçek (komedi ama yüz kauçuk olmasın). Dokunun yırtılması, dişin içinden kafatası görünmesi yok: ağız açılınca iç ağız koyu (ağız içi küçük bir koyu yüz ya da `agiz_ac`'ta dudak arası koyu dokuya düşmeli). Kare kanıtı şart.
+6. **Başarım:** blend shape'ler yalnız ≤ 15 m ve ekranda görünen kişilerde güncellenir; ötekiler 0. Bölüm başına çizim/üçgen değişmez; işlemci süresi ölçülür (önce|sonra, 26 ve 13 gibi kalabalık bölümler).
+
+## Dışında
+- Gövde iskeleti ve animasyonlar, kavrama (`kavrama.gd`), el/kol modelleri (`hand_rig.gd`), eşyalar, mekânlar, evler: dokunma.
+- Seslendirme dosyaları değişmez; yeni ses üretilmez. Replik metni ve denge değişmez.
+- Hitler eski bebek kalır (bilerek).
+- Tripo ya da başka model üretimi YASAK; gerekiyorsa "model iste" satırı.
+
+## Kanıt (tam boy kareler, `docs/_kanit_yuz31/kare/`)
+- Model başına ifade sayfası (otomatik): nötr, `agiz_ac`, `agiz_o`, `agiz_e`, `gulumse`, `uzgun`, `kas_kalk`, `kas_cat`, `goz_kirp`. Önden ve 3/4, yakın (yüz ekranın yarısı). Önce 20 önemli karakter, sonra hepsi (montaj sayfaları).
+- Oyun içi: konuşan karakter yakın planda, 6 karelik dizi (ağız açılıp kapanıyor). Bölümler: 1 (Hikmet), 3 (Büro), 9 (Fatih/Çandarlı), 26 (Giustiniani), 31o.
+- Göz kırpma ve ifade anı kareleri.
+- `sahip_*`: sahibine 10 kare.
+
+## Testler
+- Parse PASS. GDERI=1 ile bölümler ×1: 0, 1, 3, 5, 9, 12, 13, 14, 17, 21, 24, 26, 31o, 44b.
+- Tam paket `tests/run_tests.sh` dört parça (GDERI=1); fail 0, denetim 0.
+- `GDERI=0` ile 5 bölüm: eski bebek bozulmadan.
+- Yeni test: `tests/_yuz31/` ifade sayfası ve morph sayısı denetimi (`YUZAUDIT model=… morph=9 jaw=1`).
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; TEK GÖRSEL DİL; yüz gerçekçi kalır.
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları; Tripo ya da başka model üretimi; ses üretimi; PR;
+  - `pkill`/`killall` (yalnız `kill <pid>`);
+  - `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme;
+  - izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri;
+  - denetim susturma, ölçüt gevşetme.
+- Uzun koşuları arka planda başlatıp turunu bitirme: sonucu alana dek aynı turda kal ya da her fazın sonunda durum.md'ye yaz ve gönder.
+
+## Fazlar (her biri `docs/_kanit_yuz31/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- 0: yüz bulma aracı 5 modelde (fatih, giustiniani, tolga, hikmet, asker_yeniceri); ifade sayfaları; yöntem kararı (morph mı, kemik mi, karışık mı).
+- A: bütün modeller (araç) + GDeri morph taşıma + ağız (LipSync) + göz kırpma; oyun içi konuşma kareleri.
+- B: duygu etiketleri (kural + tablo), dinleyici tepkileri, jest uyumu.
+- C: tam doğrulama + rapor. Bitince durum.md'nin İLK satırı `# G31 durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_yuz31/rapor.md`)
+Hedef tablosu; model → yüz bulundu mu, morph listesi; testler; başarım; hâlâ kötü olanlar; "model iste".
+
+## Süre
+1–1,5 gün.
