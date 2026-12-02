@@ -1,0 +1,92 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/ev29`) göndermek önceden onaylıdır.**
+
+# G29 (Opus): Şehir evleri gerçek modellerle (Tripo ev kiti)
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/ist2-birlesik` f5bbf0f74** (0.99.135 + G27 karakterleri + G26b mekânları + GModel korumaları; 0.99.136 adayı). Kendi dalın: `wip/ev29` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`).
+
+## Neden
+- Sahibinin isteği (1 Aralık): "her şey artık Tripo sayesinde gerçek", "tam bir AA çalışma", "GÖRSEL İNDİRİM YASAK". Kişiler, eşyalar, anıtlar ve mekânlar gerçekçi modellere geçiyor. Şehrin binlerce evi hâlâ prosedürel kutu kiti (`IstEvler`); gerçekçi kişilerin yanında oyuncak gibi duruyor (iki üslup).
+- Ev kiti üretildi ve paketlendi: 32 model, 1453 paleti (soluk kireçtaşı, solgun tuğla bandı, kızıl-kahve kiremit), `IstEvler`'in tipleriyle bire bir (sıra ev, dükkânlı ev, kule ev, kulübe, avlulu konak, han, fırın, demirci, ambar, Latin evi, harap, yanık, teras/düz dam).
+
+## Girdiler (paket dalı `wip/gmekan-paket` f50af6c20; her faz başında `git fetch` + birleştir; izlenmeyen `.import/.uid` çakışırsa yalnız çakışan yerel dosyaları sil)
+- `assets/models/g/ev2/*.glb` (doku 1024, 2,5–5,8 bin üçgen), katalog `assets/models/g/katalog.json` kategori `ev2`. Her kayıtta:
+  - `gercek` {boy, uzun, kisa} m (taban en × derin istemden; boy kat sayısından TAHMİN, ölçmeden güvenme), `ref: "uzun"`;
+  - `kat` (0 yok; 1, 2, 3), `tur` (sira, dam, kose, dukkan, latin, kule, kulube, konak, han, zanaat, harap);
+  - `istem` (modelin tarifi), `durum` (`onayli` ya da şüphe notu).
+- Adlar: `ev1_*` (tek kat: dar_moloz 4×8, orta_badana 6×9 sundurmalı, genis_tastugla 8×10, kerpic_dam 5×6 düz dam, orta_dam 7×7 düz dam + merdiven), `ev2_*` (iki kat, çıkmalı: dar_tastugla 4×8, dar_badana 4,5×9, orta_siva 6×9, orta_ahsap 6×10, orta_moloz 6×9, genis_tastugla 8×11, genis_balkon 7×10, kisa 5×6, kisa_ahsap 6×7, kose 7×8, teras 6×9 dış merdivenli), `ev2k_*` (dukkan_ev_1 6×9, dukkan_ev_2 5×10, latin_evi_1 6×11, latin_evi_2 7×12 mazgallı, kule_ev 5×10 dış merdivenli, kulube_1 4×5, kulube_2 5×6, kulube_3 6×6, konak 12×12 avlulu, han 10×12, firin 6×8, demirci_ev 6×8, ambar_ev 8×10, harap_1 6×9, harap_2 6×8 çatısız, yanik_ev 6×9).
+- Şüpheliler: `ev2k_kulube_1` (kiremitler iri), `ev2k_kulube_2` (kulübeden çok kuleye benzer). Uzakta ya da hiç kullanma; kararı raporla.
+- `GModel` (`scripts/world/gmodel.gd`): `koy`, `kur`, `coklu` (hücreli MultiMesh, `generate_lods`), `gercek_hedef`, `yuzey_y`, ton/doygunluk ayarı.
+
+## Evler oyunda nerede (başlangıç haritası; Faz 0'da tamamla)
+- **v2 şehri (en önemli; 13, 23, 24, 31o, hub bölümleri ve İstanbul gezisi):** `IstSehir` ev hücreleri `sehir.gd` `_mesh_for` → `IstEvler.mesh(v, tip, lod)`, çarpışma `IstEvler.shapes(v, tip)`; varyant tablosu `evler.gd` `YENI` ([cephe, derinlik, kat] × 3 biçim) ve eski `CityHouses` ölçüleri; `plan()`, disk önbelleği `_ob_mesh_oku/_ob_mesh_yaz`.
+- Sokak ve mahalle dokusu: `sokak.gd`, `mahalle_doku.gd` (`IstEvler.ev(...)` doğrudan), `halic_mahalle.gd`, `guneybati.gd`, `cati.gd` (çatı parçaları "c_*").
+- Gece pencere ışıkları ve sokak hayatı: `hayat_uzak_isik.gd`, `hayat_yakin.gd`, `hayat_veri.gd` (`IstEvler.plan` / `pencere_y` ile pencere ve kapı noktaları).
+- Eski dünya: `scripts/world/city_houses.gd` (`CityHouses.build`) + `city_plan.gd` (`SiegeField` uzak şehri, `galata_view.gd`), `scripts/level/byz_city.gd` `_house` (hub meydanı, 6/7/10h/12b/13), `galata.gd` (Latin evleri), `fallen_city.gd` (31o yanık/harap evler), `petrion.gd`, `horn_world.gd`.
+- Kum havuzu kataloğu `scripts/kum/katalog.gd` (`IstEvler.mesh/shapes` kullanır; aynı sonuç ona da geçer).
+
+## Hedef
+1. **Model eşlemesi.** Her varyant (v, tip) için bir ya da birkaç ev modeli: aynı kat sayısı ve tür, en yakın taban ölçüsü. Eksen başına ölçek ±%12 (cephe, derinlik, boy ayrı; host düğümünün `scale`'i ile; `gmodel.gd` imzalarına dokunma). Aşan varyant prosedürel kalır ve "model iste"ye yazılır.
+   - Ön yön: modelin kapı cephesi oyunun sokak cephesine (+z) bakar. Faz 0'da her modelin dört yanını çek, kapı yüzünü ve dönüşünü ölçü tablosuna yaz (`olcum.md`).
+   - Taban: model tabanı zemine oturur (y 0); yamaçta mevcut taş kaide (`_plinth`) kalır, ev havada ya da gömük durmaz.
+2. **Oyun aynı kalır.** Çarpışma (`shapes`) ve tırmanma yükseklikleri (evler.gd başlığı: basamak 0,40; sundurma/saçak 2,2; saçak 3,4 / 5,8 / 8,4; teras korkuluğu 1,0) değişmez. Görünen model buna oturur:
+   - Yürünen üst yüzeyler (dam, teras, sundurma, saçak tutamağı) ile çarpışma üstü farkı ≤ 8 cm; cephe düzlemi ile çarpışma yüzü farkı ≤ 15 cm (sonda karesi ve ölçüm satırı: `tests/_mekan26b/sonda.tscn` kalıbı).
+   - Tutmuyorsa: çarpışmayı değil eşlemeyi değiştir (başka model ya da o varyant prosedürel).
+   - Oyuncu modelin içinden geçmez, görünmez duvara çarpmaz; kapı ve pencere nişi düzlemin önüne taşan çarpışma yok.
+3. **Işıklar ve hayat noktaları modele uyar.** Gece pencere ışıkları, kapı önü noktaları, duvar kandilleri modelin gerçek pencere/kapı yerlerinde (model başına ölçülmüş pencere/kapı tablosu). Havada asılı ya da duvarın ortasında parlayan ışık kalmaz. Ölçülemeyen modelde ışık kurulmaz, raporlanır.
+4. **Çeşit.** 32 model binlerce evde: komşu iki ev özdeş olmaz (aynı sokak cephesinde aynı model ardışık değil); ayna (x) ve örnek başına hafif ton farkı (MultiMesh örnek rengi ya da ton parametresi, palet içinde ±%5). Prosedürel ekler (sundurma, sandık, merdiven, tente, ağaç) modelle çakışmıyorsa korunur; çakışan ek kurulmaz.
+5. **Ayrıntı katmanları ve başarım.**
+   - Yakın (lod 0) ve orta (lod 1): model (`coklu`, hücreli MultiMesh; orta katta `generate_lods` ya da azaltılmış ağ).
+   - Uzak (lod 2): prosedürel düz renkli kütle kalabilir, ama GÖRÜNEN rengi modelin ortalama rengiyle aynı (evler.gd renk kuralı; ΔRGB ≤ %6, gündüz ve gece aynı karede ölçülür). Yakından uzağa geçişte sıçrama yok.
+   - Bütçe (bölüm başına, önce|sonra): çizim çağrısı ≤ önce + %15, üçgen ≤ 2×, video belleği ≤ önce + 300 MB; yükleme süresi önceden kötü değil, `YUKLEMEAUDIT_KESIN` 0. Disk önbelleği anahtarı modeli de içerir (eski önbellek yanlış ev göstermesin).
+6. **Eski dünya ve özel yerler.** `CityHouses`/`CityPlan` evleri (uzak şehir, Galata görünüşü), `ByzCity._house` (hub meydanı sıra evleri), `galata.gd` (Latin evleri), `fallen_city.gd` (31o: yanık/harap modelleri), `petrion.gd`, `horn_world.gd` aynı eşlemeyle. Ya hep ya hiç: aynı karede yarısı model yarısı kutu ev olmaz; olacaksa o yer prosedürel kalır ve raporlanır.
+7. **Varsayılan.** Kabul edilen yer varsayılan AÇIK (yer başına bayrak; `GMODEL=0` hepsini kapatır, eski prosedürel kit bozulmadan çalışır). Son raporda yer → açık/kapalı tablosu.
+
+## Dışında
+- Surlar ve kuleler (G26c: `surlar*.gd`, `sur_*`, `deniz_set.gd`, `blak_set.gd`, `galata_sur.gd`, `eski_sur.gd`), anıtlar ve mekânlar (G26b/c), karakterler (G27, `scripts/npc/`), Tolga'nın eşyaları (G28: `scripts/player/`, `Items.build`, `cannon_crew.gd`): dokunma.
+- `sehir.gd` ortak dosya (G26c uzak sur hücrelerinde çalışabilir): ev dışı satırlara dokunma, değişikliği küçük tut; asıl iş `evler.gd`, `city_houses.gd` ve yeni dosyalarda.
+- `assets/models/g/` altında üretim yok; Tripo ya da başka model üretimi yasak. Gereken model benden: "model iste" satırı (ad, ölçü, tarif, neden).
+- Replik, ses, müzik, denge ve bölüm akışı değişmez.
+
+## Kanıt (tam boy kareler, `docs/_kanit_ev29/kare/`)
+- Önce/sonra aynı açıdan:
+  - v2 sokağı göz hizasında (1,6 m) ve 0,5 m yakından cephe; köşe başı; yamaç (kaide);
+  - 70 m tepeden mahalle (özdeş kopya ve dizilim);
+  - 300 m uzaktan şehir (lod geçişi, renk);
+  - gece aynı sokak (pencere ışıkları);
+  - hub meydanı (6, 13), Galata (27), 31o yanık ev sokağı, 24 Ayasofya yolu, 23, 43o drone bakışı (`WALLS_AT`).
+- Sonda kareleri: dam/teras/sundurma üstünde duran oyuncu; tırmanma noktası (saçağa tutunma).
+- Gerçekçi karakterle aynı karede (GDERI=1): kapı, pencere ve kat yüksekliği insana göre doğru.
+- `sahip_*`: sahibine 10 kare.
+
+## Testler (hepsi rapora, çıktılarıyla)
+- Parse PASS. Sözleşme altılısı birebir: SURSOZLESME 13/8, SUROYUN 519/0/0/0, WALKTHRU 7/7, ESYATEST, HALICSONDA 661, MARMARASONDA 1837.
+- Ev bölümleri bütün çeşitleriyle ×2 (`MAXFPS=20`): 6, 7, 8y, 10h, 12b, 13, 17o, 21o, 23, 24, 26, 27, 31o, 41o, 42b, 43o ve İstanbul gezisi; CITYCHECK 24/31o, STREETCHECK, ISTBOS %0, FLIGHTCHECK, WALKCHECK, MAPCHECK, ZFIGHT 0.
+- Tam paket `tests/run_tests.sh` dört parça (GDERI=0) ve `GMODEL=0` ile ev bölümleri ×1 (eski kit). Fail 0, denetim 0 (`VISAUDIT`, `WALKTHRU`, `ZFIGHT`, `GORUNMEZZEMIN`).
+- Başarım: bölüm başına çizim, üçgen, video belleği, yükleme süresi (soğuk ve ılık önbellek) önce|sonra tablosu.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL; TARİH (1453; Galata'da Ceneviz evleri).
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları; Tripo ya da başka model üretim isteği; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR;
+  - `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme;
+  - izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri;
+  - denetim susturma, ölçüt gevşetme.
+- Uzun koşuları arka planda başlatıp turunu bitirme: sonucu alana dek aynı turda kal ya da her fazın sonunda durum.md'ye yaz ve gönder (önceki yardımcıların turları yarıda kesilince durdu; yazılmamış iş kaybolur).
+
+## Fazlar (her biri `docs/_kanit_ev29/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- 0: paket birleştirme; evlerin haritası (yer → kurucu → varyantlar → sayı); model ölçü tablosu (`olcum.md`: gerçek en/derin/boy, kapı yüzü, saçak/dam/teras yüksekliği, pencere ve kapı noktaları); varyant → model eşleme tablosu (eksen çarpanları); pilot planı.
+- A: pilot (v2'de tek mahalle, ör. 24 Ayasofya yolu ya da 13 hub çevresi) + kanıt + sonda + başarım.
+- B: bütün v2 şehri + mahalle dokusu + gece ışıkları.
+- C: eski dünya ve özel yerler (CityHouses/CityPlan, ByzCity meydanı, Galata, 31o, Petrion, Haliç).
+- D: tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G29 durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_ev29/rapor.md`)
+1. Hedef tablosu (madde → sonuç → kare).
+2. Varyant → model → ölçek tablosu; yer → açık/kapalı.
+3. Testler.
+4. Başarım ve yükleme.
+5. Hâlâ kötü olanlar.
+6. "Model iste" listesi (ad, ölçü, tarif, neden).
+
+## Süre
+1,5–2 gün.
