@@ -1,5 +1,31 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 13:20 UTC:**
+> - **tam138g1** (GDERI=1, 3d5947094): 457 PASS, fail 0. Tek denetim satırı: VISAUDIT float 19 `=flee` tayfa (arms_folded, 0,55 m); kökü bakılacak.
+> - **0.99.137 adayı:** `yerel/aa27fix` = `wip/b137` = `wip/aa27fix` 18036cdd9. İçerik:
+>   - GDeri her zaman açık;
+>   - G29 ev kodu (bayrak kapalı);
+>   - G28b model kollar;
+>   - düello kalkanı model + sol el;
+>   - Osmanlı kalkanı osm2;
+>   - askerler %12 geniş / %5 uzun;
+>   - Yaratıcı Menüsü düğmesi;
+>   - beş parmaklı kaftan kolu (iskeletli, GRIPS_MODEL kaftan yeniden uydurulmalı);
+>   - kadro8 + eşleme.
+>   - İçe aktarma ve parse PASS.
+> - **G31 yüz açıldı:** session_01RAjzxJPjZR27AuuBDbyRJL → `wip/yuz31` (danışman 15 düzeltme + 4 karar: kemik ağırlıklı, rig.mood'a bağlı, 20 önemli karakter tam set); bekçi `bekle_g31.sh`.
+> - **G29b sürüyor.** byz_ev_62/66/70/74 paket dalında (909ff7a2e). ev3 171/171 paketli.
+> - **Sahibinin yeni istekleri (2 Aralık öğleden sonra):**
+>   - tüfek tutuşu kötü;
+>   - top başında boş el havada;
+>   - uzak kalabalık (karşı kıyı, kayıkçılar) eski (IstHayat `insan` katmanı ve benzerleri);
+>   - Bölüm 0'da eski bebekler ve eski yuvarlak kalkanlar;
+>   - Giustiniani hep sırıtıyor (dokuda boyalı; G31 model_iste);
+>   - yaratıcı düğmesi (yapıldı);
+>   - askerler geniş ve uzun (yapıldı, kare bekliyor).
+> - Hayvanlar oyunda Tripo modeli kullanmıyor (13 model atıl). Kedi/tavuk iskelet + yürüme üretimde (`/root/is/tripo/hayvan/rig_kt.sh`). Sonraki yardımcı G30: hayvanlar + uzak kalabalık.
+> - Kapsam koşusu `/root/is/kv/kapsam137.sh` (36 bölüm, tam günlük) → `/root/is/kv/kapsam137/ozet.txt`.
+
 > **DURUM 2 Aralık 11:30 UTC:**
 > - **G29b açıldı:** session_01RAjzxMb4XqEn7Mv2ysKasP → `wip/ev29b`.
 >   - Yazı: `docs/_ajan/gorev/G29b_ev.md` @ 771599598; danışman 15 düzeltme + 5 karar.
