@@ -1,5 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 04:20 UTC:**
+> - **G28 Faz A TAMAM** (5f8e3d9e3; kareler tam boy bakıldı):
+>   - Çanta/cep eşyaları, Telsiz-Kumanda ve Büro makinesi Tripo modelinde (`EsyaModel`); önce/sonra belirgin iyi.
+>   - **KARAR 3 (c):** birinci şahıs el bugünkü çizgi film `HandRig`'de kaldı. Kişi modelinin eli 3–5 doku pikseli/cm, 0,4 m'den bulanık ve köşeli. Sonuç: aynı karede iki üslup (gerçek eşya, çizgi el).
+> - **Çözüm yolu (G28b):** yalnız ön kol + el modelleri; bütün doku kola, ~30 px/cm.
+>   - Tripo `kol/`: `kol_tolga` (siyah redingot), `kol_tolga_pijama`, `kol_tolga_kaftan`, `kol_hikmet` (hırka + bant), `kol_nihat` (gri takım); `smart_low_poly=false`, 30 bin yüz, doku 2048 (küçültme yok).
+>   - Sonra Blender'da parmak iskeleti + otomatik ağırlık; `HandRig` arayüzü (`pose/press/curl/attach`) bu iskelete bağlanır, sol el ayna.
+>   - G28 bitince G28b yardımcısı ya da ben.
+
 > **DURUM 2 Aralık 04:05 UTC:**
 > - **G26c Faz 0 TAMAM** (eca728ce8):
 >   - Kara surlarında ölçüye ve sur yoluna birlikte uyan kule modeli yok: modellerde sur yolunun 12,03 m'deki yan kapısı yok.
