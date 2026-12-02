@@ -1,0 +1,14 @@
+{
+ "isler": [
+  {
+   "ad": "sur_ic_panel4",
+   "yuz": 6000,
+   "istem": "Highly detailed 3D game asset render, true-to-scale architectural proportions, real materials with a subtle painterly finish matching a modern animated feature film, isolated on a plain light grey background, three-quarter view from slightly above, the whole object fully visible, NO ground, NO terrain, NO base plate, no people, absolutely NO text, NO letters, NO logos. Theodosian Land Walls of Constantinople in 1453. Muted, weathered palette of 1453: pale grey-beige limestone ashlar with thin faded red-brown brick bands, aged and dusty, dirt and moss streaks near the bottom, desaturated colours, NO bright stripes, NO saturated orange. A single TILEABLE panel of the INNER curtain wall only, a tall narrow block: exactly 6 m wide, 12 m tall and 5 m thick, so it is TWICE as tall as it is wide and almost as thick as it is wide; on top a flat stone wall-walk 4 m wide with a crenellated parapet (merlons and gaps) along the outer edge and a low plain parapet along the inner edge; the outer face has one small arrow slit; BOTH the left and the right ends are plain straight vertical cut faces showing the solid masonry core, so identical panels can be placed side by side to form a continuous wall. No towers, nothing attached."
+  },
+  {
+   "ad": "sur_dis_panel4",
+   "yuz": 5000,
+   "istem": "Highly detailed 3D game asset render, true-to-scale architectural proportions, real materials with a subtle painterly finish matching a modern animated feature film, isolated on a plain light grey background, three-quarter view from slightly above, the whole object fully visible, NO ground, NO terrain, NO base plate, no people, absolutely NO text, NO letters, NO logos. Theodosian Land Walls of Constantinople in 1453. Muted, weathered palette of 1453: pale grey-beige limestone ashlar with thin faded red-brown brick bands, aged and dusty, dirt and moss streaks near the bottom, desaturated colours, NO bright stripes, NO saturated orange. A single TILEABLE panel of the OUTER curtain wall only, a narrow block: exactly 6 m wide, 8.5 m tall and 2.6 m thick, so it is clearly taller than it is wide; on top a narrow stone wall-walk 1.6 m wide with a crenellated parapet (merlons and gaps) along the outer edge; the outer face has two small arrow slits; BOTH the left and the right ends are plain straight vertical cut faces showing the solid masonry core, so identical panels can be placed side by side to form a continuous wall. No towers, nothing attached."
+  }
+ ]
+}

@@ -1,5 +1,23 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 03:40 UTC:**
+> - **Kredi:** sahibi ekledi → 25.435.
+> - **Paket `wip/gmekan-paket` f51705a65:**
+>   - `sur4` kuleleri: sekizgen, altıgen, yarım yuvarlak, kapı kulesi.
+>   - Döşenebilir sur panelleri `sur_ic_panel4` / `sur_dis_panel4`; kalınlık %26–29 ince, katalog notunda.
+> - **G26c açıldı:** session_01RAjzxJEg75Le7Vo56S6Xg6 → `wip/sur26c` (yazı `docs/_ajan/gorev/G26c_sur.md`, danışman düzeltmeleri + kararlar); bekçi `bekle_g26c.sh`.
+> - **İkinci karakter dalgası `kadro7` başladı** (25 kişi, ~5.400 kredi, iki işçi):
+>   - adlılar: Karaca, Grant, Kasım, İsmail Hamza, Yakovos, genç Hikmet, çocuk Vlad;
+>   - tipler: osm_kalpak, osm_esir, s1977 ×3, s2026 ×2, büro memur/memure;
+>   - çağ hayaletleri ×7;
+>   - yeniçeri mavi/yeşil.
+>   - Liste `devir/tripo/kadro7.json`.
+> - **`esya6`:** `silah_mizrak`, `esya_kepce`, `esya_testere` (G27'nin "model iste" listesi).
+> - **Bekçiler:** `bekle_k7.sh`, `bekle_g28.sh`, `bekle_g26c.sh`, tam136 (`tam136_ozet.txt` BITTI).
+> - **Dalga bitince:**
+>   - parmak nakli + paket (`paket_ve_dal.sh` kalıbı) → `wip/gkadro-paket`;
+>   - eşleme: `g_deri_esleme.gd` tip listeleri, adlılar `SPK_*`, `cag_hayaleti` türü → model (toga/legion/bork/fedora/byz/astro ve 14'ün hayaletleri). Bunu ben yaparım (G27 kapandı).
+
 > **DURUM 2 Aralık 03:20 UTC:**
 > - **0.99.135 YAYINDA:** CI #355; macOS 1.543 MB, exe 1.606 MB (sınır 2 GB).
 > - **G26b ve G27 durdu** (son turları hatayla bitti, 00:51/00:57).

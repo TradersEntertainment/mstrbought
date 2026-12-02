@@ -1,0 +1,152 @@
+[
+ {
+  "ad": "karaca_bey",
+  "rol": "lider",
+  "yuz": 9000,
+  "tarif": "Karaca Bey, the Ottoman Rumelian commander (beylerbeyi) in 1453: a long dark blue kaftan with a gold-embroidered collar worn over a mail shirt, a tall dark lambswool kalpak hat, a full dark beard and moustache, a broad sash with a sabre scabbard (no sword in hand), tall leather boots, a stern weathered face"
+ },
+ {
+  "ad": "grant",
+  "rol": "sivil",
+  "yuz": 8000,
+  "tarif": "Johannes Grant, a German military engineer in Byzantine service in 1453: a practical grey-brown wool doublet and dark hose, a leather work apron with a belt of measuring tools and a plumb line, bare head with ginger-brown hair and a short full beard, sturdy boots, a clever sceptical face"
+ },
+ {
+  "ad": "kasim",
+  "rol": "isci",
+  "yuz": 8000,
+  "tarif": "Kasım, the Ottoman chief sapper (lağımcıbaşı) in 1453: a dark olive-green wool kaftan tucked up at the waist, a small white turban, a dark beard and moustache, earth-stained baggy trousers, leather knee pads and a leather apron, strong arms, a determined face"
+ },
+ {
+  "ad": "ismail_hamza",
+  "rol": "lider",
+  "yuz": 8000,
+  "tarif": "İsmail Hamza, the Ottoman Sultan's envoy in 1453: a long dark teal-green silk kaftan with an embroidered sash, a white turban of medium size, a neatly trimmed dark beard, soft leather boots, a dignified diplomatic face"
+ },
+ {
+  "ad": "yakovos",
+  "rol": "isci",
+  "yuz": 8000,
+  "tarif": "Yakovos, an old Greek fisherman of Constantinople in 1453: a patched brown wool tunic, a rough brown hooded cloak with the hood up, a long grey beard, a weathered tanned face, knee-length trousers, simple leather sandals"
+ },
+ {
+  "ad": "hikmet_genc",
+  "rol": "sivil",
+  "yuz": 8000,
+  "tarif": "Hikmet as a young man in Istanbul in 1977, about twenty-five years old, an apprentice electrician: thick-rimmed glasses, full dark hair with sideburns, a dark moustache, a kind clever face; a brown corduroy jacket over a patterned shirt with a wide collar, flared trousers, brown leather shoes"
+ },
+ {
+  "ad": "vlad_cocuk",
+  "rol": "sivil",
+  "yuz": 7000,
+  "tarif": "Vlad Dracula as a CHILD of about eleven, a hostage at the Ottoman court in Edirne in 1442, with CHILD proportions: a pale thin boy with long straight black hair and intense eyes, a small dark red kaftan of Ottoman cut with a fur collar, soft boots"
+ },
+ {
+  "ad": "osm_kalpak",
+  "rol": "asker",
+  "yuz": 8000,
+  "tarif": "an Ottoman light cavalryman (akıncı) in 1453: a tall black lambswool kalpak hat, a short red kaftan over a mail shirt, a cloth sash, baggy trousers tucked into tall riding boots, a dark moustache, no weapon in hand"
+ },
+ {
+  "ad": "osm_esir",
+  "rol": "sivil",
+  "yuz": 7000,
+  "tarif": "a Byzantine prisoner of war in 1453: a torn dirty off-white linen tunic, bare feet, dishevelled hair, a short unkempt beard, a tired frightened face, no rope, no chains"
+ },
+ {
+  "ad": "s1977_erkek",
+  "rol": "modern",
+  "yuz": 7000,
+  "tarif": "an ordinary Istanbul man in 1977: a brown suit jacket with wide lapels, an open-collar patterned shirt, flared trousers, brown shoes, a thick moustache, side-parted dark hair"
+ },
+ {
+  "ad": "s1977_kadin",
+  "rol": "modern",
+  "yuz": 7000,
+  "tarif": "an ordinary Istanbul woman in 1977: a knee-length A-line dress with an orange and brown pattern, a light beige cardigan, shoulder-length curled brown hair, low-heeled shoes"
+ },
+ {
+  "ad": "s1977_cocuk",
+  "rol": "modern",
+  "yuz": 7000,
+  "tarif": "an Istanbul boy of about nine in 1977 with CHILD proportions: a striped t-shirt, short shorts, white knee socks, canvas sneakers, a bowl haircut"
+ },
+ {
+  "ad": "s2026_erkek",
+  "rol": "modern",
+  "yuz": 7000,
+  "tarif": "an ordinary Istanbul man in 2026: a dark navy puffer jacket, a grey hoodie, slim jeans, white sneakers, a short trimmed beard, short dark hair"
+ },
+ {
+  "ad": "s2026_kadin",
+  "rol": "modern",
+  "yuz": 7000,
+  "tarif": "an ordinary Istanbul woman in 2026: a beige trench coat over a black sweater, blue jeans, white sneakers, long dark hair in a ponytail, a canvas tote bag on her shoulder"
+ },
+ {
+  "ad": "buro_memur",
+  "rol": "modern",
+  "yuz": 7000,
+  "tarif": "an anonymous male clerk of a 1977 Turkish government office: a grey-brown suit, a beige shirt with a thin dark tie, black sleeve protectors on the forearms, side-parted hair, a moustache, a tired bureaucratic face"
+ },
+ {
+  "ad": "buro_memure",
+  "rol": "modern",
+  "yuz": 7000,
+  "tarif": "an anonymous female clerk of a 1977 Turkish government office: a mustard-yellow blouse with a bow at the neck, a knee-length brown skirt, a brown cardigan, glasses on a chain, hair in a neat bun"
+ },
+ {
+  "ad": "roma_senator",
+  "rol": "sivil",
+  "yuz": 7000,
+  "tarif": "a Roman senator of the 1st century: a white wool toga with a broad purple stripe, leather sandals, receding grey hair, clean-shaven, a proud face"
+ },
+ {
+  "ad": "roma_lejyoner",
+  "rol": "asker",
+  "yuz": 8000,
+  "tarif": "a Roman legionary of the 1st century: a red wool tunic, segmented iron armour (lorica segmentata), an iron galea helmet with cheek guards, a leather belt with apron strips, hobnailed sandals, no weapon in hand"
+ },
+ {
+  "ad": "hacli_sovalye",
+  "rol": "asker",
+  "yuz": 8000,
+  "tarif": "a 13th-century crusader knight: a white surcoat with a red cross over chain mail, a mail coif with the face visible, a short brown beard, leather belt, mail leggings, no weapon in hand"
+ },
+ {
+  "ad": "bizans_pecheli",
+  "rol": "sivil",
+  "yuz": 7000,
+  "tarif": "a Byzantine noblewoman of the 12th century: a long dark blue silk dress with gold borders, a long white veil covering the hair and shoulders, a calm face"
+ },
+ {
+  "ad": "fotrlu_1920",
+  "rol": "sivil",
+  "yuz": 7000,
+  "tarif": "an Istanbul gentleman in the 1920s: a grey felt fedora hat, a brown three-piece wool suit, a white shirt with a dark tie, a pocket-watch chain, a neat moustache, polished shoes"
+ },
+ {
+  "ad": "fesli_efendi",
+  "rol": "sivil",
+  "yuz": 7000,
+  "tarif": "a late Ottoman effendi around 1900: a red fez with a black tassel, a long dark frock coat (istanbulin) buttoned to the neck, dark trousers, polished shoes, a curled moustache"
+ },
+ {
+  "ad": "astronot",
+  "rol": "modern",
+  "yuz": 8000,
+  "tarif": "a modern astronaut: a white spacesuit with blue and grey details, the helmet off and clipped at the belt, short hair, a calm smile, no lettering, no flags, white boots"
+ },
+ {
+  "ad": "asker_yeniceri_mavi",
+  "rol": "asker",
+  "yuz": 9000,
+  "tarif": "an Ottoman janissary in 1453: a long dark blue kaftan with the front skirts tucked into a wide orange sash, a tall white felt börk with a long fold falling down the back and a small gold spoon holder in front, baggy blue trousers, red leather boots, a big curled moustache, no weapon in hand"
+ },
+ {
+  "ad": "asker_yeniceri_yesil",
+  "rol": "asker",
+  "yuz": 9000,
+  "tarif": "an Ottoman janissary in 1453: a long dark green kaftan with the front skirts tucked into a wide red sash, a tall white felt börk with a long fold falling down the back and a small gold spoon holder in front, baggy dark trousers, yellow leather boots, a dark beard and moustache, no weapon in hand"
+ }
+]
