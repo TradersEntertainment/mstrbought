@@ -1,5 +1,33 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 17:45 UTC:**
+> - **0.99.137 adayı `yerel/aa27fix` 375a97753** (= `wip/aa27fix`). İçerik:
+>   - tüfek tutuşu;
+>   - top başında boş el (`hand_tuck`);
+>   - nötr yüz eşlemesi (giustiniani2, niko2, tolga2);
+>   - Tolga kılık eşlemesi (`_tolga_ad`: 6 → 7 hologramı, 15 pijama);
+>   - 6 tüccarı `ordu_pazarci`;
+>   - yeni mızrak (`Blades.mizrak`);
+>   - 20 teslim uzanması (otomatik test kalıntısı);
+>   - çeviri dosyaları (Yaratıcı Menüsü).
+> - Testler: hepsi PASS, denetim 0.
+>   - 66 Tolga çeşidi koşusu, 11 Bölüm 6 çeşidi, 23 mızrak/20 koşusu, top/yüz 14 koşusu.
+>   - Tam paket `tam139.sh` koşuyor (17:45).
+> - **G31 BİTTİ ama birleştirilmedi.** Kareler sahibine gösterilemez: ağız içi siyah delik, 3/4'te taşma, kapak yaması. Paket dalını birleştirmediği için düzeltme notunu da görmedi.
+>   - **G31b açıldı:** session_01RAjzxKLnk2xbPAgN4gnLFY → `wip/yuz31b`.
+>   - Taban `wip/yuz31b-taban` 546d86a5a: G31 + aday + görev yazısı `docs/_ajan/gorev/G31b_yuz.md`.
+>   - Danışman 20 düzeltme + 4 karar: COLOR_0 ağız içi, YUZTASMA, açıklık %1,2–1,6, gözlüklüde kapak yok, kadro9 yüzleri.
+>   - Bekçi `bekle_g31b.sh`.
+> - **G29b:** Faz 0–C TAMAM; istediği modeller paket dalında (9f06b925). Bekçi `bekle_g29b.sh`.
+> - **B20 "sol yumruk" kökü:** otomatik testin anlık kipi (8–10 gerçek kare) `reach_grab` bırakılmadan sonraki taşımaya geçiyordu. Oyunda yok; 20'de anlık kipte atlanır.
+> - **Kredi ≈170.** Kalan 27 boyalı model ≈5.800; sahibine soruldu.
+> - **Açık:**
+>   - ok demeti (42);
+>   - 19 `=flee` havada tayfa;
+>   - kaftan `GRIPS_MODEL`;
+>   - uzak kalabalık ve hayvanlar (G30);
+>   - G31b teslimi → 0.99.138.
+
 > **DURUM 2 Aralık 15:50 UTC:**
 > - **Tüfek tutuşu (görev 37) bitti:** `yerel/aa27fix` f7fa1ba78.
 >   - Sol el ön kundağın ölçülen kesit ortasında; parmaklar sağdan sarıyor.
