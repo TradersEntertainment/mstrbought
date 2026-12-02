@@ -1,0 +1,87 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/sur26c`) göndermek önceden onaylıdır.**
+
+# G26c (Opus): Surlar gerçek modellerle (modüler sur kiti) ve mekânların kalanları
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/ist2-birlesik` <TABAN26C>** (0.99.136 adayı: G26b mekânları, G27 karakterleri). Kendi dalın: `wip/sur26c` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`).
+
+## Neden
+- Sahibinin isteği (1 Aralık): "surları ve yerleri de onlara göre ayarla", "tam bir AA çalışma". Kişiler ve eşyalar gerçekçi modellere geçti; surlar hâlâ prosedürel kutu ve silindir (`scripts/world/ist/surlar*.gd`, `sur_kule.gd`, `deniz_set.gd`, `blak_set.gd`, `galata_sur.gd`, eski dünyada `eski_sur.gd`/`siege_field.gd`).
+- G26'nın sur pilotu reddedildi (`docs/_ajan/gorev/G26_gorsel_denetim.md` "Sur pilotu"):
+  - 08 poterna: mazgal ve lentolar gökyüzünde asılı;
+  - 05: dendan yok, turuncu leke;
+  - 04: kule yerine eğik levha;
+  - 03 ve 06: sandıklar havada;
+  - 01, 09, 10: yeni parçalar parlak şeftali, eskiler soluk bej (iki üslup).
+  Bu beşi bu görevin kabul ölçütüdür: hiçbiri tekrar etmeyecek.
+- G26b mekânları bitirdi; ikinci göz (Fable) ve G26b'nin kendi "hâlâ kötü" listesi aşağıdaki "mekân kalanları"nı bıraktı.
+
+## Girdiler (paket dalı `wip/gmekan-paket`; her faz başında `git fetch` + birleştir; izlenmeyen `.import/.uid` çakışırsa yalnız çakışan yerel dosyaları sil)
+- `assets/models/g/mekan2/` (katalog `assets/models/g/katalog.json`, `gercek`/`ref`/`doygunluk`; `GModel.gercek_hedef`):
+  - kara surları `sur3`: `sur_ic_sur_dilim3` (20 × 12 × 5), `sur_dis_sur_dilim3` (20 × 8,5 × 2,5), `sur_dis_kule3` (4,5 × 4 × 13; 8 m'de içinden geçen sur yolu geçidi), `sur_ic_kule_kare3` (9 × 11 × 19; 12 m'de iki yan kapı), `sur_dis_kapi3` (24 × 18 × 5);
+  - yeni `sur4` (paketlenince gelir): `sur_ic_kule_sekiz4` (sekizgen, 10 × 19), `sur_ic_kule_alti4` (altıgen, 10 × 18), `sur_dis_kule_yarim4` (yarım yuvarlak dış kule, 7 × 5 × 12; 8 m'de geçit), `sur_kapi_kulesi4` (kapı kulesi, 12 × 12 × 22; sol yanda kapı kemerinin başlangıcı, sağda 12 m'de sur yolu kapısı);
+  - deniz: `deniz_sur_dilim`, `deniz_kule_kare`, `deniz_kule_yuvarlak`, `deniz_kapi`; Blakherna: `blakherna_dilim`, `blakherna_kule`; Galata: `galata_dilim`, `galata_kule`;
+  - mekân: `tekfur3`, `tas_kopru2` (kambur güverte: oyun güvertesine oturmadı), `otag3`, `kis_agaci_1..3` ve öbürleri.
+- Dokular `assets/models/g/mekan2/doku/` ve `MekanDoku` (`scripts/level/mekan_doku.gd`: dokulu duvar/zemin/halka/koni; UV metreyle).
+- Ölçü ve kanıt araçları G26b'den: `tests/_mekan26b/` (`kare.tscn`, `kareler.sh`, `bakislar.tsv`, `sonda.tscn`, `olcum_tablo.py`).
+
+## Hedef
+1. **Sur kiti (en önemli).** Prosedürel sur görünür ağının yerine modüler model parçaları; çarpışma, sur yolu, merdiven, poterna, mazgal, gedik ve oyun noktaları BİREBİR aynı kalır (görünüş değişir, oyun değişmez).
+   - Pilot: önce tek kesim (Mesoteikhion/Romanos, `GM_PILOT`), kare kabulü (aşağıdaki kanıt), sonra yayılma.
+   - Kesimler: kara surları (yeni set `SurSet`/`SurSetSahne`/`SurOyun`, hub `SurSetHub`, v2 şehri `IstSurlar`), eski dünya (`EskiSur`, `SiegeField` uzak kara surları), deniz surları (`deniz_set.gd`, `marmara_sur.gd`, `halic_sur.gd`), Blakherna (`blak_set.gd`), Galata (`galata_sur.gd`, `galata_kule.gd`).
+   - Dilimler kesimin gerçek uzunluğuna bölünür (ölçek ±%10 içinde; daha fazlası ayrı parça), kuleler kendi yerinde ve kendi tipinde (kare/sekizgen/altıgen iç, kare/yarım yuvarlak dış, kapı kulesi). Kule tipleri prosedürel kurucunun tipinden (`sur_kule.gd`).
+   - Birleşim yerleri: dilim ile kule arasında boşluk, taşma, iç içe yüz yok; dendan çizgisi kesintisiz; sur yolu kulenin geçidinden/kapısından geçer (oyuncu modelin içinde kalmaz, başı tavana girmez).
+   - Gedikler ve hasar (yıkık sur aşamaları, `gedik_dunya`) model parçalarında da görünür: yıkık dilim yerinde prosedürel moloz + kırık kenar ya da model kesimi; ya hep ya hiç (yarısı model yarısı kutu olmaz).
+   - Hepsi tek palet (soluk gri-bej kalker, solgun tuğla bandı); doygunluk ve ton `GModel` ton ayarıyla eşitlenir; eski parçalarla yan yana iki renk olmaz.
+   - Uzak görünüş (LOD, uzak hücreler) aynı modellerden; uzakta kutu sur kalmaz.
+   - Sur pilotu varsayılan AÇIK olur ancak bütün kesimlerde tek üslup sağlanırsa; sağlanmazsa `GMODEL_SUR=1` arkasında kalır ve rapor "kalan" listesini verir.
+2. **Mekân kalanları** (G26b raporu §1 "hâlâ kötü" + ikinci göz):
+   - Otağ (9, 10a, 13, 25, 43o): dış kabuk (`otag3`, 14 m) içerideki geniş salona göre küçük kalıyor. Otağın çevresine kumaş çevre perdesi (saraperde/zokak: 2,5–3 m yüksek, kırmızı desenli kumaş, ahşap direkli, kapılı) ve iç-dış uyumu: ya iç salon dış kabuğa sığar (konik tavanlı yuvarlak iç), ya dış çok bölmeli otağ takımına büyür. Karar raporda; çarpışma ve Bölüm 25 halkaları korunur.
+   - Lağım tüneli (21o): tuğla kutu koridor yerine toprak duvar, ahşap dikme ve tavan kalası (1453 lağımları), yer yer kazma, sepet, kandil; dar ve eğri. Oyun yolu ve uzunluğu aynı.
+   - Tekfur Sarayı (v2 şehri, `kuzeybati_saray.gd` + `tekfur3`): "piramit çatılı kutu yığını" görünümü: gövde modeli sur kiti ile tek üslupta birleşir; avlu duvarı ve kuleler sur parçalarından.
+   - Lykos köprüsü: dere yatağı (taş kıyılı, sulu), köprü ona göre; `tas_kopru2` güvertesi kamburdu (oyun güvertesine oturmuyorsa prosedürel güverte + modelin kemerleri).
+   - Edirne (34o): arkadaki dokusuz beyaz cami ve bloklar; cami 1452'de var olanlardan (Üç Şerefeli, Eski Cami) olmalı, Selimiye (1575) silueti değil. Model yoksa "model iste" ve dokulu prosedürel geçici.
+   - Ordugâh meydanı (9): karenin yarısı boş toprak; yerdeki anlamsız beyaz parçalar; mutfak yalağı ve çit ilkel; tepeden çadırlar eşit aralıklı özdeş kopya (çeşit ve dizilim).
+   - Büro koridoru tavanında çift armatür; Bukoleon'un sura göre açısı; Küçük Ayasofya'nın köşesi.
+
+## Dışında
+- Karakterler ve NPC eşyaları (G27, `scripts/npc/`), Tolga'nın kolları ve eşyaları (G28: `scripts/player/`, `Items.build`, `cannon_crew.gd`): dokunma.
+- Şehir evleri (G29). `assets/models/g/` altında üretim yok; model benden ("model iste" satırı).
+- Replik, ses, müzik, denge ve bölüm akışı değişmez.
+
+## Kanıt (tam boy kareler, `docs/_kanit_sur26c/kare/`)
+- Sur, kesim başına: ovadan (göz hizası ve 30 m), hendek kıyısından, sur yolundan (yürürken), peribolostan, kule içi geçitten, poternadan, gedikten; tepeden 70 m. Önce/sonra aynı açıdan.
+- Ret ölçütleri karesi: G26 pilotunun 01–10 karelerinin aynı açıları (asılı mazgal, dendan, eğik levha, havada sandık, iki renk).
+- Mekân kalanları: her madde önce/sonra, göz hizası ve tepeden.
+- `sahip_*`: sahibine 10 kare.
+
+## Testler (hepsi rapora, çıktılarıyla)
+- Parse PASS. Sözleşme altılısı birebir: SURSOZLESME 13/8, SUROYUN 519/0/0/0, WALKTHRU 7/7, ESYATEST, HALICSONDA 661, MARMARASONDA 1837.
+- Sur bölümleri bütün çeşitleriyle ×2 (`MAXFPS=20`): 6, 7, 8y, 10h, 12b, 13, 17o, 19, 20, 22o, 23, 24, 26, 26o, 27, 28o, 29, 30, 31o, 32o, 33o, 36b, 37o, 38o, 41o, 42b, 43o; ve tam paket `tests/run_tests.sh` dört parça (GDERI=0). Fail 0, denetim 0 (`VISAUDIT`, `WALKTHRU`, `ZFIGHT`, `GORUNMEZZEMIN`).
+- Başarım: kesim başına çizim çağrısı ve üçgen önce|sonra; yükleme süresi; `YUKLEMEAUDIT_KESIN` 0.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL; TARİH (1453).
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları; Tripo ya da başka model üretim isteği; `pkill`/`killall` (yalnız `kill <pid>`); ses üretimi; PR;
+  - `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme;
+  - izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri;
+  - denetim susturma.
+- Uzun koşuları arka planda başlatıp turunu bitirme: sonucu alana dek aynı turda kal ya da her fazın sonunda durum.md'ye yaz ve gönder (önceki iki yardımcı turları yarıda kesilince durdu; yazılmamış iş kaybolur).
+
+## Fazlar (her biri `docs/_kanit_sur26c/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- 0: paket birleştirme; sur kurucularının haritası (kesim → kurucu → parça tipi → model); ölçü tablosu (`olcum.md`); pilot planı.
+- A: pilot kesim (Mesoteikhion/Romanos) + kanıt + ret ölçütleri karesi.
+- B: bütün kara surları (yeni set, v2 şehri, eski dünya) + deniz + Blakherna + Galata.
+- C: mekân kalanları.
+- D: tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G26c durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_sur26c/rapor.md`)
+1. Hedef tablosu (madde → sonuç → kare).
+2. Kesim → parça → ölçü tablosu.
+3. Testler.
+4. Başarım ve yükleme.
+5. Hâlâ kötü olanlar.
+6. "Model iste" listesi (ad, ölçü, tarif, neden).
+
+## Süre
+2–3 gün.

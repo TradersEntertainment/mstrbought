@@ -1,5 +1,24 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 2 Aralık 03:20 UTC:**
+> - **0.99.135 YAYINDA:** CI #355; macOS 1.543 MB, exe 1.606 MB (sınır 2 GB).
+> - **G26b ve G27 durdu** (son turları hatayla bitti, 00:51/00:57).
+>   - G26b: Faz 0/A/B, rapor ve kareler dalda.
+>   - Denetim: benim tam boy bakışım + Fable.
+>     - Otağ şikâyeti giderildi: yuvarlak, içi dolu, ipli. Fable notu: dış kabuk iç salona göre küçük → G26c'de çevre perdesi.
+>     - Kanıt karelerinde kamera kötü yerleşmiş (Aya İrini göz karesi bir ağacın içinde); anıtlar tepeden iyi.
+> - **Birleşik e6ef7dd9f** (`yerel/aa27fix`):
+>   - G27 son kayıtları; G26b; `wip/gmekan-paket` 8c9327d7 (direk modelleri).
+>   - Benim düzeltmelerim: 2026 sokağında `elektrik_diregi_1977` modeli (LED lamba 2026'ya uygun, kaldı) ve 10a raf levhaları ışımayan ahşap.
+>   - Not: Bölüm 5 ve 8 2026'da; G26b raporundaki "1977 sokağı" başlığı yanlış.
+> - **tam136 koşuyor** (bekçi `tam136_ozet.txt` BITTI) → 0.99.136.
+> - **Tripo `sur4`** (sekizgen, altıgen iç kule; yarım yuvarlak dış kule; kapı kulesi):
+>   - üretim sürüyor, `/root/is/tripo/sur4`, ~280 kredi (855'ten);
+>   - bitince stüdyo + paket (`wip/gmekan-paket`).
+> - **Yardımcılar:**
+>   - **G28 açıldı:** session_01RAjzxMi8wL5kuQDtmT9SwG → `wip/tolga28` (yazı `docs/_ajan/gorev/G28_tolga.md`); bekçi `bekle_g28.sh`.
+>   - **G26c:** yazı `gorev/prompt_G26c_sur.txt` (sur kiti + mekân kalanları); Fable düzeltmeleri bekleniyor → açılacak.
+
 > **DURUM 1 Aralık 22:20 UTC — 0.99.135 GÖNDERİLDİ:**
 > - **Dallar ve CI:**
 >   - main e9835bb01 (`docs/_*` hariç, parent 8f90c7bb9) ve `wip/0.99.135`.
