@@ -1,0 +1,105 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/ev29b`) göndermek önceden onaylıdır.**
+
+# G29b (Opus): Şehir evleri gerçek modellerle — modeli çarpışmaya oturt, katmanı AÇ
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/ev29` 83617819f** (G29'un bitmiş işi: `IstEvModel`, sonda, hücreli MultiMesh, ton, ayna, gece ışıkları; v2 bayrağı kural gereği KAPALI). Kendi dalın: `wip/ev29b` (tabandan aç, yalnız buraya gönder). Godot 4.4.1'i kendin kur (başsız; `--import`, sonra `res://tests/parse_check.tscn`). Önce G29'un raporunu baştan sona oku: `docs/_kanit_ev29/rapor.md`, `durum.md`, `sonda.md`, `olcum.md`, `harita.md`.
+
+## Neden
+- Sahibi (1–2 Aralık): "her şey artık Tripo sayesinde gerçek", "tam bir AA çalışma", "GÖRSEL İNDİRİM YASAK", "oyundan eski karakterleri görmek istemiyorum". Karakterler 0.99.137'de her zaman gerçek modelle; şehir hâlâ prosedürel kutu evler. Gerçek insanın yanında oyuncak ev = iki üslup.
+- G29 altyapıyı kurdu ama katman kapalı kaldı. İki neden:
+  1. Sonda 140 örnekten yalnız 20'sini geçirdi. Tutmayanlar: üst kat (çıkma) yüzü 70, zemin cephesi 68, ekler 59, saçak 33, sırt 31. Ortanca farklar küçük (cephe +3 cm, üst kat −1 cm, saçak +4 cm); modellerin çoğu tolerans kıyısında, bir kısmında sırt +1,3 m, ekler (tente, sandık, sundurma) modelde eğik ya da yok.
+  2. Kit eksikti (61/171 sınıf). Şimdi 171'in hepsi üretildi; paket dalına dalga dalga geliyor (aşağıda).
+
+## Girdiler (paket dalı `wip/gmekan-paket`; HER FAZ BAŞINDA `git fetch origin wip/gmekan-paket` + birleştir; izlenmeyen `.import/.uid` çakışırsa yalnız çakışan yerel dosyaları sil)
+- `ev3` kiti: `assets/models/g/ev3/ev3_NNN.glb`, katalog kategori `ev3`. Alanlar (G29'daki gibi): `sinif`, `uyeler`, `kaynak_v/tip`, `aabb`, `oran`, `yaw`. Oturtulmuş: taban ortası, zemin y≈0, cephe +z, evin `xf`'iyle ölçek 1.
+  - Durum: dalda 110 model; kalan 61 bu gün içinde gelir (hepsi gelince katalogda 171 `ev3` satırı).
+  - Kıyas sayfaları (prosedürel | model) `docs/_ajan/ev3/`.
+- Ek parçalar (ev önü): katalogda hazır `sundurma`, `sandik`, `tezgah`, `fici` (kategori `seri`). Yeni üretilenler pakete gelir: `ek_tente_1`, `ek_tente_2` (düz bez tente, iki direk 2,2 m), `ek_tezgah_1` (meyve sepetli tezgâh, 1,0 m), `ek_sundurma_1` (düz kiremitli sundurma, iki direk 2,2 m). Gelmeden önce bu adlarla kodu yaz, model yoksa o ek prosedürel kalır.
+- `GModel` (`scripts/world/gmodel.gd`), `EsyaModel`'in oturtma işlevleri: imzalarına dokunma.
+
+## Hedef
+1. **Model çarpışmaya oturur (asıl iş).** Çarpışma (`IstEvler.shapes`, tırmanma/tünek yükseklikleri) DEĞİŞMEZ; model ona uyar.
+   - AABB'ye eksen başına oturtma yetmiyor. Yerine model başına (ve gerekirse üye (v, tip) başına) **düzlem tabanlı parçalı doğrusal eğme** uygula. Bölgeler:
+     - z ekseni yükseklik bantlarıyla: zemin kat bandında ölçülen cephe düzlemi → çarpışma cephesi; üst kat bandında ölçülen çıkma yüzü → çarpışmanın çıkma yüzü; arka yüz → arka.
+     - y ekseni: ölçülen saçak çizgisi → çarpışma saçağı; ölçülen sırt → çarpışma sırtı (kiremit: `H + 1,6` prizma); dam/teras yüzü → çarpışma üstü.
+     - x ekseni: yan duvarlar → çarpışma yanları.
+   - Ölçüm, sondanın kendi ölçüm kodundan gelsin (aynı tanım; G29 `tests/_ev29/sonda.gd`). Eğme sonrası sonda yeniden koşar; geçmesi gerekir.
+   - Sınır: hiçbir bantta yerel ölçek düzeltmesi %20'yi aşmaz (aşan model o üyede kullanılmaz, raporda). Kapı ve pencere oranı bozulmasın (kare: önce/sonra aynı ev).
+   - Ağ eğme ya araçla (`tools/ev3/`, Blender ya da Python; çıktı yeni GLB, paket dalına değil KENDİ dalına `assets/models/g/ev3e/`) ya da oyunda bir kez (önbellekli pişmiş ağ). Seçimini başarım ve yükleme ölçümüyle yap. Eğilmiş sonuç `GModel.pismis_ag` yolundan MultiMesh'e girer (G29 kalıbı).
+2. **Ekler görünür ve doğru yerde.**
+   - Kapsam: dükkân tentesi (2,2 m düz üst, tırmanma basamağı), tezgâh/sandık (1,0 m), sundurma (2,2 m) ve yanındaki 1,0 m sıra, dış taş merdiven (teras/kule).
+   - Modelin kendi eki sondadan geçiyorsa o kalır. Geçmiyorsa:
+     - modelin o eki eğmeyle yerine taşınır;
+     - taşınamıyorsa ekin katalog modeli (yukarıdaki ek parçalar) prosedürel ekin kutusuna oturtulur ve modeldeki yanlış ek görünmez yapılır (bant kırpma ya da ayrı ağ parçası gizleme; kare kanıtı).
+   - Dış taş merdiven: basamak ±5 cm tutmazsa prosedürel kalabilir. Ama dokusu ve rengi modelin taşıyla aynı karede uyumlu olmalı (ΔRGB ≤ %6, desen aynı dil). Kare + Fable gözü.
+   - Görünmez çarpışma (GORUNMEZZEMIN) 0; havada ek 0; iç içe ek ve duvar 0.
+3. **Bütün v2 şehri AÇIK.**
+   - 171 sınıfın hepsi (paket tamamlanınca) eğilmiş model ve sondadan geçmiş olmalı. Hedef: örneklerin ≥ %97'si geçer.
+   - Geçmeyen üye: aynı sınıfın başka modeli ya da en yakın sınıfın eğilmiş modeli (eğme sınırı içinde). Hiçbiri tutmazsa "model iste" (sınıf, temsilci (v, tip), sayı, neden). Ben üretirim.
+   - v2 bayrağı kuralla (G29 Hedef 7) açılır: kapsama tam + sonda tutuyorsa AÇIK.
+   - Ayrıca: `IstSehir._houses` (eski CityPlan listesinin v2 tarzı evleri; Bölüm 24'te ~4400 ev) aynı eşlemeye bağlanır.
+4. **Hub ve eski dünya, ya hep ya hiç.** Aynı eğme yöntemiyle en yakın ev3 sınıfına (eğme sınırı içinde) bağlanırlar; tutmayan yer prosedürel kalır ve raporlanır:
+   - `ByzCity._house` (hub meydanı; 6/7/10h/12b/13);
+   - `CityHouses`/`CityPlan` (uzak şehir, `SiegeField`);
+   - `galata.gd` (Latin evleri; ev3'te Latin sınıfı varsa);
+   - `fallen_city.gd` + `chapter31o.gd` (yanık/harap);
+   - `petrion.gd`, `horn_world.gd`.
+5. **Yakın plan netliği.** 1024 dokulu cephe 0,5 m'den bulanık.
+   - Yakın bantta (≤ 70 m) malzemeye ayrıntı katmanı: dünya uzayında döşenen sıva/taş/tuğla/ahşap ayrıntı dokusu. Türü model dokusunun rengine göre (maske ya da renk eşiği) ya da tek nötr "sıva+taş" ayrıntısı; yalnız parlaklık/normal kipi, renk modelin kendi dokusundan.
+   - Mevcut dokular: `assets/textures/` ve `MekanDoku` dokuları.
+   - Önce/sonra 0,5 m karesi; tek görsel dil, desen kaymasın, uzakta parıltı (moiré) yok.
+6. **Çatı rotası parçaları (`c_*`).** Kalas, köprü, bakış kulesi, saman. Model evlerin çatısına oturuyor mu: sonda. Oturmuyorsa parçanın ayağı modelin çatı yüzüne indirilir (çarpışma aynı). Parçaların kendisi prosedürel kalabilir, ama katalogda uygun model varsa (`merdiven`, `sandik`, `fici` …) görüntü olarak oturtulur.
+
+## Dışında
+- Surlar ve kuleler (`surlar*.gd`, `sur_*`, `deniz_set.gd`, `blak_set.gd`, `galata_sur.gd`, `eski_sur.gd`), anıtlar ve mekânlar, karakterler (`scripts/npc/`), oyuncunun eli ve eşyaları (`scripts/player/`, `scripts/combat/`): dokunma.
+- `sehir.gd`: G29'un izin verdiği işlevler ve onlardaki tek satırlık çağrılar dışında dokunma. `evler.gd`'ye eşleme yazılmaz (md5'i sokak önbelleği imzasında). `gmodel.gd` ve `katalog.json` düzenlenmez: eşleme, eğme tabloları ve ek tabloları ayrı dosyada.
+- Tripo ya da başka model üretimi YASAK. Gereken model benden: "model iste" satırı (ad, ölçü, tarif, neden). Her faz başında paketi birleştir; geleni kullan.
+- Replik, ses, müzik, denge, bölüm akışı değişmez.
+
+## Kanıt (tam boy kareler, `docs/_kanit_ev29b/kare/`)
+- Önce (G29 sonu, bayrak kapalı) / sonra aynı açıdan:
+  - v2 sokağı göz hizasında (1,6 m), 0,5 m cephe, köşe başı, yamaç;
+  - 70 m tepeden mahalle;
+  - 300 m uzaktan (lod geçişi), gece aynı sokak.
+- Yerler: hub meydanı (6, 13), Galata (27), 31o yanık ev sokağı, 23, 24 Ayasofya yolu, 43o drone bakışı (`WALLS_AT`).
+- Sonda kareleri: dam/teras/sundurma/tente üstünde duran oyuncu; saçağa tutunma; dış merdivende çıkan oyuncu; çatı rotası köprüsü.
+- Gerçekçi karakterle aynı karede (GDERI=1): kapı, pencere, kat yüksekliği insana göre.
+- Eğme önce/sonra: aynı model, 3 açı (cephe düz, kapı/pencere oranı bozulmamış).
+- `sahip_*`: sahibine 10 kare.
+
+## Testler (hepsi rapora, çıktılarıyla)
+- Parse PASS. Sözleşme altılısı birebir: SURSOZLESME 13/8, SUROYUN 519/0/0/0, WALKTHRU 7/7, ESYATEST, HALICSONDA 661, MARMARASONDA 1837.
+- Sonda: bütün üyeler (`EV29SONDA_OZET`), hedef ≥ %97.
+- Ev bölümleri bütün çeşitleriyle ×2 (`MAXFPS=20`): 6, 7, 8y, 10h, 12b, 13, 17o, 21o, 23, 24, 26, 27, 31o, 41o, 42b, 43o ve İstanbul gezisi.
+- Ayrıca: CITYCHECK 24/31o, STREETCHECK, ISTBOS (şehir içi önceden kötü değil), FLIGHTCHECK, WALKCHECK, MAPCHECK, ZFIGHT 0, GORUNMEZZEMIN 0.
+- Tam paket `tests/run_tests.sh` dört parça GDERI=0 ve GDERI=1; `GMODEL=0` ile ev bölümleri ×1 (eski kit bozulmadan).
+- Başarım (G29 KARARLARIM 3 bütçesi aynı): bölüm başına çizim, üçgen, video belleği, `_cell_up`, yükleme (soğuk/ılık) önce|sonra.
+- Disk: ek dosyalar (eğilmiş GLB'ler, ayrıntı dokuları) toplamı raporda; dışa aktarılan paket büyümesi ≤ 150 MB.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL; TARİH (1453; Galata'da Ceneviz evleri).
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları; Tripo ya da başka model üretim isteği; ses üretimi; PR;
+  - `pkill`/`killall` (yalnız `kill <pid>`);
+  - `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme;
+  - izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri;
+  - denetim susturma, ölçüt gevşetme.
+- Uzun koşuları arka planda başlatıp turunu bitirme: sonucu alana dek aynı turda kal ya da her fazın sonunda durum.md'ye yaz ve gönder (yazılmamış iş kaybolur).
+
+## Fazlar (her biri `docs/_kanit_ev29b/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- 0: paket birleştirme; G29 sondasının tutmayan ölçülerinin model başına dökümü; eğme yönteminin seçimi (araç mı oyun içi mi) ve 5 modelde pilot (önce/sonra sonda + kare).
+- A: bütün ev3 modellerinde eğme + ekler; sonda ≥ %97; v2 bayrağı AÇIK; pilot mahalle kareleri + başarım.
+- B: `IstSehir._houses`, hub, eski dünya, Galata, 31o, Petrion, Haliç (ya hep ya hiç) + gece ışıkları + çatı rotası.
+- C: yakın plan ayrıntı katmanı.
+- D: tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G29b durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_ev29b/rapor.md`)
+1. Hedef tablosu (madde → sonuç → kare).
+2. Model → eğme özeti (bant başına düzeltme, en büyük %) → sonda; yer → açık/kapalı.
+3. Testler.
+4. Başarım, yükleme, disk.
+5. Hâlâ kötü olanlar.
+6. "Model iste" listesi (ad, ölçü, tarif, neden).
+
+## Süre
+1,5–2 gün.
