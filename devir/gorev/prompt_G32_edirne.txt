@@ -1,0 +1,111 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/edirne32`) göndermek önceden onaylıdır.**
+
+# G32 (Opus): Edirne Eski Sarayı gerçek modellerle (Bölüm 17e "Arıza")
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`<TABAN32>`** (0.99.139 adayı + Edirne model paketi `assets/models/g/edirne/edirne_*.glb`, katalog kayıtları `assets/models/g/katalog.json`). Dal: `wip/edirne32` (tabandan aç).
+
+## Neden
+Sahibi 17e karelerinde hataları saydı. Karakter ve eşya hataları 0.99.139'da düzeltildi (kitap modeli, okuma pozu, nişangâh, Vlad'ın bıçağı, su sıçraması). Kalan büyük kusur ÇEVRE: `scripts/level/edirne_palace.gd` (1021 satır) baştan sona eski prosedürel kalemle kurulu. Gerçekçi karakter modellerinin yanında iki ayrı görsel dil oluşuyor (TEK GÖRSEL DİL ihlali, GÖRSEL İNDİRİM YASAK):
+- **Ağaçlar:** çınar tepesi düz koyu çokgen levha; servi koni; meyve ağaçları top üstüne top.
+- **Şimşir:** kara konturlu yuvarlak öbeklerin dizisi ("sosis").
+- **Zemin:** düz tek renk açık yeşil (çim dokusu yok).
+- **Havuz:** fıskiye düz beyaz sekizgen levha.
+- **Köşkler:** kutu sütun, düz kiremit prizma.
+- **Kütüphane:** raflar kara konturlu, kitaplar renkli kutucuklar; gök küresi noktalı top; usturlap levha; sedir kırmızı kutu + sarı yastık kutuları; masadaki kitaplar kutu.
+- **Dershane:** rahleler ve minderler kutu.
+- **Rehine avlusu:**
+  - Vlad'ın taburesi kutu, kütüğü sekizgen silindir;
+  - sopa demeti kara konturlu çubuk yelpazesi;
+  - mangal turuncu silindir;
+  - rehine odaları beyaz kutu, kapıları düz dikdörtgen;
+  - nişan tahtası levha.
+- **Ufuk:** Eski Cami, Üç Şerefeli, Muradiye kutu ve küre.
+
+## Elindeki modeller (taban dalında, `GModel.koy` ile; katalogda gerçek ölçü `gercek` ve `ref`)
+- **Bahçe:** `edirne_cinar` (13 m), `edirne_servi` (9 m), `edirne_nar_agaci` (3 m), `edirne_elma_agaci` (3,8 m), `edirne_simsir_bordur` (2 × 0,55 × 0,5 m parça), `edirne_lale_tarhi` (2,6 × 1,4), `edirne_gul_tarhi` (3 × 1,2), `edirne_asma_cardagi` (3,5 × 3,5 × 2,7), `edirne_tas_seki` (2 m), `edirne_fiskiye` (0,9 m), `edirne_bakir_sini`.
+- **Kütüphane ve dershane:** `edirne_kitaplik` (1,8 × 2,3 × 0,4: kitaplar Osmanlı usulü yatık), `edirne_yazi_masasi` (1,6 × 0,7 × 0,72), `edirne_gok_kuresi` (1,2), `edirne_usturlap_askisi` (1,5), `edirne_kandillik`, `edirne_harita_levhasi`, `edirne_kursu_mushaf`, `edirne_divit_hokka`, `edirne_minder`, `edirne_sedir_yastikli` (2,2 × 0,8), `edirne_hat_levhasi`; önceden olanlar: `otag_ici_rahle`, `otag_ici_buyuk_hali`, `otag_ici_hali2`, `otag_ici_sedir`.
+- **Rehine avlusu:** `edirne_kutuk_tabure` (0,45), `edirne_yontma_kutugu` (1 m), `edirne_sopa_demeti` (1,2), `edirne_ok_sadagi`; önceden olanlar: `esya_nisan_hedefi` (1,3), `otag_ici_mangal`.
+- **Yapı ve ufuk:** `edirne_avlu_duvari` (4 m parça, 4,6 m boy), `edirne_rehine_odalari` (8 × 4 × 3,5), `edirne_eski_cami`, `edirne_uc_serefeli_insaat`; önceden olan `edirne_saray_kapisi`.
+- Pakete girmeyen ya da reddedilen ad varsa durum notu: `docs/_kanit_edirne32/model_durum.md` (taban dalında; ben yazdım). Reddedilen modeli KULLANMA.
+- Modelin yoksa ya da zayıfsa: `docs/_kanit_edirne32/model_iste.md` (ad, ölçü, tarif, neden). Kredi bende; ben üretir, paket dalına koyarım. Sen o sırada öbür alanlarla ilerle.
+
+## Hedef (oda/alan başına HEP YA DA HİÇ: bir alanda hem model hem eski kutu aynı türden kalmaz)
+1. **Bahçe avlusu:**
+   - çınarlar, serviler, nar ve elma ağaçları, şimşir bordürler (yolların kenarında, geçişler açık), lale ve gül tarhları, asma çardağı (altında `edirne_sedir_yastikli` ve `edirne_bakir_sini`), taş sekiler, fıskiye;
+   - zemin oyunun ortak zemin kitaplığıyla (`scripts/level/zemin.gd`: çim, yol aşınması, ağaç dibi), düz tek renk kalmaz;
+   - taş yollar `set_pattern(... "flagstone")` yerine dokulu ve kenarı çimle birleşen.
+2. **Havuz:** mermer kenar dokulu (tek görsel dil); fıskiye model. Çarpışma, su yüksekliği, Tolga'nın düşüp çıkma yolu (`interlude_edirne.gd` `_wade_out`, `RIM_H`, `WATER_Y`) DEĞİŞMEZ.
+3. **Duvarlar:** `edirne_avlu_duvari` parçaları (4 m), köşelerde ve kapıda düzgün birleşim; çarpışma kutuları bugünkü gibi (görünmez katı + görünen model). Saray kapısı modeli.
+4. **Dershane köşkü:**
+   - yükseltilmiş ahşap döşeme, sütunlar ve saçak dokulu;
+   - iç: halı, minderler (`edirne_minder`), rahleler (`otag_ici_rahle`), hat levhası;
+   - hocanın değneği ve sahne noktaları (`HOCA_SPOT`, `MEHMED_DERS`, `TOLGA_DERS`) aynı.
+5. **Kütüphane köşkü:**
+   - raflar `edirne_kitaplik`;
+   - masa `edirne_yazi_masasi`, üstünde kapalı ciltler (`esya_kitap`, `esya_sehzade_defteri`), açık kitap (`esya_acik_kitap_kirmizi`), divit ve hokka;
+   - gök küresi ve usturlap modeli (şehzadenin döndürdüğü halka/ağ varsa model parçası ya da gizli pivot);
+   - kandillik, harita levhası, kürsüde mushaf, sedir, halı.
+   - **Korunacak sahne noktaları:**
+     - `palace.shelf_book` (raftaki İskendernâme): şehzade uzanıp alır, bir rafta durur, görünür bir kırmızı meşin cilt;
+     - `LIB_TABLE`, `ASTRO_*`, `GLOBE_*`, `SHELF_STAND`;
+     - pencere ışığı.
+6. **Rehine avlusu:**
+   - Vlad `edirne_kutuk_tabure`'de oturur;
+   - önünde `edirne_yontma_kutugu`, yanına yaslı `edirne_sopa_demeti`;
+   - mangal (`otag_ici_mangal`; `light_brazier` ateşi yerinde), nişan hedefi (`esya_nisan_hedefi`), ok sadağı, rehine odaları modeli.
+   - `VLAD_SPOT`, `LOG`, `BRAZIER`, `BUTT`, Radu'nun okları (tahtaya saplanma noktası) aynı.
+   - Yerdeki eski kutu talaşlar (`_courtyard` "Talaş") kalkar; yontarken düşen talaş Person'da (0.99.139: bıçağın ağzından kıvrık halka) kalır.
+7. **Ufuk:** Eski Cami ve yapımdaki Üç Şerefeli model, ölçüye ve uzaklığa uygun; Muradiye ve şehir damları için modelin yoksa uzak siluet tek görsel dilde (kontursuz, dokulu) ya da `model_iste.md`.
+8. **Yarasa (28_bat)** kara çokgen; varsa hayvan/kuş kitaplığından (`canli_kit` vb.) gerçekçi biçim, yoksa `model_iste.md`.
+
+## Kanıt (tam boy, `docs/_kanit_edirne32/kare/`, xvfb 1600×900 `--rendering-driver opengl3`)
+- 17e canlı çekimi, önce|sonra (aynı anlar):
+  `--chapter=17 --shots=<dizin> --flag=shots17:edirne_live --flag=shots_variant:edirne_legend --bag=phone,book,selfie,cube`.
+  31 karenin hepsi.
+- Her alan için ayrıca göz hizası (1,6 m) ve 0,5–3 m yakın kareler: havuz kenarı, çınar altı, şimşir, köşk içi, kütüphane masası, raf, Vlad'ın köşesi.
+- `sahip_*`: sahibine 8–10 kare.
+- Her karede kontrol listesi: KUTU, havada/gömük, iç içe, kara kontur, iki üslup, ölçek (insan boyuna göre), kara boşluk, doygun renk, özdeş kopya dizisi (ağaçlar döndürülüp ölçeklenerek çeşitlenir).
+
+## Testler
+- Parse PASS.
+- 17'nin üç çeşidi ×3 (`MAXFPS=20`):
+  - `--chapter=17 --autotest=edirne_policy`;
+  - `--chapter=17 --autotest=edirne_none`;
+  - `--chapter=17 --autotest=edirne_legend --bag=phone,book,selfie,cube`.
+- VISAUDIT, WALKTHRU, ZFIGHT, GDERIAUDIT esya_havada, AYAKAUDIT: hepsi 0. Yükleme süresi önce|sonra (`YUKLEMEAUDIT`).
+- Tam paket `tests/run_tests.sh` dört parça. Paket sürerken çalışma ağacında düzenleme YOK.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL; oda/alan başına hep ya da hiç.
+- Replik, ses, sahne akışı, sahne noktaları, denge DEĞİŞMEZ. Çarpışmalar ancak modelle uyumlu olacak kadar değişir; yürüme yolları açık kalır (WALKTHRU).
+- **Yasaklar:**
+  - oturum, zamanlayıcı, bildirim ve ajan açma araçları;
+  - Tripo ya da başka model üretim isteği; ses üretimi; PR;
+  - `pkill`/`killall` (yalnız `kill <pid>`);
+  - `main`'e ya da başka dala gönderim;
+  - görev dışı dosya düzenleme; izin istemi doğuran komutlar;
+  - `.git/` ya da `.gitignore` yazma; `git config`; `git clean`;
+  - `sudo` (apt-get dışında);
+  - `rm/mv/cp -r` hedefinde kabuk değişkeni;
+  - `bash -c`; `until`/`while`-`sleep` döngüleri;
+  - denetim susturma, ölçüt gevşetme.
+- **Düzenlenebilir:** `scripts/level/edirne_palace.gd`, `scripts/interlude_edirne.gd` (yalnız saray nesnelerine yapılan başvurular: `palace.*` alanları, yerleşim noktaları sabit kalır), yeni `scripts/level/edirne_*.gd` yardımcıları, `tests/_edirne32/` ve kanıt dosyaları.
+- **Dokunulmaz:** `scripts/npc/*`, `scripts/player/*`, `scripts/world/gmodel.gd`, `katalog.json`, `scripts/level/zemin.gd` (yalnız kullan), `props.gd`, `items.gd`, öbür bölümler.
+
+## Fazlar (her biri `docs/_kanit_edirne32/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- **0:** önce kareleri (31 + yakınlar), model ölçü tablosu (katalog `gercek` ↔ oyunda), yerleşim planı (alan × model × konum).
+- **A:** bahçe + havuz + duvarlar + zemin.
+- **B:** dershane + kütüphane.
+- **C:** rehine avlusu + ufuk + yarasa.
+- **D:** tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G32 durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_edirne32/rapor.md`)
+1. Alan → yapılan → kare.
+2. Model → kullanıldı/kullanılmadı ve nedeni.
+3. Testler (çıktılarıyla).
+4. Yükleme süresi ve çizim/üçgen önce|sonra.
+5. Hâlâ kötü olanlar.
+6. Model iste.
+
+## Süre
+1 gün.
