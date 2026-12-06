@@ -1,5 +1,10 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 6 Aralık 21:45 UTC:**
+> - **0.99.138 main'de** (2249a947b, `wip/0.99.138`; kaynak `yerel/aa27fix` = `wip/aa27fix` 9883decfe; site notu 23c76da). CI bekçisi `bekle_yayin.sh 0.99.138`.
+> - Son düzeltmelerden sonra hedefli 27 koşu (26/26o/30o/38o) PASS, denetim 0; ESYAEL taraması 69 koşu, çökme 0.
+> - 17e oyun içi sonra kareleri `kareler/0_99_138/17e_*` (kitap koltukta, iki elle okuma, Vlad yontuyor, önce/sonra).
+
 > **DURUM 6 Aralık 21:20 UTC:**
 > - **tam140 bitti (20:30):** menüye dönüş 2/2, denetim 0. Üç bulgu, üçü de kökten düzeltildi (1b0e41daf):
 >   - 26o =lose (4'te 1): dalga döngüsü uyarılı kazanı da deviriyordu, uyarı anında kazan dolu → yağ inmiyordu. Kazan `ayrik`.
