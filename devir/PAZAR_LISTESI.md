@@ -1,5 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 6 Aralık 21:20 UTC:**
+> - **tam140 bitti (20:30):** menüye dönüş 2/2, denetim 0. Üç bulgu, üçü de kökten düzeltildi (1b0e41daf):
+>   - 26o =lose (4'te 1): dalga döngüsü uyarılı kazanı da deviriyordu, uyarı anında kazan dolu → yağ inmiyordu. Kazan `ayrik`.
+>   - 15 =sealed sessiz çöküş (6'da 1): başsız kipte iş parçacığıyla önden yükleme, sahte çizicinin RID yarışı. Başsızda kapalı.
+>   - YUZTEST 27 hata: ağız sınırı testin ölçtüğü yoldan geçiyordu. Test ham açıklık + sınır oranı.
+> - **ESYAEL taraması** (69 koşu, çökme 0): oturan Galileo'nun dürbünü (düzeltildi 23b0476da, yalnız oturanlar; önce/sonra karesi), 21 madenci kandili 9–10 cm (karede tabanından tutuyor, aday kalır).
+> - Sürüyor: 26/26o/30o/38o hedefli 27 koşu + 17e oyun içi "sonra" kareleri (`/root/is/m17/c3`, `d3`). Sonra 0.99.138 yayını (boyut ≈ 0.99.137, varlık farkı −9 MB).
+> - G30b çalışıyor (içe aktarma, boyunduruk, don kuralı).
+
 > **DURUM 6 Aralık 20:40 UTC:**
 > - **0.99.137 yayında** (CI başarılı; `guncelleme.json` 0.99.137; exe 1,66 GB).
 > - **Sahibinin şikâyeti** ("kimse eşya tutmuyor, kimsenin ağzı oynamıyor"; 17e Mehmed kollar açık, kitap havada): yeniden üretildi, kökler:
