@@ -58,3 +58,26 @@ Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/hayv
 
 ## Süre
 1–1,5 gün.
+
+## DÜZELTMELER (danışman incelemesi, kod okuması; yukarıdakilerle çelişirse bunlar geçerli)
+
+1. **Boyama gölgelendiricide:** don kuralı `assets/shaders/hayvan_boya.gdshader:30-33` (tam renk değiştirme, çarpma değil); kopyaları `canli_kit.gd:816-826`, `scripts/world/ist/hayat.gd:59-65`, `ist_hayvan.gdshader`, `hayvan_pisir.gd`. Bu iki gölgelendirici ve `hayat.gd` (yalnız don) düzenlenebilir. Yakın, pişmiş ve İstanbul katmanı AYNI kural.
+2. **S ≤ 0,55 çağrı yerinde değil `HayvanModel._malzeme`'de (`:855-880`) kırpılır.** Bugünkü donlar sınırı aşıyor (`8a5a36` S=0,61, `6a4a2a` 0,60, `9a6a40` 0,58: `thrace_road.gd:504,540`, `slipway.gd:2528`). Çağrı renkleri değişmez (prosedürel yol aynı kalır).
+3. **28o zaten model boyunduruğu çağırıyor** (`chapter28o.gd:1074-1083`); kutu yalnız yedek dalda (`:1084-1088`). Önce `HAYVANDEBUG` ile `BOYUNDURUK_KUR` satırına (`hayvan_model.gd:304`) bak: yedek mi düştü, model mi bozuk ölçekli.
+4. **"Baş büyüklüğünde zincir" boyunduruk GLB'sinin parçası** (`kare/esya/edirne_okuz_boyunduruk_yan.png`). Boyda ×2,28, kesitte ×1,24 ayrı ölçekleniyor (`hayvan_model.gd:292-295`). Zincir üçgenleri ağdan ayrılır (`thrace_road.gd:682 _teker_ayir` kalıbı); çarpıklık kiriş/kayış ayrı ölçeklenerek giderilir. `gmodel.gd`/`katalog.json` dokunulmaz.
+5. **İmza:** `static func boyunduruk(parent, aralik, boyun) -> Node3D` (`:284`), model yoksa `null`. İmza değişirse üç çağrı birlikte: `slipway.gd:2551`, `thrace_road.gd:555`, `chapter28o.gd:1079`.
+6. **Girme ölçütü:** `boyunduruk_noktasi()` yalnız dinlenme pozu (`:257-260`); yürürken gövde `_temas` ile oynar (`:1052,1085`). Boyunduruk boyun kemiğine bağlanır (`kemik_dugumu("boyun")`, `:235`); ölçüt dururken ≤ 2 cm, yürürken ≤ 5 cm. Baş eğimi gövde eksenine göre (takım düğümü yokuşta eğik).
+7. **Eksik boyunduruk yerleri:** 28o uzak sürü sabit boru (`chapter28o.gd:1143-1144`); `canli_kit.gd:576` takımı (`_model_birikim` `:798-829` `takim`'ı yok sayıyor; ordugâh öküzleri `ordugah_yapi.gd:442` modelde boyunduruksuz); `ayrinti_b.gd:95-99` kutu boyunduruk; `dressing.gd:430-436` yerde yatan kutu boyunduruk (yalnız bu satırlar düzenlenebilir). `chapter2.gd`'de öküz yok (kızak `slipway.gd`); `chapter35o.gd`'de yalnız `lie` çağrıları.
+8. **Zincir:** 35o halkası 12 cm (`thrace_road.gd:630`), 28o 8 cm (`chapter28o.gd:1096`); kızakta ip (`slipway.gd:2567`). `stage.gd` dokunulmaz, yalnız `link` parametresi değişir.
+9. **Ayrıntı kitaplığında kutu öküz/koyun:** `ayrinti.gd:100` canli_kit listesinde `okuz`, `koyun`, `at` yok; `var_mi` yanlışken `build_okuz/build_koyun` kutularına düşüyor (`ayrinti_b.gd:95-104`, kullanım `mahalle_doku.gd:1292`). Modele geçmeyen her dört ayaklı canli_kit gövdesine.
+10. **Kağnıdaki top `thrace_road.gd:605-614`** (kutu + silindir). Katalogda `sahi_top`, `esya_bombard_namlu`, `esya_bombard_kizak`; ölçü kalıbı `camp_day.gd:632-655`. `gun` düğümünün kökü, 7,2 m boyu ve eksen yüksekliği (0,8) korunur (`chapter35o.gd:1452`).
+11. **Yatış** `_yat_poz` (`hayvan_model.gd:1195-1213`) pişmiş ordugâh koyun/devesinin "yat" pozunu da üretir (`ordugah_oba.gd:755,774`, `ordugah_yerleske.gd:188`); kareler bunları da kapsar. Deve zincirleri karışık (`olcum.md`): tür başına açı.
+12. **Korumalar:** RNG tüketimi aynı (`slipway.gd:2654/2668`, `ordugah_yapi.gd:440`, `chapter28o.gd:1110`). Çarpışma değişmez: `OxBody` (`ox.gd:84-93`), `solid_box` (`ordugah_yapi.gd:443`, `ordugah_yapi2.gd:178`); boyunduruk çarpışmasız. `HAYVAN=0` ve `GMODEL=0` yolu çalışır; `denetim17.gd:342,449` eşikleri (−0,10 / +0,15) sabit. Dokunulmaz listesine `stage.gd`, `dressing.gd` (madde 7 istisnası dışında), `ordugah_*.gd` (madde 7 ve 12'deki satırlar dışında).
+13. **Ölçütler betikle basılır** (`tests/_hayvan30b/`; kalıp `tests/_hayvan30/bolum_kare.gd`, `studyo.gd`): doku sapması (aynı karedeki at gövdesinin sapmasının ≥ %60'ı), boyunduruk girmesi, baş açısı, halka boyu.
+14. **`GIT` sınıf yüklenirken bir kez okunur** (`hayvan_model.gd:33`). Kareler önce `HAYVAN_TUM=1` ile; `GIT_138` güncellendikten sonra testler `HAYVAN_TUM`'suz. `hayat_veri.gd:95-116` küçükbaşı koyuna eşler: koyun eklenince İstanbul katmanı da değişir (kare ve başarım).
+15. **Bölüm 2 kızak yolu eşyaları** 0.99.138'de payla yerleşir (`slipway.gd` ~827: eşya yarı boyu); bu davranış korunur (iç içe denetimi).
+
+## KARARLARIM (en son söz bunlardır)
+1. **Kutu yedek dalları kalır** (HAYVAN=0/GMODEL=0 yolu için); "kutu 0" ölçütü varsayılan yolda geçerli. Yedekte kutu kiriş yerine canli_kit'in boru boyunduruğu.
+2. **Ordugâh pişmiş öküzleri:** yalnız araba önündekiler boyunduruklu; ötekiler koşumsuz.
+3. **Manda ve katır** oyunda kullanılmıyor: `GIT_138`'e eklenmez, hedef 7'den çıkar.
