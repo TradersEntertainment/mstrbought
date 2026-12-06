@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 7 Aralık 00:10 UTC:**
+> - **0.99.138 CI düştü** (47704202641, Testler): kümes tavuğu çite giriyordu (10b, 43o `VISAUDIT icice`). Düzeltme 57c233280 (gezinme alanı çitten 35 cm içeride, gövde küre sorgusu), 23/23 temiz. Yeniden yayın main 40c8de83c (+mirrors satırı), CI koşuyor; bekçi `bekle_yayin.sh 0.99.138`.
+> - **Sahibi: "attığın fotoğraflarda hâlâ hatalar var".** Kendi bulduklarım ve kökleri:
+>   - beyaz kare = nişangâh (kare beyaz nokta, ekranın ortası: üç karede de karakterin göğsüne düşüyordu) → yuvarlak, konuşma/çekimde saydam;
+>   - kitap üç kutu (sayfa kutusu ayrı beyaz kare) → `esya_sehzade_defteri` modeli, göğse bastırılır, avuç ön yüzde;
+>   - okuma: kitap bel hizasında, dirsekler yanda → omuz boyuna oranlı yükseklik, dirsek aşağıda; açık kitap `esya_acik_kitap_kirmizi`;
+>   - Vlad: talaş gizli bebeğin elinden doğan beyaz kutu → bıçak modeli, talaş bıçağın ağzından kıvrık halka; sopa kontursuz;
+>   - su damlaları kalın beyaz çerçeveli panel → çerçevesiz damla dokusu.
+>   - Kayıtsız (çalışma ağacında): interlude_edirne, items, person, g_deri, hud. 17e çekimi c6 sürüyor.
+> - **Edirne sarayı bütünüyle eski prosedürel** (çınar/servi çokgen, şimşir top dizisi, kutu köşk ve raflar): 30 Tripo modeli üretimde (`/root/is/tripo/edirne32`, 3 işçi; bakiye 7.370 başlangıç). Sonra inceleme → paket → G32 yardımcısı (oda başına hep ya da hiç).
+
 > **DURUM 6 Aralık 21:45 UTC:**
 > - **0.99.138 main'de** (2249a947b, `wip/0.99.138`; kaynak `yerel/aa27fix` = `wip/aa27fix` 9883decfe; site notu 23c76da). CI bekçisi `bekle_yayin.sh 0.99.138`.
 > - Son düzeltmelerden sonra hedefli 27 koşu (26/26o/30o/38o) PASS, denetim 0; ESYAEL taraması 69 koşu, çökme 0.
