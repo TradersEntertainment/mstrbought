@@ -1,0 +1,60 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/hayvan30b`) göndermek önceden onaylıdır.**
+
+# G30b (Opus): Hayvanlar ikinci tur — öküz, manda, deve, koyun, yatan öküz, boyunduruk her yerde
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/hayvan30b-taban`** (0.99.138 adayı: G30 birleşik, yalnız atlar açık). Dal: `wip/hayvan30b` (tabandan aç). Önce oku: `docs/_kanit_hayvan30/rapor.md`, `durum.md`, `olcum.md` (G30'un işi; aynı katmanın üstünde çalışıyorsun).
+
+## Neden
+- G30 13 hayvan modelini oyuna bağladı (`scripts/npc/hayvan_model.gd`, `HayvanModel`). Görsel denetimde (danışman, tam boy kareler) yalnız atlar geçti. 0.99.138'de `HayvanModel.GIT = ["at", "at_sultan"]`; öteki türler prosedürel. Tam liste `GIT_TUM` (`HAYVAN_TUM=1` ile açılır: karşılaştırma ve senin denemelerin için).
+- Denetimin bulguları (kare adları `docs/_kanit_hayvan30/kare/`):
+  1. **Öküz don boyaması düz plastik:** `sahip_06`, `sahip_07`, `35o_sonra_hayvan1_34`: tekdüze doygun turuncu/kahve/krem, doku deseni görünmüyor; yanındaki at, insan ve araba dokulu (TEK GÖRSEL DİL).
+  2. **28o'da eski kutu boyunduruk:** `28o_sonra_hayvan0_34`: dört ince direk üstünde yassı tahta, öküzlerin üstünde havada (KUTU YASAĞI, HAVADA DURAN HİÇBİR ŞEY). Aynı karenin arkasında en az bir kutu hayvan (beyaz levha gövde, dört direk).
+  3. **Bölüm 2 bozuk:** `2_sonra_hayvan0_34`: öküz başları göğe kalkık, boyunduruk kirişi baş ve boyunların içinden geçiyor, baş büyüklüğünde kara zincir halkaları.
+  4. **35o boyunduruğu:** şekli iyi ama `sahip_07`'de hörgücün üstünde, içine giriyor; zincir sağrıyla öndeki öküz arasında yatay, havada.
+  5. **Kağnıdaki top** düz gölgeli, dokusuz silindir (`sahip_06`).
+  6. **Koyun:** neredeyse beyaz, yün dokusu yok, sağrı tuhaf şişkin (`sahip_09`).
+  7. **Deve:** düz doygun sarı (öküzle aynı boyama sorunu); semer iyi.
+  8. **Yatan öküz:** `sahip_08`: bacaksız turuncu yumak (bacaklar katlı görünmüyor, yere gömük gibi), kulak konturu iri.
+  9. **At (gelecek tur, engel değil):** yüzde patlamış beyaz parlaklık (burun/alın neredeyse saf beyaz, `sahip_04`); Fatih'in ayağı kaftanın altında, üzengi boş sallanıyor (`sahip_03`).
+
+## Hedef
+1. **Don boyaması dokuyu korusun:** boyama çarpma ile en çok %35, doygunluk ~%30 düşük (HSV S ≤ 0,55); deri dokusunun ışık-gölge deseni görünür. Öküz, manda, deve aynı kural. Ölçü: kare üstünde gövde bölgesinde yerel parlaklık sapması (doku var mı) önce|sonra, rapora.
+2. **Boyunduruk her yerde model** (`edirne_okuz_boyunduruk`, `HayvanModel.boyunduruk`): 28o, 2 (kızak: `scripts/level/slipway.gd`), 35o (`thrace_road.gd`), öküzlü başka her yer (`grep` ile çıkar). Yassı tahta/direk boyunduruk 0 tane. Boyunduruk boyunda, cidagonun önünde; gövdeye girme ≤ 2 cm. Baş eğimi ±15° içinde. Zincir halkası ≤ 8 cm, sarkık (zincir eğrisi), havada yatay değil; boyunduruktan arabaya/kızağa gerçekçi bağlantı.
+3. **Yatan öküz:** bacaklar katlı ve görünür (gerçek yatış pozu: kemiklerle; dizler gövdenin altında/yanında), yere gömük değil (denetim). İri kulak konturu düzelsin.
+4. **Koyun:** yün (doku/normal; gerekirse gölgelendiricide yün deseni), sağrı silueti düzgün. Olmuyorsa koyun prosedürelde kalır (raporda; ya hep ya hiç).
+5. **Kağnıdaki top:** oyundaki top modeli (`GModel` katalogundaki top/bombard modeli) ya da dokulu malzeme; düz gölgeli silindir kalmaz.
+6. **Kalan kutu hayvanlar:** 28o arka plandaki kutu hayvan(lar) ve ayrıntı kitaplığında prosedürel/kutu kalan dört ayaklılar: model ya da G30'un `canli_kit` gövdesi (KUTU YASAĞI).
+7. **Her tür geçtikçe `GIT_138`'e eklenir** (öküz, manda, deve, koyun); geçmeyen prosedürelde kalır, nedeni raporda.
+8. (Zaman kalırsa) At yüzündeki parlaklık: yüz bölgesinde hiçbir piksel %85 parlaklığı aşmasın; Fatih'in ayağı üzengide ya da üzengi kaftanın altında.
+
+## Kanıt (tam boy, `docs/_kanit_hayvan30b/kare/`, xvfb `--rendering-driver opengl3`)
+- Her bulgu için önce|sonra aynı açıdan (yukarıdaki kare adlarıyla eşleşen).
+- Bölümler: 2 (kızak), 28o (ordugâh, uzak sürü 300 m), 35o (konvoy, kamp öküzleri yatan), 10 (deve), 16, 24/İstanbul gezisi (koyun), göz hizası ve oyuncunun gerçek bakışı.
+- `sahip_*`: sahibine 8–10 kare.
+
+## Testler
+- Parse PASS. Sözleşme altılısı birebir: SURSOZLESME 13/8, SUROYUN 519/0/0/0, WALKTHRU 7/7, ESYATEST, HALICSONDA 661, MARMARASONDA 1837.
+- Hayvanlı bölümler bütün çeşitleriyle ×2 (`MAXFPS=20`): 2, 10, 16, 26, 26o, 28o, 29, 32o, 34o, 35o, 36b, 8y, İstanbul gezisi. `HAYVAN=0` ile ×1.
+- Hayvan denetimi (`tests/_denetim17/denetim17.gd`, `KESIN["hayvan"] = true`) 0; VISAUDIT 0; ZFIGHT 0.
+- Tam paket `tests/run_tests.sh` dört parça (paket sürerken çalışma ağacında düzenleme YOK: QA dersi tam139).
+- Başarım: 28o, 35o, 10'da çizim/üçgen önce|sonra (çizim en çok +%20).
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA DURAN HİÇBİR ŞEY OLMAZ; TEK GÖRSEL DİL (aynı karede hem model hem prosedürel aynı tür yok).
+- **Yasaklar:** oturum, zamanlayıcı, bildirim ve ajan açma araçları; Tripo ya da başka model üretim isteği; ses üretimi; PR; `pkill`/`killall` (yalnız `kill <pid>`); `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma, ölçüt gevşetme.
+- **Dokunulmaz:** `scripts/npc/g_deri*.gd`, `person.gd`, `rig.gd`, `soldier.gd`, `crowd.gd`, `scripts/player/`, `scripts/combat/`, surlar, evler, `gmodel.gd`, `katalog.json`, replik/ses/müzik/denge.
+- **Düzenlenebilir:** `scripts/npc/hayvan_model.gd`, `hayvan_pisir.gd`, `ox.gd`, `horse.gd`, `goat.gd`, `scripts/level/slipway.gd` (yalnız öküz/boyunduruk/zincir), `thrace_road.gd`, `scripts/chapter2.gd`, `chapter10.gd`, `chapter28o.gd`, `chapter35o.gd` (yalnız hayvan/boyunduruk/araba/top kurulumu), `scripts/world/ist/canli_kit.gd`, `ayrinti*.gd` (yalnız hayvanlar), `tests/_denetim17/denetim17.gd` (eşikler SABİT), yeni test/kanıt dosyaları.
+- Model ya da yeniden iskelet gerekirse: `docs/_kanit_hayvan30b/model_iste.md` (ad, ölçü, tarif, neden); kredi yok, o tür prosedürelde kalır.
+- Uzun koşuları arka planda başlatıp turunu bitirme: sonucu alana dek aynı turda kal ya da her fazın sonunda durum.md'ye yaz ve gönder.
+
+## Fazlar (her biri `docs/_kanit_hayvan30b/durum.md`'de `## Faz X: TAMAM`, kaydet ve gönder)
+- 0: bulguların yeniden üretimi (9 madde, önce kareleri), boyama kuralı (madde 1) öküzde, stüdyo + 35o kareleri.
+- A: boyunduruk/zincir/araba her yerde (madde 2, 5, 6) + bölüm 2 ve 28o.
+- B: yatan öküz, koyun, deve (madde 3, 4, 7); `GIT_138` güncel.
+- C: tam doğrulama + rapor. Rapor bitince durum.md'nin İLK satırı `# G30b durum: BİTTİ`.
+
+## Rapor (`docs/_kanit_hayvan30b/rapor.md`)
+1. Bulgu → sonuç → kare. 2. Tür → git/kal ve nedeni. 3. Testler (çıktılarıyla). 4. Başarım. 5. Hâlâ kötü olanlar. 6. Model iste.
+
+## Süre
+1–1,5 gün.

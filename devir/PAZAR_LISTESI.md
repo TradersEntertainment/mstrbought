@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 6 Aralık 20:40 UTC:**
+> - **0.99.137 yayında** (CI başarılı; `guncelleme.json` 0.99.137; exe 1,66 GB).
+> - **Sahibinin şikâyeti** ("kimse eşya tutmuyor, kimsenin ağzı oynamıyor"; 17e Mehmed kollar açık, kitap havada): yeniden üretildi, kökler:
+>   - konuşma jesti bebeğe göre (kollar yana 0,6 rad) → modelde A-pozu. `Rig.JEST_MODEL` (eller önde, dirsek bükük).
+>   - koltuk altı (`Person.tuck`) GDeri'de yoktu; çocuk modelde bebek yetişkin boyda kalıyordu. Kitap modelin koluyla gövdesi arasına; çocukta bebeğin gövdesi de 0,8.
+>   - ayakta okuma iki elle göğüs önünde; bağdaşta kitap dizlerde. Yeni denetim `GDERIAUDIT_ADAY tur=esya_havada`; test `tests/_karakter/esya_tutma_kare.tscn`.
+>   - ağız: G31b+G31c birleşti (0a59da69b). Fable: göz kırpma KAPALI (kapak beyaz yama), ağız ≤ 0,8; Tolga yüzlüler ve Giustiniani ≤ 0,5, dişsiz; kontur 3 cm geri (Fatih'in sarığındaki çatlak gitti).
+> - **G30 birleşti, yalnız atlar açık** (Fable: öküz plastik, 28o kutu boyunduruk, 2 bozuk, yatan öküz bacaksız). `HAYVAN_TUM=1` tam liste. G30b görev yazısı `devir/gorev/prompt_G30b_hayvan.txt` (taban `wip/hayvan30b-taban` 8a8f024b7), Fable okuyor.
+> - **0.99.138 adayı `yerel/aa27fix` 8a8f024b7.** Tam paket tam140 koşuyor (21:00'a doğru biter). Sonra: 17e oyun içi önce/sonra, ESYAEL adayları, yayın.
+> - Kareler `kareler/0_99_138/`.
+
 > **DURUM 2 Aralık 21:10 UTC:**
 > - **0.99.137 main'de** (b084ec15; `wip/0.99.137`; site notu e47fbf7). CI Release 46967421689 koşuyor; bekçi `bekle_yayin.sh 0.99.137`.
 >   - Son kod (2ffbe44ea ok demeti + 26 ok deposu gerçek sandık; 6d82cdb05 yüzey koruması 21 yer; 94d7eac27 VERSION/QA) 35 hedefli koşuda PASS, err 0, denetim 0, STREETCHECK PASS; 17o en uzun boşluk 0,8–1,2 sn.
