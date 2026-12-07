@@ -1,5 +1,15 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 7 Aralık 16:05 UTC:**
+> - tam142 bitti: 458 PASS, fail 0, ama DENETIM 46 = 45 `YUKLEMEAUDIT_KESIN` + 37o overlap. Kök (yükleme): etek astarı ağa
+>   köşe ekliyor, GDeri ağ önbelleğinin köşe sayısı denetimi hep düşüyordu (önbellek hiç okunmuyor, ilk kare 1,9 → 4,8 sn).
+>   Düzeltildi (kaynak_len üst verisi + soğuk kurulumda nabız): Bölüm 15 ılık 2,1 sn, soğukta en uzun boşluk 0,36 sn.
+> - Kayıtlar aab077f87 + 6d01ef562 (wip/aa27fix). Hedefli: 37o lose ×4, 37o öbürleri ×2, 17e ×3 hepsi PASS, denetim 0.
+> - tam143 koşuyor (15:50). Sonra yama31 (şehzade minderden kalkınca ayağı gömülmesin; yarasa karesinde Vlad daha içeride)
+>   → 17e ×3 + c28c çekimi → 0.99.140 yayını (site notuna saray cümlesi eklendi).
+> - Fable c28 (`/root/is/m17/fable28/rapor.md`): beş hedef karşılandı, AĞIR yok. 0.99.141'e: hocanın yen ağzı kara oval
+>   (08), oturan hocanın bacakları okunmuyor, kütük/kazık demeti konturlu çizgi film (üslup), kıvılcımlar düz disk.
+
 > **DURUM 7 Aralık 14:50 UTC:**
 > - tam142 (dafb80cc4, G32 birleşik) son bölümlerde: 448 PASS, fail 0; tek denetim satırı `VISAUDIT overlap 37o =lose`
 >   (Cenevizli düellocu ↔ bölük azabı, (0,1; 24,3)). Kök: kaybetme testinde azaplar dövüşe kalkmaz (ally_cap 0) ve
