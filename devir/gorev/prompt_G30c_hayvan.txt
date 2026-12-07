@@ -1,0 +1,42 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/hayvan30c`) göndermek önceden onaylıdır.**
+
+# G30c (Opus): hayvanlar üçüncü tur (G30b denetiminde çıkan kusurlar)
+
+Depo `TradersEntertainment/nothistorygame`. Taban: `wip/hayvan30c-taban` (= G30b'nin teslimi `wip/hayvan30b` 233ea50f + bu yazı). Dal: `wip/hayvan30c`. G30b'nin raporu, durumu ve kareleri tabanda: `docs/_kanit_hayvan30b/` (rapor.md §5 "Hâlâ kötü", kare/). Önce onları oku.
+
+## Neden
+G30b ayaktaki öküzü (doku, kontur, zemin teması) ve Şahi topunu çok iyileştirdi; ama ikinci göz denetimi (36 madde) birleştirmeyi durdurdu: önceye göre GERİLEME ve aynı karede iki üslup var. Bu tur yalnız bu kusurlar; yeni özellik yok.
+
+## Yapılacaklar (her biri önce/sonra tam boy kareyle, aynı açılar: `docs/_kanit_hayvan30c/kare/`)
+1. **Yatan deve (GERİLEME, AĞIR):** `sonra_yat_deve_34`'te tek ön bacağı üstünde ayakta, öbür bacaklar havada katlı. G30'daki (önce) çöküş doğru oturuyordu: o yolu geri getir ya da düzelt; karın ve katlı dört bacak yerde. Yandan deve ağı buruşuk (sivri köşegen, patlamış yük, kara üçgen delikler): kökü (ağırlık, pişirme, yük parçası) bul, düzelt; düzelmiyorsa yatan deve yerine G30'un çöküş ağı.
+2. **Yatan öküz (AĞIR):** ön bacaklar kıvrık, arka bacaklar dik, sağrı havada, karın yere değmiyor, kuyruk direk gibi dik. Gerçek yatış: karın ve göğüs yerde, dört bacak katlı (arka bacaklar yana kıvrık), kuyruk sarkık, baş dik ya da yerde. Göğüs altındaki kırık köşeli çokgenler ve sivri deri kanadı (ağırlık) giderilir. Yatan öküz ayaktakiyle aynı ölçekte.
+3. **Zincirler:** öküzler arası ve takımlar arası zincir halkalı, ağırlıkla SARKAN (zincir eğrisi), boyunduruğun ortasındaki halkadan; arkadaki öküzün burnunun ya da yüzünün üstünden geçmez; dümdüz çubuk değil. Kalınlık uzaktan okunur (en az 1,5 cm halka teli). Kızak zinciri öküzün bacak arasından değil boyunduruktan.
+4. **Kağnı oku boyunduruğa ulaşır** (sağrıda bitmez, yerde ayakta durmaz; kuyruğa zincirle bağlı görünmez).
+5. **Boyunduruk kolları:** kol boynun iki yanından iner, alt çıta boynun ALTINDAN dolanır (gerdanın içinden geçmez), yüzü resim çerçevesi gibi çevrelemez, yanak hizasında "L" kanca olarak asılı kalmaz; kol çerçevesi boyundan çok geniş değil. Renk: doygun düz turuncu değil, yıpranmış koyu ahşap (kağnı ahşabıyla aynı aile).
+6. **Renk:** açık donlu öküz (`c8a878`) ve koyun sırtı beyaza PATLAMAZ (güneşte de bej kalır: dokunun açıklığı sınırlanır); beyaz öküzdeki mor-yeşil renk gürültüsü kalkar; `8a5a36` somon-pembe değil kahve, `4a3a2a` gri değil koyu kahve; pembe "derisi yüzülmüş" ton kalmaz. Ölçüm: güneşte en parlak %5 piksel L ≤ 88, doygunluk farkı.
+7. **İki üslup (AĞIR):** aynı karede eski çizgi film hayvan KALMAZ:
+   - 28o arka plandaki takımlar (krem çizgi film öküz) ve sağdaki düz renkli low-poly öküzler eski boyunduruklarıyla;
+   - 2. bölüm kızağın arkasındaki at sırası (Dressing'in hazır atı) → G30'un at modeli;
+   - 2. bölüm kızak kütükleri dokusuz düz → dokulu (G30b izin vermediği için kalmıştı: bu turda `dressing.gd` at satırları ve `slipway.gd` izinli);
+   - 28o arka plandaki "kutu hayvan" (beyaz kutu gövde, dört çubuk bacak, ~45 m; G30b kaynağını bulamadı): bul (MultiMesh, pişmiş kalabalık, `CanliKit` uzak katmanı, gölgelendirici) ve modelle değiştir.
+8. **Top ve kağnı:** topun kuyruk ucu ilk kağnının korkuluğuna girmez; işçi topun içinde durmaz.
+9. **Stüdyo ve oyun tutarlı:** stüdyodaki pürüzsüz sarı plastik öküz ile bölümdeki tüylü doku aynı malzeme yolundan; boynuz uçları beyaza patlamaz.
+10. **Bölüm 24:** hayvanlı karesi yoksa kanıt karesi (hayvanın göründüğü an).
+
+## Testler
+- Parse PASS (`godot --headless --path . res://tests/parse_check.tscn`).
+- G30b'nin testleri aynen: sözleşme altılısı birebir; hayvanlı bölümler ×2 ve HAYVAN=0; ZFIGHT 0; VISAUDIT 0.
+- Tam paket: `SHARDS=4 SHARD=0..3 GDERI=1 MAXFPS=20 GODOT=<godot> bash tests/run_tests.sh` (dört parça); parça çıkış kodu ve FAIL satırları.
+- Paket sürerken çalışma ağacında düzenleme YOK.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; havada duran hiçbir şey olmaz; tek görsel dil.
+- **Düzenlenebilir:** G30b'nin düzenlediği hayvan dosyaları, `scripts/level/dressing.gd` (yalnız at ve hayvan satırları), `scripts/level/slipway.gd`, 28o arka plan takım/hayvan kurulumu, `tests/_hayvan30c/`, kanıt dosyaları.
+- **Dokunulmaz:** `scripts/level/edirne_*.gd`, `scripts/interlude_edirne.gd`, `scripts/npc/g_deri*.gd`, `scripts/npc/person.gd`, `scripts/player/*`, `scripts/ui/*`, `assets/models/g/katalog.json` (yalnız okunur).
+- Yasaklar: oturum/zamanlayıcı/bildirim/ajan araçları; Tripo ya da model üretim isteği (model gerekirse `docs/_kanit_hayvan30c/model_iste.md`); ses üretimi; PR; `main`'e ya da başka dala gönderim; `pkill`/`killall`; `.git/`/`.gitignore` yazma, `git config`, `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c`; `until`/`while`-`sleep` döngüleri; izin istemi doğuran komutlar; denetim susturma, ölçüt gevşetme. Godot üretimi içe aktarma dosyalarını kaydetme.
+
+## Fazlar (`docs/_kanit_hayvan30c/durum.md`, `## Faz X: TAMAM`, her fazda kaydet ve gönder)
+- **0:** önce kareleri (G30b sonra kareleriyle aynı açılar) + kusur → kök tablosu.
+- **A:** yatışlar (1, 2) + zincir ve ok (3, 4) + boyunduruk kolu (5).
+- **B:** renk (6) + iki üslup (7) + top (8) + stüdyo (9) + 24 (10).
+- **C:** testler + rapor (`rapor.md`: madde → yapılan → kare; hâlâ kötü; model iste). Bitince durum.md İLK satırı `# G30c durum: BİTTİ`.
