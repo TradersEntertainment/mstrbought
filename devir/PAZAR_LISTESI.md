@@ -1,5 +1,13 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık ~01:30 UTC:**
+> - tam144 (5ec25e483): 458 PASS, tek denetim satırı: `KAVRAMAAUDIT okuma nihat2` (10a, form okurken sol el). Kökler:
+>   form göğsün önüne kollardan SONRA yerleşiyordu (ilk karede kol ×1,18 uzanıyordu); okuma kavrayışı kitaba göre yazılmıştı
+>   (dik kâğıtta kabza ekseni sayfaya dik); erim dışı kabza yine denetime yazılıyordu. Düzeltme `g_deri.gd` (yama35–37):
+>   yerleştirme önce, ince yaprak çimdikle (başparmak önde, parmaklar arkada, bilek düz), uygulanmayan kabza ölçülmez.
+>   Tanı kareleri `/root/is/t147/form/`; Fable ŞARTLI KABUL → bilek düzeltildi. Hedefli 73 koşu (10a×4, 10l, 12, 14, 15, 17e).
+> - Sonra: kayıt, 0.99.140 yayını (VERSION, QA, yayın ağacı parent a3272bbed, site `surum140.py --yaz`, CI).
+
 > **DURUM 7 Aralık 20:55 UTC:**
 > - **Sahibi (7 Ara): "herkes oku ters tutuyor; herkesin el ve vücudu çok orantısız, özellikle Nihat".** Kökler:
 >   - Yay modeli ters bağlı (kolları hedefe kıvrık) ve kirişsiz → `Kavrama.MODEL["bow"]` yan (0,1,0) + `_kiris`.
