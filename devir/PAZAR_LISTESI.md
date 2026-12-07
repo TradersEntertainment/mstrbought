@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 7 Aralık 12:10 UTC:**
+> - **Sahibi (7 Ara): "tarihi karakterlerin üstünde isimler yazmasın; Nihat çok korkunç, çok ince, yeni biri".** İsim kartları
+>   Büro'dan kalktı (`bureau.gd _fg_build`; başka Label3D adı yok, tarandı). **Yeni Nihat (`nihat2`)** kayıtlı 6f905ec5f
+>   (`wip/aa27fix`): Tripo çizim → 3B → v3.0 parmaklı iskelet → 10 anim → yüz aracı (bıyık altı ağız elle nirengi) → kapak
+>   denetimi → YUZTEST PASS; `YENISI nihat→nihat2`, en çarpanı 1,0. Önce/sonra `kareler/0_99_140/nihat_once_sonra.png`
+>   sahibine gönderildi. Bilinen: 3/4 açıdan uzak camda gözlük sapı kara kama (ağ birleşik, oyulamadı; sahibine söylendi).
+> - **Bağdaşta kaftan duvarı** (Fable c21/c24): kök baldır bükülme kemikleri (kumaşın önü yukarı dönüyor). Çözüm
+>   `_baldir_sarkit` (bağdaşta CalfTwist01/02 + ThighTwist02 dik), baldır→uyluk etek aktarımı ThighTwist02'ye. Beş uzun
+>   giysili önce/sonra `/root/is/m17/dizi/etekcok/ub02/`. Kayıtsız; doğrulama çekimi c26 sürüyor → Fable → tam142 → 0.99.140.
+> - G30c Faz A TAMAM (4977d688c), Faz B sürüyor; G32 Faz D (9b8965766). Bekçiler yeniden kuruldu.
+
 > **DURUM 7 Aralık 08:45 UTC:**
 > - **0.99.139 yayında** (CI 47734916589 başarılı). **0.99.140 adayı** `yerel/aa27fix` (4113cceef + kayıtsız düzeltmeler):
 >   - c18 kusurları ve kökleri: (1) bağdaşta model çömeliyordu: bebeğin bileği modelin kalçasının dibine düşüyor, IK dizi kalçanın
