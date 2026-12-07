@@ -1,5 +1,13 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 7 Aralık 14:50 UTC:**
+> - tam142 (dafb80cc4, G32 birleşik) son bölümlerde: 448 PASS, fail 0; tek denetim satırı `VISAUDIT overlap 37o =lose`
+>   (Cenevizli düellocu ↔ bölük azabı, (0,1; 24,3)). Kök: kaybetme testinde azaplar dövüşe kalkmaz (ally_cap 0) ve
+>   oyuncunun ardında düello yolunda dikilir. Düzeltme `/root/is/m17/yama29.py` (kuru geçti): azaplar iki yana çekilir.
+> - Paket bitince: yama28 + yama29 → parse → 37o çeşitleri ×4 + 17e üç çeşit → c28 çekimi (06/08/10/28/31) → kayıt →
+>   0.99.140 yayını.
+> - G30c Faz C sürüyor (25e01ebdb); bekçi yeniden kuruldu.
+
 > **DURUM 7 Aralık 12:10 UTC:**
 > - **Sahibi (7 Ara): "tarihi karakterlerin üstünde isimler yazmasın; Nihat çok korkunç, çok ince, yeni biri".** İsim kartları
 >   Büro'dan kalktı (`bureau.gd _fg_build`; başka Label3D adı yok, tarandı). **Yeni Nihat (`nihat2`)** kayıtlı 6f905ec5f
