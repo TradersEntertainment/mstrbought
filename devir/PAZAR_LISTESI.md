@@ -1,5 +1,15 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 7 Aralık 20:55 UTC:**
+> - **Sahibi (7 Ara): "herkes oku ters tutuyor; herkesin el ve vücudu çok orantısız, özellikle Nihat".** Kökler:
+>   - Yay modeli ters bağlı (kolları hedefe kıvrık) ve kirişsiz → `Kavrama.MODEL["bow"]` yan (0,1,0) + `_kiris`.
+>   - 157 modelin oranı (`/root/is/ok/oran.txt`): kol medyan %27,4 (insan ~%32), el %12,9 (~%10,8), baş ~%16 (~%13).
+>     Model başına düzeltme `g_deri.gd` `oran()`, `_kucuk_iskelet`, `_kucuk_ag` (kol uzar, el ve yetişkin başı küçülür).
+>     Önce/sonra `/root/is/oran/kiyas_*.png`; Fable denetimi sürüyor (`/root/is/oran/fable/`).
+> - Kayıt 5ec25e483 (`wip/aa27fix`): tam143 kökleri (26 düellocu duvardan geçiyordu, 17 denizci küpeşteden), yama31, yay,
+>   oranlar. tam144 koşuyor (20:47). Hedefli düello bölümleri iki tur 71/71 (oranlardan önce).
+> - G30d (hayvanlar 4. tur) çalışıyor (`wip/hayvan30d`), bekçi kurulu.
+
 > **DURUM 7 Aralık 18:55 UTC:**
 > - tam143 (6d01ef562): 458 PASS, fail 0, menüye dönüş 2/2, YUKLEMEAUDIT_KESIN 0; DENETIM 2 + iki STREETCHECK (süre, dört
 >   parça yükünde; tek başına 4/4 PASS). İki denetim kökü bulundu ve düzeltildi (kayıtsız, `yama32.py`):
