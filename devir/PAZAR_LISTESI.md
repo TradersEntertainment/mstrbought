@@ -1,5 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık ~03:30 UTC:**
+> - **0.99.140 main'de** (97cd1ec03; `wip/aa27fix` 2546f970d), CI Release 47944868917 testlerde; site notu yayında (3a25b4a).
+>   Bekçi `bekle_yayin.sh 0.99.140`. tam144'ün tek satırı (10a okuma) kökten çözüldü, hedefli 73/73.
+> - **0.99.141 ağaçta (kayıtsız, yama `/root/is/t148/wip141.patch`):** gösterilen kâğıt elin ötesinde (`_gosterilen_yerlestir`),
+>   `Soldier.equip("spear_shield")`, eşya modeli konturu kaldırıldı (kalkan dikenleri), buhurdan dumanı yumuşak + zincir konturu.
+>   Kareler `/root/is/t148/`. QA `$S/qa141.md`.
+> - Kalan 0.99.141: balta sapı kalın (model sap yarıçapı ölçülüp inceltilecek), Halil'in elleri (model: parmak kemiği kapalı,
+>   sağ el işaret eder gibi donuk → yeniden üretim), okçu çekiş eli, kılıç balçağı/parmak, 17e (#57), 26 mızrak KVDBG, G30d.
+
 > **DURUM 8 Aralık ~01:30 UTC:**
 > - tam144 (5ec25e483): 458 PASS, tek denetim satırı: `KAVRAMAAUDIT okuma nihat2` (10a, form okurken sol el). Kökler:
 >   form göğsün önüne kollardan SONRA yerleşiyordu (ilk karede kol ×1,18 uzanıyordu); okuma kavrayışı kitaba göre yazılmıştı
