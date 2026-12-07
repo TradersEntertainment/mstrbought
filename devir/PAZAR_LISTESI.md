@@ -1,5 +1,17 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 7 Aralık 08:45 UTC:**
+> - **0.99.139 yayında** (CI 47734916589 başarılı). **0.99.140 adayı** `yerel/aa27fix` (4113cceef + kayıtsız düzeltmeler):
+>   - c18 kusurları ve kökleri: (1) bağdaşta model çömeliyordu: bebeğin bileği modelin kalçasının dibine düşüyor, IK dizi kalçanın
+>     arkasına atıyordu → bağdaşta ayak hedefi bebeğin uyluk/baldır yönleri + modelin boyları, diz o yönde; (2) uzun giysi listesi
+>     (`ETEK`) eski adlarla: sehzade2, gurani yoktu → `etekli()` (YENISI + ad kökü) + 8 ad; (3) Tripo iç yüzü kara → üçgen başına
+>     etek astarı (köşe çoğaltılır, baskın renk); (4) yazma defteri gövdenin arkasındaydı → kucağın önü; (5) değnek: el 46 cm
+>     uzak → duruş yeri değneğin konumundan (15 cm); (6) Büro atışma yazısı 15 m'de görünüyordu (visibility_range işlemedi) → kodla.
+>   - Oturuş ağı denendi (etek leğene bağlı): bacaklar kumaştan yırtık gibi çıktı → geri alındı.
+>   - Tanı sahneleri: `tests/_karakter/yaz_tani` (dört yandan + astar), `oturan_dizi` (önce/sonra ayakta/oturan/yürüyen).
+>   - Doğrulama çekimi c20 sürüyor; sonra yürüyüş tanısı (Fatih/vezir ETEK'e girdi), Fable, tam142 → 0.99.140.
+> - **G32** Faz D'de (e634a00e4); sonda kareleri büyük ilerleme (gerçek modeller). **G30c** çalışıyor.
+
 > **DURUM 7 Aralık 04:00 UTC:**
 > - **0.99.139 main'de** (a3272bbed, `wip/0.99.139`; site notu 48f10b1). CI 47734916589 "Testler" adımında; bekçi `bekle_yayin.sh 0.99.139`. tam141: 458 PASS, fail 0; parça 3 STREETCHECK süre ölçümü yükte düştü (+%24), boşta 2/2 PASS (QA dersi eklendi).
 > - **0.99.140 adayı** `yerel/aa27fix` (1937494d1, + ayarlar, + çatı altı ışığı): yazma (defter kucakta, kalem avuçta), boşta yana açık kollar (`_kol_sark`), birinci şahıs el eşyanın alt kenarından, açık tarih kitabı modeli + tek satır tarih, yarasa düz siluet, değneğe uzanış, yüzen fes modeli, küçük sıçrama damlası, kırılmalı ekran damlası, QTE zemini yazıyı sarar, Vlad bıçağı uç yönü, çatı altında güneş yok (`GDeri.cati_ekle`). Kareler c13 (önce) / c15 / c16 (`/root/is/m17/`).
