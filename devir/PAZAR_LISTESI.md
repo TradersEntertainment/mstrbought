@@ -1,6 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
-> **DURUM 7 Aralık 00:10 UTC:**
+> **DURUM 7 Aralık 04:00 UTC:**
+> - **0.99.139 main'de** (a3272bbed, `wip/0.99.139`; site notu 48f10b1). CI 47734916589 "Testler" adımında; bekçi `bekle_yayin.sh 0.99.139`. tam141: 458 PASS, fail 0; parça 3 STREETCHECK süre ölçümü yükte düştü (+%24), boşta 2/2 PASS (QA dersi eklendi).
+> - **0.99.140 adayı** `yerel/aa27fix` (1937494d1, + ayarlar, + çatı altı ışığı): yazma (defter kucakta, kalem avuçta), boşta yana açık kollar (`_kol_sark`), birinci şahıs el eşyanın alt kenarından, açık tarih kitabı modeli + tek satır tarih, yarasa düz siluet, değneğe uzanış, yüzen fes modeli, küçük sıçrama damlası, kırılmalı ekran damlası, QTE zemini yazıyı sarar, Vlad bıçağı uç yönü, çatı altında güneş yok (`GDeri.cati_ekle`). Kareler c13 (önce) / c15 / c16 (`/root/is/m17/`).
+> - Soluk el: doku değil ışık (gurani el dokusu tendi; güneşe dönük avuç patlıyor). Doku boyama denendi, üçgen yamaları leke yaptı → bırakıldı; çözüm çatı altı ışığı.
+> - **G32 AÇIK** (session_01RAjzxMw44yw8hLaJ9L2ye3, `wip/edirne32`, taban `wip/edirne32-taban` 29ddff3b: 29 Edirne modeli + görev `docs/_ajan/gorev/G32_edirne.md` + Fable 39 düzeltme). Bekçi `bekle_g32.sh`. G32'nin `model_iste.md`'si (9 model) üretimde: `/root/is/tripo/edirne32d` (2 işçi); bitince stüdyo → paket dalına ekle.
+> - Çınar Tripo sınırı: "akıllı düşük poligon" kapalı da öbekli taç; v2 (9000 yüz) pakette. Fıskiye v3 (sekizgen havuz) kabul. Nar iki kez "internal error" → edirne32d'de yeni çizimle.
+> - **G30b BİTTİ** (`wip/hayvan30b` 233ea50f): öküz/koyun/deve dokulu, boyunduruk modeli; kusur: yatan öküzün arka bacağı dışarı. Fable incelemesi sürüyor → birleştir.
+
+> **DURUM 7 Aralık 00:10 UTC (aslında 6 Aralık ~23:25):**
 > - **0.99.138 CI düştü** (47704202641, Testler): kümes tavuğu çite giriyordu (10b, 43o `VISAUDIT icice`). Düzeltme 57c233280 (gezinme alanı çitten 35 cm içeride, gövde küre sorgusu), 23/23 temiz. Yeniden yayın main 40c8de83c (+mirrors satırı), CI koşuyor; bekçi `bekle_yayin.sh 0.99.138`.
 > - **Sahibi: "attığın fotoğraflarda hâlâ hatalar var".** Kendi bulduklarım ve kökleri:
 >   - beyaz kare = nişangâh (kare beyaz nokta, ekranın ortası: üç karede de karakterin göğsüne düşüyordu) → yuvarlak, konuşma/çekimde saydam;
