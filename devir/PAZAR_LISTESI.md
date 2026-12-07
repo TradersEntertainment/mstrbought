@@ -1,5 +1,18 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 7 Aralık 18:55 UTC:**
+> - tam143 (6d01ef562): 458 PASS, fail 0, menüye dönüş 2/2, YUKLEMEAUDIT_KESIN 0; DENETIM 2 + iki STREETCHECK (süre, dört
+>   parça yükünde; tek başına 4/4 PASS). İki denetim kökü bulundu ve düzeltildi (kayıtsız, `yama32.py`):
+>   - 26 council_bad insolid: `Duelist._walk` "zaten katıdaysa serbest" muafiyeti + `cast_motion` başta değilen gövdeyi
+>     saymıyor → duvara değen düellocu duvarın içinden geçiyor (tanı: 0,17 m'den başlayan 2,6 m'lik suru aştı). Çözüm
+>     `Unclip.solid_depth`, yalnız girişi artırmayan adım. Tanıda girmiyor, kayıyor, içeriden çıkıyor.
+>   - 17 two insolid: çekilen denizcinin yayı küpeştenin içinden; yol kayık ekseninde üç parça (dışarıda kalk, aş, in).
+> - yama31 (şehzade minderden kalkınca, yarasa karesi) uygulandı; parse PASS 396. Hedefli düello bölümleri + 17/17e koşuyor
+>   (`/root/is/t144/`, ~75 koşu). Sonra c28c çekimi → kayıt → tam144 → 0.99.140.
+> - **G30c BİTTİ** (`wip/hayvan30c` a0fe940fd): kutu öküz/prosedürel at gitti, yatan deve/öküz, zincir, ok, boyunduruk
+>   düzeldi; tam paketi 458 PASS. Benim gördüğüm: 28o sürüde bir öküz çadırın içinde (önceden de), topçu arabası kutu biçimli
+>   ve pişmiş öküzleri yakından köşeli, açık donlu öküz düz krem. Fable denetimi sürüyor (`/root/is/g30c/fable/`).
+
 > **DURUM 7 Aralık 16:05 UTC:**
 > - tam142 bitti: 458 PASS, fail 0, ama DENETIM 46 = 45 `YUKLEMEAUDIT_KESIN` + 37o overlap. Kök (yükleme): etek astarı ağa
 >   köşe ekliyor, GDeri ağ önbelleğinin köşe sayısı denetimi hep düşüyordu (önbellek hiç okunmuyor, ilk kare 1,9 → 4,8 sn).
