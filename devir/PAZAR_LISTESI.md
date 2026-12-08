@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 13:45 UTC:**
+> - tam146 (13c8b8d3f): 458 PASS, denetim 0, menüye dönüş 2/2; tek düşüş YUZTEST (Halil2'nin yüz verisi
+>   `g_deri_yuz_veri.gd`'ye yazılmamıştı; `tools/yuz/veri.py` ile üretildi, YUZTEST PASS 156 yüzlü).
+> - `wip/aa27fix` = 87a6f1487: VERSION 0.99.141 + QA dersleri + Halil2 yüz verisi. quick141 (QUICK=1 sınırsız) 13:37'de
+>   başladı (bekçi biayvtw4j). Temizse yayın ağacı (parent güncel main), `$S/surum141.py --yaz`, `bekle_yayin.sh 0.99.141`.
+> - Sahibine kare: `kareler/0_99_141/at_buhurdan_once_sonra.jpg`, `halil_yeni.jpg`.
+> - **0.99.142 için açık (kareler tam boy bakıldı):** gösterilen kâğıt önden: el kâğıdın önünde bilekten kopuk, yen ucu
+>   yuvarlak koyu yumru (`/root/is/t148/goster_olc/on.png` sağdaki); okçu önden çeken kol görünmüyor (dirsek gövdenin
+>   arkasında), nişanda ok yok; ateş dumanı hâlâ orta gri (rampa 0,38 → 0,6–0,7); öküz boyunduruğu önden kare kafes (G30d);
+>   kazıklar düz turuncu çubuk, yular kazığa bağlı değil.
+
 > **DURUM 8 Aralık 11:30 UTC:**
 > - 0.99.140 YAYINDA (guncelleme.json 0.99.140, releases v0.99.140); sahibine bildirildi.
 > - `wip/aa27fix` = 13c8b8d3f: 0.99.141 adayı + Fable orta maddeleri (duman açık gri, buhurdan metal bronz + zincir
