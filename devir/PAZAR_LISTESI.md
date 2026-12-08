@@ -1,5 +1,13 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 16:10 UTC:**
+> - **0.99.141 YAYINDA** (CI başarılı; `guncelleme.json` 0.99.141, exe 1,71 GB, linux 1,68 GB).
+> - tam147 (cac91b4f1, 0.99.142 adayı) ~320/458 PASS, hata 0; ardından quick142 (bekçi bzn692jq8). Site notu hazır
+>   `$S/surum142.py` (kâğıt/eşyalar dik, tepsi avuçta, duman, Edirne kazığı).
+> - Paket bitince bakılacak (kareler `/root/is/t148/esya_dik/00_form.png`): bir Nihat'ın boştaki kolu yana-öne açık avuçla
+>   uzanmış (öteki üç Nihat'ta yok; boşta jest mi, kol sarkması mı); bükülen ön kolda yen ucu koyu (gölge mi, iç yüz mü).
+> - Sonra: `/root/is/t148/yama_ok.py` (okçu nişanda ok + çeken dirsek kutbu), okçu kareleri, hedefli koşular.
+
 > **DURUM 8 Aralık 15:00 UTC:**
 > - 0.99.141 YAYINDA DEĞİL HENÜZ: main feba1526f (parent 80461c3f3), `wip/0.99.141`, site notu 1d251cf; CI "build" sürüyor
 >   (bekçi b4camyh8f `bekle_yayin.sh 0.99.141`). tam146 + quick141 temizdi.
