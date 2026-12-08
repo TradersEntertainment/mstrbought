@@ -1,5 +1,17 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 06:45 UTC:**
+> - 0.99.140 CI 47994140368 hâlâ "Testler"de (05:27'den beri); bekçi `bekle_yayin.sh 0.99.140` (görev bljqdnoqe).
+> - `wip/aa27fix` = 5974001e9 (0.99.141 işi, hepsi testli): 94f3739d1 kâğıt kart gibi (çimdik 3 cm, parmaklar arkada) +
+>   buhurdan halka zincir/bronz kap; efcfa6401 okçunun çeken eli çenede (baş kemiğine göre; çocuk modelde boyna gömülüyordu);
+>   5974001e9 sağ el aynası İSTEĞE BAĞLI (`GDERI_AYNA=1`; kapalıyken davranış aynı).
+> - **Sağ el aynası durumu:** kişinin kökü ile gövde arasında `GDeriAyna` (x −1); GDeri `_son` ve kurulum aynasız pencerede
+>   (`_aynasiz`, iç içe sayaç). Kareler `/root/is/t148/ayna6/mont.png`: durma ve dövüşte kılıç/balta/mızrak sağda, kalkan/yay
+>   solda. KALAN: aynalıyken KAVRAMAAUDIT (ayna kapalıyken 0): mızrak `thrust_a/b`, `crouch` (biz_muhafiz avuç 2,6 cm,
+>   biz_mizrakci 2,2), kılıç `climb_a` (azap2 4,9), 17e `rod` gurani (uç 1,8), `duz` sehzade2/vlad (avuç 5,5–6,5). Bölümler:
+>   17, 17 edirne_legend, 20, 26, 26 hold, 26o, 36b (`/root/is/t148/kos141c.sh`, `GDERI_AYNA=1` ile koş). Kök adayları:
+>   LimbAnim/Duelist'in dünya hedefleri aynalı anda; kabza noktası ile ölçüm farklı pencerede. Denetim 0 olunca varsayılan aç.
+
 > **DURUM 8 Aralık 06:30 UTC:**
 > - **0.99.140 yeniden gönderildi:** main 80461c3f3 (yerel/rel140 1e3014e6c; tam paket QUICK=1 sınırsız 118/118, denetim 0),
 >   CI 47994140368 "Testler"de; bekçi `bekle_yayin.sh 0.99.140`. `wip/aa27fix` = ac8c4f4d8 (19 düzeltmesi dahil).
