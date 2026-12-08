@@ -1,5 +1,18 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 06:30 UTC:**
+> - **0.99.140 yeniden gönderildi:** main 80461c3f3 (yerel/rel140 1e3014e6c; tam paket QUICK=1 sınırsız 118/118, denetim 0),
+>   CI 47994140368 "Testler"de; bekçi `bekle_yayin.sh 0.99.140`. `wip/aa27fix` = ac8c4f4d8 (19 düzeltmesi dahil).
+> - **0.99.141 ağaçta (kayıtsız):** kâğıt çimdiği (`g_deri.gd` CIMDIK_ICERI 3 cm; `kavrama.gd` orta/yüzük/serçe kâğıdın
+>   arkasında, CIMDIK_EK), buhurdan halka zincir (Stage.chain) + yuvarlak bronz kapaklı kap (`person.gd`). Test:
+>   `/root/is/t148/kos141a.sh` → `k141a_sonuc.txt`. Tanı betikleri `/root/is/t148/{goster_olc,buhur_tani,okcu_tani}.gd`.
+> - **BÜYÜK BULGU — herkes solak** (görev #63): bebeğin `_arm_r` +X'te, kişi +Z'ye bakıyor → bebeğin "sağ"ı anatomik sol; GDeri
+>   (`g_deri.gd:1830`) aynı yanı izliyor. Muhafız kılıcı sol elde, okçu yayı sağ elde, çeken el yanlış. Rig kol dönmelerini
+>   önceki değerden lerp'liyor (yerinde aynalama durumu bozar). Aday: kol pivotlarını x-ölçeği −1 bir ayna düğümüne almak
+>   (Rig matematiği aynı kalır; eşya yönleri, çapraz çarpımlar, çarpışmalar dikkat) → tanı sahnesinde dene, sonra tam paket.
+> - G30d BİTTİ (`wip/hayvan30d` e2616dbc6): inceleme `/root/is/g30d/inceleme.md`, Fable `/root/is/g30d/fable/rapor.md`
+>   ŞARTLI KABUL (yatan deve çıkar, bölüm 2 atları, önden boyunduruk kafesi, 28o çadır teması; 35o slip float kökü).
+
 > **DURUM 8 Aralık 05:20 UTC:**
 > - CI'ın aynısı paket (`yerel/rel140`, quick140): 118 PASS, menüye dönüş 2/2, ZFIGHT 0, **1 denetim**: 19 varsayılanda
 >   gemide kollarını kavuşturmuş tayfa havada (`VISAUDIT float`, güvertenin 0,55 m üstü). 17 çeşitleri ×2 sınırsız: 16/16 temiz.
