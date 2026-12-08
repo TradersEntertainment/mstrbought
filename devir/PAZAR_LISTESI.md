@@ -1,5 +1,14 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 9 Aralık 00:40 UTC:**
+> - tam148: 457/458, tek düşüş STREETCHECK süre ölçümü (155 µs > 150, yük altında); tek başına 2/2 PASS. quick143
+>   (QUICK=1 sınırsız, CI'ın aynısı) 118/118, denetim 0, menüye dönüş 2/2.
+> - 26 mızrak KAVRAMAAUDIT: izli 12 seyrek + 16 her kare ölçen koşuda (sınırsız) hiç çıkmadı (eşik 0,8 cm). Elenenler:
+>   animasyonda parmak izi yok (yalnız Hip konum izi), _kol_yeniden kalkışı (kalk 0), _kol_sark (ik_bu atlar). Kök açık.
+>   0e752646b: KVDBG ikinci satırı (aci, hp, om, pq, rest/hip bayrakları, imza, anim, seyrek) — sonraki çıkışta kökü söyler.
+> - 0.99.143 yayında: main e1a3a03ba (parent 621e15bc6), `wip/0.99.143`, site 45249fe (not: 0.99.142 ayrı yayınlanmadı).
+>   CI bekçisi `bekle_yayin.sh 0.99.143 7000` (bo2nex3x1).
+
 > **DURUM 8 Aralık 21:45 UTC:**
 > - 0.99.142 yayınlanmayacak: "Release bekçisi" testte düşen koşuyu yeniden denemiyor (`ok >= 3` kuralı, 48153477682
 >   uyarısı). İçerik 0.99.143'e devredildi (aynı dal; 0.99.143 = 0.99.142 + okçu/yaprak/kaşık).
