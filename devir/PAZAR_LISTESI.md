@@ -14,7 +14,9 @@
 > - Ek bulgu (06:55): kavrama_kare `kip=crouch` aynalı/aynasız birebir aynı (denetim 0) → sapma sahne kodundan. En güçlü aday:
 >   gövdenin (GDeriAyna) DIŞINDA dünyada konumlanan eşyalar (17e değnek/kâğıt, düellocu mızrağı): aynasız pencerede yerinde
 >   kalıyor, el aynanın öbür yanına gidiyor. Çözüm adayı: pencere açılırken kavranan eşya köklerinden Ayna'nın altında
->   olmayanları kişinin sagital düzleminde geçici aynala (W·T·Fx), pencere kapanırken geri yaz.
+>   olmayanları kişinin sagital düzleminde geçici aynala (W·T·Fx), pencere kapanırken geri yaz. DOĞRULANDI: 17e hoca
+>   `reach_to(palace.rod.global_position)` (interlude_edirne.gd:895): dünya hedefleri (uzanma, bakış, düello hedefi) de
+>   pencerede aynalanmalı (Rig.reach hedefi, look_target, gövde dışı eşya).
 
 > **DURUM 8 Aralık 06:30 UTC:**
 > - **0.99.140 yeniden gönderildi:** main 80461c3f3 (yerel/rel140 1e3014e6c; tam paket QUICK=1 sınırsız 118/118, denetim 0),
