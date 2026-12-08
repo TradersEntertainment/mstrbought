@@ -1,5 +1,18 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 03:45 UTC:**
+> - **0.99.140 CI (47944868917) Testler'de düştü** (17e `VISAUDIT float walking` Radu ×3, şehzade osm; 12b→17 küpeşte
+>   denizcisi). Kök farkı: CI kare sınırsız koşar, yerel paketler `MAXFPS=20`. Kökler: `Person._clear_way` itme hızını tek
+>   karenin süresine bölüyordu (sınırsız karede 10–40 kat; havada sıçrayan Radu itildi); G32 avlusunda çimin katısı
+>   "görünmez kutu" sayılıyordu (Walker zemin bulamıyor); çekilen denizci `airborne` değildi. Düzeltme 2f8ebcb63
+>   (`wip/aa27fix`), sınırsız karede 17 çeşitleri ×2 temiz.
+> - **Yayın dalı `yerel/rel140`** = 2546f970d + düzeltme (fbda5d103); 0.99.141 işi (20a9af068) GİRMEZ: Fable karelerini
+>   reddetti (kâğıt parmakta değil, buhurdan zinciri düz çubuk, kalkan konturu, okçuda V tepesi yüzde; karelerin bir kısmı son
+>   düzeltmeden önce). Ağaçta şu an `yerel/rel140` çıkışlı: `$S/quick140.sh` (QUICK=1, MAXFPS yok, 4 parça + ZFIGHT) ve
+>   ardından 17 çeşitleri koşuyor. Temizse `/root/is/rel/yayin140b.sh` (parent main 97cd1ec03, mirrors `#` satırı) → main +
+>   `wip/0.99.140`, `bekle_yayin.sh 0.99.140`; sonra `git checkout yerel/aa27fix`.
+> - tam145 (20a9af068): 458 PASS, denetim 0, menüye dönüş 2/2 (ZFIGHT kap yeniden başlayınca kesildi).
+
 > **DURUM 8 Aralık 00:15 UTC:**
 > - 0.99.140 CI (47944868917) testlerde. 0.99.141 işi kayıtlı: `wip/aa27fix` 20a9af068 (kâğıt gösterme, kabza yarıçapları,
 >   nişanda kiriş V, eşya konturu yok, Soldier spear_shield, buhurdan). **tam145** koşuyor (00:01, bekçi `bekle_bitti.sh`).
