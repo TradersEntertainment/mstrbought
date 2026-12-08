@@ -1,5 +1,17 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 19:35 UTC:**
+> - 0.99.142 main 621e15bc6 (`wip/0.99.142`), site notu 066e31c; CI bekçisi b8hayovzo. tam147 temizdi (458 PASS, denetim 0).
+>   quick142'de yalnız kare süresi denetimleri düştü (StreetEye, şehir kalabalığı); 0.99.141 koduyla A/B aynı: makine yavaştı.
+> - 0.99.143 adayı `wip/aa27fix` 894cc6882: okçu nişanda ok (çekiş boyunda, yumruğun üstünden), yay çene hizasına kalkar,
+>   çeken dirsek geride; gösterilen yaprak kolun tarafındaki dış kenardan (ön kol görünür, el kopuk değil); mühürlü mektup
+>   yaprak; Kadri'nin kaşığı ön kolda (0.99.142 gerilemesi, 10z 8/8 temiz). Kareler `kareler/0_99_143/` (Fable: okçu ŞARTLI
+>   gösterilebilir, form KABUL, mektup ŞARTLI). tam148 → quick143 koşuyor (bekçi b7d4brktr), sonra yayın.
+> - Açık (bilinen, önceden var): şehzade defteri koltukta 16 cm, Kolomb haritası 10 cm, Shakespeare tüyü 9 cm (kostüm
+>   parçaları bebeğin dirseğinde); Nihat'ın öne uzanan kolu yandan koyu yassı levha gibi; bir Nihat'ın kolu bir karede açık
+>   avuçla öne uzanmıştı (üç denemede yeniden çıkmadı).
+> - Sonra: #63 sağ el aynası (dünya hedefleri aynasız pencerede yansıtılır), G30d, #57, 19 oylama.
+
 > **DURUM 8 Aralık 16:10 UTC:**
 > - **0.99.141 YAYINDA** (CI başarılı; `guncelleme.json` 0.99.141, exe 1,71 GB, linux 1,68 GB).
 > - tam147 (cac91b4f1, 0.99.142 adayı) ~320/458 PASS, hata 0; ardından quick142 (bekçi bzn692jq8). Site notu hazır
