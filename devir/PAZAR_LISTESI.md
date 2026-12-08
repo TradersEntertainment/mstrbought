@@ -1,5 +1,12 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 21:45 UTC:**
+> - 0.99.142 yayınlanmayacak: "Release bekçisi" testte düşen koşuyu yeniden denemiyor (`ok >= 3` kuralı, 48153477682
+>   uyarısı). İçerik 0.99.143'e devredildi (aynı dal; 0.99.143 = 0.99.142 + okçu/yaprak/kaşık).
+> - tam148 (894cc6882) 455/458 PASS, hata 0, denetim 0 (son testlerde); ardından quick143 (bekçi bjhqgiuz1).
+> - 26 mızrak kökü için izli koşu hazır: `/root/is/t148/kviz/yama.py` (KVIZ satırı: av/uc, gövde y, el dönme farkı, parmak
+>   pozu) + `kos.sh` (26 ×12, sınırsız kare). Paket bitince uygulanır; iz satırı kayda girmez.
+
 > **DURUM 8 Aralık 20:45 UTC:**
 > - 0.99.142 CI 48130228381 "Testler"de düştü: `KAVRAMAAUDIT esya=spear kisi=biz_mizrakci el=r avuc=0.001 uc=0.012`
 >   (26 varsayılan; günlük `/root/is/ci142/log.txt`). Seyrek bilinen satır (tam143/t144: 28 koşuda 3). KVDBG: uzat 1, w2 1,
