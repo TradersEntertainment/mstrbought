@@ -1,5 +1,18 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 15:00 UTC:**
+> - 0.99.141 YAYINDA DEĞİL HENÜZ: main feba1526f (parent 80461c3f3), `wip/0.99.141`, site notu 1d251cf; CI "build" sürüyor
+>   (bekçi b4camyh8f `bekle_yayin.sh 0.99.141`). tam146 + quick141 temizdi.
+> - **0.99.141'deki gerileme (benim):** gösterilen kâğıt göğüs önünde tepsi gibi yatık (kol -0,9'a inince; kâğıt karesi kol
+>   inmeden çekilmişti). Kök: `Rig.hold_item` eşyayı ön kola sıfır dönmeyle bağlıyordu; termos/bardak/tepsi/kaftan öteden beri yan.
+> - `wip/aa27fix` = cac91b4f1 (0.99.142 adayı): eşya gövdeye göre dik (`Rig.update`), yassı eşya düz avuçta (`Kavrama` "yassi"
+>   pozu, parmak yönü yatay, gerçek alt), 17e kazık/şiş demeti dik, duman açık gri + ışık alır (307f39b11). Kareler
+>   `/root/is/t148/esya_dik/`, `goster_olc/`. Hedefli 20 bölüm sınırsız: PASS, denetim 0.
+> - Koşuyor: `$S/tam147.sh` → `$S/quick142.sh` (bekçi bzn692jq8). Temizse 0.99.142 yayını (site notu yazılacak: kâğıt, eşyalar
+>   dik, tepsi avuçta, duman).
+> - Önceden var olan ADAY (eski kodda da): 3'te Kolomb'un eşyası elden 10 cm (`esya_havada`), 17e'de şehzadenin koltuk altı
+>   defteri üst koldan 16 cm.
+
 > **DURUM 8 Aralık 13:45 UTC:**
 > - tam146 (13c8b8d3f): 458 PASS, denetim 0, menüye dönüş 2/2; tek düşüş YUZTEST (Halil2'nin yüz verisi
 >   `g_deri_yuz_veri.gd`'ye yazılmamıştı; `tools/yuz/veri.py` ile üretildi, YUZTEST PASS 156 yüzlü).
