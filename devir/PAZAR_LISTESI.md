@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 07:00 UTC:**
+> - 0.99.140 CI 47994140368: Testler GEÇTİ, paketleme sürüyor; bekçi `bekle_yayin.sh 0.99.140` (bljqdnoqe).
+> - `wip/aa27fix` = 5e89d3f23 (0.99.141 adayı): kâğıt kart gibi, buhurdan zinciri, okçu çeken el, sağ el aynası (isteğe
+>   bağlı), kıvılcım küçülerek söner (yama40), ateş dumanı yumuşak billboard, Halil2 (498eeb920), G30d birleşti (3420ff291),
+>   ordugâh devesi ayakta, kamp atları canlı model (Kit.horse; pişmiş ağ G30c'den beri "origami"ydi). Hedefli koşular temiz;
+>   35o slip sınırsız ×6 temiz.
+> - Koşuyor: `$S/tam146.sh` (20 kare, bütün çeşitler) → `$S/quick141.sh` (QUICK=1 sınırsız, CI'ın aynısı). Ağaçta düzenleme yok.
+>   Fable 0.99.141 kareleri: `/root/is/t148/fable141/rapor.md`.
+> - Temizse 0.99.141: VERSION, `$S/qa141.md` + qa140c dersleri zaten QA_DERSLER'de mi bak, yayın ağacı (docs/_* hariç, parent
+>   main 80461c3f3 ya da 0.99.140 CI'ın son main'i), site notu `surum141.py` (yazılacak), `bekle_yayin.sh 0.99.141`.
+
 > **DURUM 8 Aralık 06:45 UTC:**
 > - 0.99.140 CI 47994140368 hâlâ "Testler"de (05:27'den beri); bekçi `bekle_yayin.sh 0.99.140` (görev bljqdnoqe).
 > - `wip/aa27fix` = 5974001e9 (0.99.141 işi, hepsi testli): 94f3739d1 kâğıt kart gibi (çimdik 3 cm, parmaklar arkada) +
