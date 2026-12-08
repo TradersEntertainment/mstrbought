@@ -11,6 +11,10 @@
 >   biz_mizrakci 2,2), kılıç `climb_a` (azap2 4,9), 17e `rod` gurani (uç 1,8), `duz` sehzade2/vlad (avuç 5,5–6,5). Bölümler:
 >   17, 17 edirne_legend, 20, 26, 26 hold, 26o, 36b (`/root/is/t148/kos141c.sh`, `GDERI_AYNA=1` ile koş). Kök adayları:
 >   LimbAnim/Duelist'in dünya hedefleri aynalı anda; kabza noktası ile ölçüm farklı pencerede. Denetim 0 olunca varsayılan aç.
+> - Ek bulgu (06:55): kavrama_kare `kip=crouch` aynalı/aynasız birebir aynı (denetim 0) → sapma sahne kodundan. En güçlü aday:
+>   gövdenin (GDeriAyna) DIŞINDA dünyada konumlanan eşyalar (17e değnek/kâğıt, düellocu mızrağı): aynasız pencerede yerinde
+>   kalıyor, el aynanın öbür yanına gidiyor. Çözüm adayı: pencere açılırken kavranan eşya köklerinden Ayna'nın altında
+>   olmayanları kişinin sagital düzleminde geçici aynala (W·T·Fx), pencere kapanırken geri yaz.
 
 > **DURUM 8 Aralık 06:30 UTC:**
 > - **0.99.140 yeniden gönderildi:** main 80461c3f3 (yerel/rel140 1e3014e6c; tam paket QUICK=1 sınırsız 118/118, denetim 0),
