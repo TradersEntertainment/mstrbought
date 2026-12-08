@@ -1,5 +1,15 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 05:20 UTC:**
+> - CI'ın aynısı paket (`yerel/rel140`, quick140): 118 PASS, menüye dönüş 2/2, ZFIGHT 0, **1 denetim**: 19 varsayılanda
+>   gemide kollarını kavuşturmuş tayfa havada (`VISAUDIT float`, güvertenin 0,55 m üstü). 17 çeşitleri ×2 sınırsız: 16/16 temiz.
+> - Kök (iz: eski kodla 142 itiş, yenide 0): `Person._clear_way` gemi hızını yürüyüş sanıp tayfayı birbirine ittiriyordu; gizli
+>   güverte katısı `floor_y`'de zemin sayılmıyordu (itilen küpeşte üstüne konuyordu). Düzeltme ağaçta (kayıtsız): yer değişimi
+>   taşıyıcıya göre (atlı hariç), 17/19 güvertesi `ground`. Koşuyor: `/root/is/ci140/kos19.sh` (19 ×3 + gemili bölümler) →
+>   `$S/quick140b.sh` (QUICK=1 sınırsız tam paket). Temizse: `yerel/rel140`'a kaydet + QA (`$S/qa140c.md`), `wip/aa27fix`'e de
+>   al, yayın betiğinde parent/ağaç güncelle (`/root/is/rel/yayin140b.sh`), main + `wip/0.99.140`, `bekle_yayin.sh 0.99.140`.
+> - 0.99.141 açığı: 19 oylama sahnesinde ışınlanan tayfa yanındakini 0,42 m itiyor (eskiden de vardı).
+
 > **DURUM 8 Aralık 03:45 UTC:**
 > - **0.99.140 CI (47944868917) Testler'de düştü** (17e `VISAUDIT float walking` Radu ×3, şehzade osm; 12b→17 küpeşte
 >   denizcisi). Kök farkı: CI kare sınırsız koşar, yerel paketler `MAXFPS=20`. Kökler: `Person._clear_way` itme hızını tek
