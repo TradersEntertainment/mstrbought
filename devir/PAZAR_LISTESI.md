@@ -1,5 +1,13 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 00:15 UTC:**
+> - 0.99.140 CI (47944868917) testlerde. 0.99.141 işi kayıtlı: `wip/aa27fix` 20a9af068 (kâğıt gösterme, kabza yarıçapları,
+>   nişanda kiriş V, eşya konturu yok, Soldier spear_shield, buhurdan). **tam145** koşuyor (00:01, bekçi `bekle_bitti.sh`).
+> - Hazır, uygulanmadı: kıvılcım yaması `/root/is/t148/yama40.py` (ateş kıvılcımları küçülerek söner, havada disk kalmaz).
+> - **Halil2** üretildi (Tripo ~240 kredi; bakiye ~2.600): `/root/is/halil2_paket/halil2.glb` (parmak nakli sağ 241 / sol 214).
+>   Kurulum betiği `/root/is/halil2_paket/kur.sh` (katalog, `YENISI` halil→halil2, yüz kemikleri, içe aktarma) tam145'ten sonra;
+>   ardından `oturan_dizi` kareleri + Fable.
+
 > **DURUM 7 Aralık 23:50 UTC:**
 > - **0.99.140 main'de** (97cd1ec03; `wip/aa27fix` 2546f970d), CI Release 47944868917 testlerde; site notu yayında (3a25b4a).
 >   Bekçi `bekle_yayin.sh 0.99.140`. tam144'ün tek satırı (10a okuma) kökten çözüldü, hedefli 73/73.
