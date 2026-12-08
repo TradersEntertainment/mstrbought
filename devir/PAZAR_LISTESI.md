@@ -1,5 +1,13 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 11:30 UTC:**
+> - 0.99.140 YAYINDA (guncelleme.json 0.99.140, releases v0.99.140); sahibine bildirildi.
+> - `wip/aa27fix` = 13c8b8d3f: 0.99.141 adayı + Fable orta maddeleri (duman açık gri, buhurdan metal bronz + zincir
+>   kulakçıkta, kamp atı açık don sınırı + eğime oturma, Dressing'in ikinci at kutusu kalktı, gösterilen kâğıt göğüs hizasında).
+>   Okçu yakın karesi iyi (`/root/is/t148/okcu/y_mont.png`). Bölüm 2 "havada çubuk" = boyunduruk çivisi (kusur değil).
+> - tam146 kap yeniden başlayınca kesilmişti; 11:25'te yeniden: `$S/tam146.sh` → `$S/quick141.sh` (bekçi bucdsunu1).
+>   Temizse 0.99.141 yayını (VERSION, QA `$S/qa141.md`, yayın ağacı parent = güncel main, `$S/surum141.py --yaz`).
+
 > **DURUM 8 Aralık 07:00 UTC:**
 > - 0.99.140 CI 47994140368: Testler GEÇTİ, paketleme sürüyor; bekçi `bekle_yayin.sh 0.99.140` (bljqdnoqe).
 > - `wip/aa27fix` = 5e89d3f23 (0.99.141 adayı): kâğıt kart gibi, buhurdan zinciri, okçu çeken el, sağ el aynası (isteğe
