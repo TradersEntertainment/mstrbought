@@ -1,5 +1,12 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 8 Aralık 20:45 UTC:**
+> - 0.99.142 CI 48130228381 "Testler"de düştü: `KAVRAMAAUDIT esya=spear kisi=biz_mizrakci el=r avuc=0.001 uc=0.012`
+>   (26 varsayılan; günlük `/root/is/ci142/log.txt`). Seyrek bilinen satır (tam143/t144: 28 koşuda 3). KVDBG: uzat 1, w2 1,
+>   body_y −0,46 (reserve_loop "cover" çömelmesinden kalkış), avuç kabzada tam, yalnız bir parmak ucu 1,2 cm (> 1 cm).
+>   "Release bekçisi" aynı kaydı yeniden koşuyor (48153477682, bekçi b56z2usv3). Kök: 0.99.143 paketi bitince 26 ×12 izli
+>   (parmak ucu sapması: bilek sınırı mı, mızrak dinlenmeye dönerken eski kv_P mi).
+
 > **DURUM 8 Aralık 19:35 UTC:**
 > - 0.99.142 main 621e15bc6 (`wip/0.99.142`), site notu 066e31c; CI bekçisi b8hayovzo. tam147 temizdi (458 PASS, denetim 0).
 >   quick142'de yalnız kare süresi denetimleri düştü (StreetEye, şehir kalabalığı); 0.99.141 koduyla A/B aynı: makine yavaştı.
