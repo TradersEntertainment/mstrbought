@@ -1,6 +1,10 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
-> **DURUM 9 Aralık 00:40 UTC:**
+> **DURUM 9 Aralık 04:50 UTC:** 0.99.143 YAYINDA. CI Release 48186180575 başarılı (00:57); `guncelleme.json` 0.99.143,
+> `releases/latest` v0.99.143 (exe 1.631 MB, Setup 1.513 MB). Kap yeniden başladı (bekçi düştü, sonuç elle okundu).
+> Sıradaki: #63 sağ el aynası, G30d kalanları, #57 17e sahne düzeni, 19 oylamada tayfa itişi.
+
+> **DURUM 8 Aralık 23:20 UTC:**
 > - tam148: 457/458, tek düşüş STREETCHECK süre ölçümü (155 µs > 150, yük altında); tek başına 2/2 PASS. quick143
 >   (QUICK=1 sınırsız, CI'ın aynısı) 118/118, denetim 0, menüye dönüş 2/2.
 > - 26 mızrak KAVRAMAAUDIT: izli 12 seyrek + 16 her kare ölçen koşuda (sınırsız) hiç çıkmadı (eşik 0,8 cm). Elenenler:
