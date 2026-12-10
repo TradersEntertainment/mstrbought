@@ -1,5 +1,15 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 10 Aralık 01:10 UTC (0.99.144 adayı, `wip/aa27fix` de0b94b3):**
+> - Sahibinin kuralı: sahne içi kare + 2 inceleme ajanı, her kare ≥ 7/10 (Nihat otağda/Büro'da, 12/10a/3/17).
+> - Fatih okurken eli kâğıttan 5–10 cm uzaktı: `fatih.glb`'de parmak zincirleri etin 10,3 cm üstünde, el eti ön kol
+>   bükülme kemiğine bağlıydı. `tools/model/el_onar.py` ile onarıldı (iki ajanlı kod incelemesi: avuç kapsülü ve başparmak
+>   artığı düzeltildi). 158 model tarandı, yalnız Fatih bozuktu.
+> - İçe aktarma: `--import` her seferinde 19.902 dosyayı tarıyor ve sonda glb'lerde bellekten ölüyor (filesystem_cache
+>   hiç yazılmadı). Tek model için küçük proje yolu: `/root/is/imp_fatih/` (aynı yol → aynı `.scn` adı, kopyalanır).
+> - Açık (bu turun dışında): Theodoros (7) okurken parmak uçları kâğıdın içinden, yen içi kara; eski `halil.glb` sol
+>   eli ön kola bağlı (kullanılmıyor, `halil2` var); omuz burulması ADAY'ları (konuşma hareketi, önceden var).
+
 > **DURUM 9 Aralık 04:50 UTC:** 0.99.143 YAYINDA. CI Release 48186180575 başarılı (00:57); `guncelleme.json` 0.99.143,
 > `releases/latest` v0.99.143 (exe 1.631 MB, Setup 1.513 MB). Kap yeniden başladı (bekçi düştü, sonuç elle okundu).
 > Sıradaki: #63 sağ el aynası, G30d kalanları, #57 17e sahne düzeni, 19 oylamada tayfa itişi.
