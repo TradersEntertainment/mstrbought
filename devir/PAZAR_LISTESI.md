@@ -1,5 +1,17 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 10 Aralık 22:45 UTC — Fatih Tripo ile yeniden üretiliyor (sahibi: "fatihin eli hala garip" → "yeniden üret"):**
+> - Hat yeniden kuruldu: `devir/tripo/fatih3.sh` (tripo-cli 0.11.6; çizim → el/kaftan düzeltme → 4 görünüş → P2-20260801
+>   face_limit 15000 detailed → rig v3.0 mixamo + v1.0 → 2×5 retarget), oyun deposunda `tools/model/anim_birlestir.py`,
+>   `elsay.py` (90bf01d9), `pelerin_onar.py` (kayıtsız). Yüz: `tools/yuz` yalıtılmış kökte (`/root/is/yuzkok`), Fatih'te
+>   nirengi elle (`olcu.json` fatih `elle`: oto nirengi kavuk sorgucunu yüz sandı), göz kırpma kapalı (`kapak_yok_elle`:
+>   kapalı kapak soluk/beyaz; Theodoros'ta da var → G31c kapak rengi sistemik, ayrı iş).
+> - DERSLER: (1) avuç aşağı T-pozda parmaklar önden üst üste biner → Tripo kürek el yapar; avuçlar bakana dönük, parmaklar
+>   açık çizilir (yeni Fatih: el başına ~1.050 parmak köşesi, eski 380). (2) Omuza pelerin gibi atılmış dış kaftan iskeletle
+>   yırtılır (Tripo kolun altında sarkan kaftanı kola bağlıyor; ağırlıkla yamamak tahta gibi kanat bırakıyor) → dış kaftan
+>   yenleriyle giyilir, yenler dirsekte biter. (3) Tripo v1 bağlaması sol etek ucunu L_Hand'e bağlamıştı (`pelerin_onar.py`
+>   el kuralı). (4) Doku 4096 gelir → 2048'e indirilir; görsel adı eski Fatih'inki yapılır (çıkarılan doku yolu + uid aynı).
+
 > **DURUM 10 Aralık 01:10 UTC (0.99.144 adayı, `wip/aa27fix` de0b94b3):**
 > - Sahibinin kuralı: sahne içi kare + 2 inceleme ajanı, her kare ≥ 7/10 (Nihat otağda/Büro'da, 12/10a/3/17).
 > - Fatih okurken eli kâğıttan 5–10 cm uzaktı: `fatih.glb`'de parmak zincirleri etin 10,3 cm üstünde, el eti ön kol
