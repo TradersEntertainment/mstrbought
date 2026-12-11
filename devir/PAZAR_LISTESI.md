@@ -1,5 +1,20 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 11 Aralık 01:00 UTC — yeni Fatih (g2) oyunda, kayıtsız; üç düzeltme + LOD kökü:**
+> - `fatih.glb` md5 8bfc67d7: g2 (yenler dirsekte) + `tools/model/avuc_cevir.py` (bağ pozunda el ön kol ekseninde döner,
+>   ForearmTwist01/02 0,2/0,6 payıyla; başparmak −25° hedef) + yüz I ayarı (`olcu.json` fatih `elle`: ağız köşeleri 235/291 @384,
+>   orta 385; IFADETEST PASS, uzgun_kose −0,061).
+> - DERSLER: (5) Avuçları öne bakan T-poz çizimi → sarkan el "teslim ol" gibi avucu öne tutar (GDeri kol aktarımı burulmasız
+>   sallama); ya avuç aşağı çizilir ya da bağ pozunda `avuc_cevir.py`. Ölçüm başparmağın yukarı açısıyla: sağlamlar −20…−50°,
+>   yeni Fatih 78–84°, **Halil2 sol 75° (aynı kusur, açık)**. (6) Ağız nirengisi bıyığın ALTINDA olmalı (380'de açık ağız
+>   bıyığı yırtıyordu). (7) Etek astarı (`g_deri.gd _etek_astar`) koyu ve doygun başka kumaşı (yeşil iç entari) astar sanıp
+>   eteğin turuncusuyla boyuyordu → ton kapısı (`ASTAR_DOYGUN` 0,5, `ASTAR_TON_FARK` 50°; `GDERI_ASTARTON0=1` eskisi);
+>   15 modelde önce/sonra gerileme yok. (8) **GDeri kişi ağının LOD'ları UV'siz üretiliyordu** (`g_deri_pisir.lod_dizinleri`):
+>   sadeleştirme UV dikişlerini kaynaştırıp üçgenleri atlasın komşu adalarına geriyor; yeni Fatih'in UV'siz ilk basamağı çok
+>   yakında (hata 0,0026; Nihat2 0,0131) olduğundan 6–20 m'de yüz/sarık/eller bronz, kürkte turuncu zikzak; 35 m'de bütün
+>   Tripo modelleri karışık. Düzeltme `lod_dizinleri_kisi` (UV'li basamaklar + yalnız en uzakta UV'siz; `GDERI_LODUV0=1`
+>   eskisi). Kareler `/root/is/lod/k/m_{a,b,c}.jpg`.
+
 > **DURUM 10 Aralık 22:45 UTC — Fatih Tripo ile yeniden üretiliyor (sahibi: "fatihin eli hala garip" → "yeniden üret"):**
 > - Hat yeniden kuruldu: `devir/tripo/fatih3.sh` (tripo-cli 0.11.6; çizim → el/kaftan düzeltme → 4 görünüş → P2-20260801
 >   face_limit 15000 detailed → rig v3.0 mixamo + v1.0 → 2×5 retarget), oyun deposunda `tools/model/anim_birlestir.py`,
