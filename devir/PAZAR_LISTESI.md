@@ -1,5 +1,16 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 11 Aralık 11:40 UTC — sahibi: "fatihin eli çok garip, çok açık"; `wip/aa27fix` 4ea7136e (gönderildi):**
+> - e3217d0a `fatih.glb`: bilek bandı açı karışımıyla (avuc_cevir, LBS şeker kâğıdı gibi büküyordu), parmak yelpazesi
+>   44–45° → 8°, başparmak 59/36 → 40/22 (`tools/model/parmak_topla.py`; komşu parmak aralığı ≥ 0,8 mm korunur).
+>   Ayakta önce/sonra `kareler/0_99_144/fatih_el_ayakta.jpg`.
+> - 4ea7136e: okuma tutuşu (kart_oku), UV'li LOD, etek astarı kara tabanı (`ASTAR_KARA` 0,08: yakın-siyah üçgen doygunluk
+>   ölçüsüne girmez), `_el_derisi` el dışı kemikler dinlenmede (kart derisi önbelleği poza bağlı değil).
+> - DERSLER: (9) Tripo modelinde parmaklar bağ pozunda yelpaze gibi açıksa GDeri "rahat" pozu yalnız kıvrım ekler, açıklık
+>   kalır → bağ pozunda toplanır (`parmak_topla.py`). (10) LBS ile büyük bilek dönüşü bandı inceltir → köşe başına açı
+>   karışımı. (11) Kod incelemesi iki ajanla: 6 araç bulgusu + 2 oyun bulgusu doğrulandı ve düzeltildi.
+> - AÇIK: Fatih okurken parmaklar düz (kıvrım I 73/10/6): `kart_poz` düz takımı seçiyor → D incelemesinde puan düşükse kök.
+
 > **DURUM 11 Aralık 01:00 UTC — yeni Fatih (g2) oyunda, kayıtsız; üç düzeltme + LOD kökü:**
 > - `fatih.glb` md5 8bfc67d7: g2 (yenler dirsekte) + `tools/model/avuc_cevir.py` (bağ pozunda el ön kol ekseninde döner,
 >   ForearmTwist01/02 0,2/0,6 payıyla; başparmak −25° hedef) + yüz I ayarı (`olcu.json` fatih `elle`: ağız köşeleri 235/291 @384,
