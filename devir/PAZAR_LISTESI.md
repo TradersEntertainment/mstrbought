@@ -1,5 +1,19 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 12 Aralık 01:10 UTC — sahibi: "fatihin eli çok garip durmuyor mu yine ya çok açık"; `wip/aa27fix` (gönderildi):**
+> - 938b5fa3 JEST_MODEL y8: konuşma jestinde ön kol içe burulur, el omuz çizgisinin içinde (el yan/omuz yarı genişliği
+>   1,35–1,85 → 0,5–1,0). ca46da4c: boşta kalça salınımı kalktı (yeni Fatih'in idle'ında kalça dünyada ~30 cm yana gidiyordu;
+>   `GDERI_KALCASALIN0=1` eskisi), `JEST_SONUS` 0,9 (kol inerken burulma kalkıp ön kol dışa savruluyordu), YakinKare konuşma
+>   karesinde konuşanı 30 Hz adımlarla 1,2 sn ilerletir. Son kayıt: barut çadırı/fıçı onaylı modellerle, atlıda yakın kamera.
+>   Önce/sonra `kareler/0_99_144/fatih_konus_once_sonra.jpg`.
+> - DERSLER: (12) Jest yeri ölçüyle (`jest_kare` "el yan/on/boy"): sarkan el doğal olarak 1,5–1,7, jest yapan el < 1,0.
+>   (13) Yeni üretilen modelin boşta animasyonunda kalça ötelemesi sabit mi bakılır (`/root/is/ok/anim/kalca.py`).
+>   (14) xvfb'de ağır sahnede kare 2,4 sn: Rig'e giden adım kısıtlı, 3,5 sn'lik sözde jest oturmuyor → kare aracı oyunun
+>   60 FPS'teki hâlini taklit etmeli (durmuş sahnede küçük adımlarla ilerlet).
+> - AÇIK (KUTU): 20o/28o topçu mevzisi hâlâ ilkel: Şahi topu düz sarı silindirler, sepet siperler düz bej silindirler,
+>   ahşap çerçeve, kara kutu barut. Katalogda onaylı `sahi_top`, `ordugah_sepet_siper`, `ordugah_top_kizagi`,
+>   `esya_bombard_*` var (camp_day ve thrace_road kullanıyor). Ayrı iş (oyuncunun gerçek bakışı; ya hep ya hiç).
+
 > **DURUM 11 Aralık 11:40 UTC — sahibi: "fatihin eli çok garip, çok açık"; `wip/aa27fix` 4ea7136e (gönderildi):**
 > - e3217d0a `fatih.glb`: bilek bandı açı karışımıyla (avuc_cevir, LBS şeker kâğıdı gibi büküyordu), parmak yelpazesi
 >   44–45° → 8°, başparmak 59/36 → 40/22 (`tools/model/parmak_topla.py`; komşu parmak aralığı ≥ 0,8 mm korunur).
