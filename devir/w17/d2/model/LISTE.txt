@@ -1,0 +1,25 @@
+W17-D2 nihat2 model değişikliği (tek son dosya: manset_ayna + kol_incelt). Kaynak -> hedef (asıl ağaç köküne göre).
+Üretim: /usr/bin/python3 -B tools/model/manset_ayna.py assets/models/g/kadro/nihat2.glb /tmp/s1.glb
+        /usr/bin/python3 -B tools/model/kol_incelt.py /tmp/s1.glb assets/models/g/kadro/nihat2.glb
+        jpg = GLB'nin gömülü görüntüsü (bufferView baytları aynen; embedded_image_handling=1 dışa çıkarması)
+İçe aktarma: /root/is/w17/d2/imp (project.godot + aynı yollar + asıl .import dosyaları; godot --headless --import, 6 sn)
+
+/root/is/w17/d2/model/assets/models/g/kadro/nihat2.glb
+    -> assets/models/g/kadro/nihat2.glb                                   (md5 3fd89c2cf2b4665bfa1a4dcfccc3484a, 2265108 bayt)
+/root/is/w17/d2/model/assets/models/g/kadro/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg
+    -> assets/models/g/kadro/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg        (156129 bayt; özgün 152853)
+/root/is/w17/d2/model/assets/models/g/kadro/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg.import
+    -> assets/models/g/kadro/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg.import (DEĞİŞTİ: generator_parameters md5
+       a915ec4a... -> 6de0e1d7...; uid/yol/ayarlar aynı)
+/root/is/w17/d2/model/.godot/imported/nihat2.glb-646954af107f08de443c50cac2930c9a.scn
+    -> .godot/imported/nihat2.glb-646954af107f08de443c50cac2930c9a.scn
+/root/is/w17/d2/model/.godot/imported/nihat2.glb-646954af107f08de443c50cac2930c9a.md5
+    -> .godot/imported/nihat2.glb-646954af107f08de443c50cac2930c9a.md5
+/root/is/w17/d2/model/.godot/imported/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg-44461dcde1b58b5f58cf506bdaf27f61.ctex
+    -> .godot/imported/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg-44461dcde1b58b5f58cf506bdaf27f61.ctex
+/root/is/w17/d2/model/.godot/imported/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg-44461dcde1b58b5f58cf506bdaf27f61.md5
+    -> .godot/imported/nihat2_Color_70b1d3d6-55f2-46b7-a2f9-38c6fe613eb4.jpg-44461dcde1b58b5f58cf506bdaf27f61.md5
+Değişmeyen: assets/models/g/kadro/nihat2.glb.import (aynı uid/yol/ayar).
+Katalog (assets/models/g/kadro/kadro_katalog.json) "bayt" dosya boyu DEĞİL (158 kayıttan 1'i eşleşiyor; nihat2 2338676 vs
+özgün dosya 2261832): yamaya eklenmedi. Not: g_deri ağ disk önbelleği anahtarı GLB md5'ini içerir (_glb_imza): eski önbellek
+kendiliğinden geçersiz.

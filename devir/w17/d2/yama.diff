@@ -1,0 +1,729 @@
+diff --git a/proj/tests/_karakter/model_bilek.gd b/proj/tests/_karakter/model_bilek.gd
+new file mode 100644
+index 0000000..621ce7f
+--- /dev/null
++++ b/proj/tests/_karakter/model_bilek.gd
+@@ -0,0 +1,59 @@
++extends Node3D
++## 0.99.144 tanı (inceleme15 "bilekte manşet/saat tırtığı"): modeli (GDeri'siz, T-poz) yükler; her bileği ön kol ekseni
++## çevresinde 8 açıdan yakın çeker (i=0 sırttan, 4 avuçtan; aynalı eş: L i <-> R (8-i)%8). dosya= ile GLB çalışma anında
++## yüklenir (içe aktarmadan model denemesi; tools/model/manset_ayna.py çıktısı).
++## xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 640x480 res://tests/_karakter/model_bilek.tscn --
++##   model=nihat2 [dosya=<glb yolu>] kareler=<önek> [yan=L_,R_] [uzak=0.35]
++
++func _arg(ad: String, v := "") -> String:
++	for a in OS.get_cmdline_user_args():
++		if a.begins_with(ad + "="):
++			return a.substr(ad.length() + 1)
++	return v
++
++
++func _ready() -> void:
++	var ad := _arg("model", "nihat2")
++	var m: Node3D
++	if _arg("dosya") != "":
++		var gd := GLTFDocument.new()
++		var gs := GLTFState.new()
++		gd.append_from_file(_arg("dosya"), gs)
++		m = gd.generate_scene(gs) as Node3D
++	else:
++		m = (load("res://assets/models/g/kadro/%s.glb" % ad) as PackedScene).instantiate() as Node3D
++	add_child(m)
++	var isik := DirectionalLight3D.new()
++	add_child(isik)
++	isik.rotation_degrees = Vector3(-40, 30, 0)
++	var ort := WorldEnvironment.new()
++	var env := Environment.new()
++	env.background_mode = Environment.BG_COLOR
++	env.background_color = Color(0.25, 0.27, 0.32)
++	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
++	env.ambient_light_color = Color(0.6, 0.6, 0.6)
++	ort.environment = env
++	add_child(ort)
++	var kam := Camera3D.new()
++	add_child(kam)
++	kam.fov = 30
++	kam.current = true
++	await get_tree().process_frame
++	var sk: Skeleton3D = m.find_children("*", "Skeleton3D", true, false)[0]
++	var gx := sk.global_transform
++	var uzak := float(_arg("uzak", "0.35"))
++	for y in _arg("yan", "L_,R_").split(","):
++		var f := gx * sk.get_bone_global_rest(sk.find_bone(y + "Forearm")).origin
++		var h := gx * sk.get_bone_global_rest(sk.find_bone(y + "Hand")).origin
++		var ax := (h - f).normalized()
++		var ust := ax.cross(Vector3.UP).cross(ax).normalized()
++		for i in 8:
++			var d := ust.rotated(ax, TAU * i / 8.0)
++			var hedef := h - ax * 0.02
++			kam.global_position = hedef + (d * 0.95 - ax * 0.3).normalized() * uzak
++			kam.look_at(hedef, ax if absf(d.dot(Vector3.UP)) > 0.9 else Vector3.UP)
++			for k in 3:
++				await get_tree().process_frame
++			await RenderingServer.frame_post_draw
++			get_viewport().get_texture().get_image().save_png("%s_%s%d.png" % [_arg("kareler", "/tmp/mb"), y, i])
++	get_tree().quit()
+diff --git a/proj/tests/_karakter/model_bilek.tscn b/proj/tests/_karakter/model_bilek.tscn
+new file mode 100644
+index 0000000..182ab1d
+--- /dev/null
++++ b/proj/tests/_karakter/model_bilek.tscn
+@@ -0,0 +1,6 @@
++[gd_scene load_steps=2 format=3]
++
++[ext_resource type="Script" path="res://tests/_karakter/model_bilek.gd" id="1"]
++
++[node name="ModelBilek" type="Node3D"]
++script = ExtResource("1")
+diff --git a/proj/tools/model/kol_incelt.py b/proj/tools/model/kol_incelt.py
+new file mode 100644
+index 0000000..93fb391
+--- /dev/null
++++ b/proj/tools/model/kol_incelt.py
+@@ -0,0 +1,203 @@
++#!/usr/bin/env python3
++"""kol_incelt.py <girdi.glb> <cikti.glb> [--yan L_,R_] [--kuru]
++Kol kesitine eksen boyunca doğrusal incelen bir TAVAN koyar (kesit kendi düzleminde, kesit başına tek katla küçülür;
++katmanlar iç içe kalır). Topoloji, UV, renk, ağırlıklar ve doku değişmez; yalnız konum ve normal.
++Nihat2 (inceleme15 17_buro_nihat_konus_*, *_3yan: "üst kol balon, ön kol kalın kısa boru"; 10a_nihat_*_2oyuncu: "el yenden
++doğrudan çıkıyor, tabanca eli"): üst kol 11,3 %H boyda 10-11 %H en (öbür kadro 9-10), ön kol bilekte incelmiyor (derinlik
++8,8 %H boydan boya; asker_yeniceri/hikmet 7,4-7,8), yen ağzı / el eni oyunda (el_k ile) 1,55 (asker_yeniceri 1,22, fatih 1,0-1,1).
++Ölçü KESİT MERKEZİ çevresinde: eklem ekseni nihat2'de kesitin kenarından geçiyor (w16 profil2'nin eklem çevresi yarıçapı
++dışmerkezli kesitte 0,4-10,7 %H arası dağılıyor; w17 kes_bak). Tekdüze kol çarpanı (w16 W16D_KOL_) iç yüzü de çeker (kol-
++gövde boşluğu açılır) ve ön kolu bilekte inceltmez: reddedildi.
++  1. Parça başına çerçeve (üst kol: Upperarm -> Forearm, ön kol: Forearm -> Hand); "yukarı" = dünya yukarısının eksene dik
++     bileşeni (T-pozda kolun üstü; kol inince dışa döner, w16 genlik), "yan" = eksen x yukarı.
++  2. Kesit (eksene dik düzlem, üç köşesi de kolda üçgenler): sınır kutusu merkezi, merkez çevresinde 24 açı diliminin en
++     büyük yarıçap ortalaması r_m ve en alt nokta (iç yüz).
++  3. s(t) = hedef(t) / r_m(t) (en çok 1). Üst kol İÇ YÜZE doğru küçülür (yukarı ekseninde dayanak kesitin altı: kol inince
++     gövdeye bakan yan yerinde, boşluk açılmaz); ön kol kesit merkezine doğru (el yen ağzının ortasında kalır).
++     Parça uçlarında smoothstep rampası; köşenin kol kemiklerine ağırlığı kadar uygulanır (omuz/gövde karışık köşeler az).
++     Ön kolun rampası elin avucundan önce biter: parmak ve avuç köşeleri (Kavrama.parmak_olc) değişmez.
++  4. Normal: dönüşümün Jacobian'ının ters devriğiyle.
++Çıktı denetimi: konum/normal dışındaki tüm öznitelikler ve indeksler birebir; yeniden okunan konum eşit."""
++import sys, os
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import numpy as np
++from glb import oku, acc, yaz
++from el_onar import yerinde
++
++KOL = ["Upperarm", "UpperarmTwist01", "UpperarmTwist02", "Forearm", "ForearmTwist01", "ForearmTwist02", "Hand"]
++# Parçalar: (ad, baş kemik, son kemik, dayanak, hedef r_m %H (t=0 -> t=1, doğrusal), rampa (0'dan tama, tamdan 0'a; eksen oranı))
++#  Üst kol hedefi 4,5 -> 4,1: nihat2 L/R r_m 5,2-5,5 (omuz altı) -> 4,8-4,9 (dirsek); asker_yeniceri 4,8 -> 4,2, hikmet
++#   5,3 -> 4,6 ama 12,8 %H boyda (nihat2 11,3-11,9). Çap/boy 0,92 -> ~0,77 (hikmet 0,80, asker_yeniceri 0,74). 4,7 -> 4,3
++#   (w17 ilk deneme) oyunda (goster yan2) görünür fark vermedi. Omuz başı (t<0,2: omuz yastığı, koltuk altı) ve dirsek ötesi
++#   rampada.
++#  Ön kol hedefi 4,2 -> 3,2: nihat2 4,7 -> 4,0 (bilekte incelmiyor); asker_yeniceri 4,1 -> 2,9-3,0, hikmet 4,4 -> 3,2-3,4.
++#   Yen ağzı/el eni oyunda 1,55 -> 1,31 (w17 agiz.py). Rampa: dirsekte 0 -> 0,2'de tam; bilekte (t=1) tam -> el kökünde
++#   (t=1,25 ≈ bilekten 3 cm: başparmak kökü) 0; manşet ve bilek teni yenle birlikte aynı katla incelir.
++PARCA = [
++    ("ust", "Upperarm", "Forearm", "ic", (4.5, 4.1), (0.0, 0.2, 0.95, 1.1)),
++    ("on", "Forearm", "Hand", "merkez", (4.2, 3.2), (0.0, 0.2, 1.0, 1.25)),
++]
++# Dilim aralığı (eksen oranı) ve kesite giren üçgen eşiği: üç köşenin de kola ağırlığı > 0,5 (w16 profil2/kol_sec)
++DILIM = 0.05
++KOL_ESIK = 0.5
++# s alt sınırı: daha ince kesit katman (yen-gömlek-ten) sıkışması doğurur
++S_MIN = 0.7
++
++
++def smooth(x):
++    x = np.clip(x, 0.0, 1.0)
++    return x * x * (3 - 2 * x)
++
++
++def kemik(j, b):
++    sk = j["skins"][0]
++    ad = [j["nodes"][x]["name"] for x in sk["joints"]]
++    ibm = acc(j, b, sk["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1).astype(float)
++    return ad, {a: k for k, a in enumerate(ad)}, np.array([np.linalg.inv(m) for m in ibm])
++
++
++def kesit(Q, IX, sec, tb):
++    """Q: (n,3) yerel (t oranı, yukarı, yan; birim). Eksene dik düzlemlerle üçgen kesiti -> her tb için kesit merkezi
++    (yukarı, yan), merkez çevresi r_m ve iç yüz (en alt yukarı değeri); kesit yoksa nan"""
++    out = np.full((len(tb), 4), np.nan)
++    T = IX[sec[IX].all(1)]
++    for i, t0 in enumerate(tb):
++        d = Q[T, 0] - t0
++        sg = np.sign(d)
++        k = (sg.max(1) > 0) & (sg.min(1) < 0)
++        T_, d_ = T[k], d[k]
++        P = []
++        for e0, e1 in ((0, 1), (1, 2), (2, 0)):
++            q = np.sign(d_[:, e0]) != np.sign(d_[:, e1])
++            u = d_[q, e0] / (d_[q, e0] - d_[q, e1])
++            P.append(Q[T_[q, e0]] + (Q[T_[q, e1]] - Q[T_[q, e0]]) * u[:, None])
++        P = np.concatenate(P)
++        if len(P) < 6:
++            continue
++        cu = (P[:, 1].max() + P[:, 1].min()) / 2; cs = (P[:, 2].max() + P[:, 2].min()) / 2
++        r = np.hypot(P[:, 1] - cu, P[:, 2] - cs)
++        s24 = (np.arctan2(P[:, 2] - cs, P[:, 1] - cu) % (2 * np.pi) / (2 * np.pi) * 24).astype(int) % 24
++        mx = np.array([r[s24 == k_].max() if (s24 == k_).any() else np.nan for k_ in range(24)])
++        out[i] = [cu, cs, np.nanmean(mx), P[:, 1].min()]
++    return out
++
++
++def doldur(x):
++    i = np.arange(len(x)); ok = np.isfinite(x)
++    return np.interp(i, i[ok], x[ok]) if ok.any() else np.zeros_like(x)
++
++
++def rampa_f(t, rampa):
++    return np.minimum(smooth((t - rampa[0]) / (rampa[1] - rampa[0])), smooth((rampa[3] - t) / (rampa[3] - rampa[2])))
++
++
++def parca_incelt(V, N, J, W, IX, ki, Bm, y, parca, H):
++    ad_, bas, son, dayanak, hedef, rampa = parca
++    S = Bm[ki[y + bas]][:3, 3]; E = Bm[ki[y + son]][:3, 3]
++    L = np.linalg.norm(E - S); ax = (E - S) / L
++    up = np.array([0.0, 1.0, 0.0]); up -= ax * (up @ ax); up /= np.linalg.norm(up)
++    Rm = np.array([ax, up, np.cross(ax, up)])
++    def yerel(X):
++        Q = (X - S) @ Rm.T
++        Q[:, 0] /= L
++        return Q
++    kem = [ki[y + n] for n in KOL if (y + n) in ki]
++    wk = np.clip((np.isin(J, kem) * W).sum(1), 0.0, 1.0)
++    sec = wk > KOL_ESIK
++    Q0 = yerel(V)
++    t = Q0[:, 0]
++    f = rampa_f(t, rampa) * wk
++    tb = np.arange(rampa[0] - DILIM, rampa[3] + DILIM + 1e-9, DILIM)
++    k0 = kesit(Q0, IX, sec, tb)
++    cu, cs, rm, ua = (doldur(k0[:, i]) for i in range(4))
++    hd = (hedef[0] + (hedef[1] - hedef[0]) * np.clip(tb, 0.0, 1.0)) / 100.0 * H
++    s_b = np.clip(hd / np.maximum(rm, 1e-9), S_MIN, 1.0)
++    au_b = ua if dayanak == "ic" else cu
++    av_b = cs
++    s_t = np.interp(t, tb, s_b); au = np.interp(t, tb, au_b); av = np.interp(t, tb, av_b)
++    se = 1.0 - f * (1.0 - s_t)
++    Qn = Q0.copy()
++    Qn[:, 1] = au + se * (Q0[:, 1] - au)
++    Qn[:, 2] = av + se * (Q0[:, 2] - av)
++    Vx = Qn.copy(); Vx[:, 0] *= L
++    Vn = Vx @ Rm + S
++    # Normal: J^{-T} n (yerel; x = t·L); se, au, av'nin t türevi sayısal
++    dt = 1e-3
++    se_x = ((1.0 - rampa_f(t + dt, rampa) * wk * (1.0 - np.interp(t + dt, tb, s_b))) - se) / (dt * L)
++    au_x = (np.interp(t + dt, tb, au_b) - au) / (dt * L)
++    av_x = (np.interp(t + dt, tb, av_b) - av) / (dt * L)
++    Jm = np.zeros((len(V), 3, 3))
++    Jm[:, 0, 0] = 1.0
++    Jm[:, 1, 0] = au_x * (1 - se) + se_x * (Q0[:, 1] - au)
++    Jm[:, 1, 1] = se
++    Jm[:, 2, 0] = av_x * (1 - se) + se_x * (Q0[:, 2] - av)
++    Jm[:, 2, 2] = se
++    Nl = N @ Rm.T
++    Nn_l = np.einsum("nji,nj->ni", np.linalg.inv(Jm), Nl)
++    Nn_l /= np.linalg.norm(Nn_l, axis=1, keepdims=True) + 1e-12
++    degisen = f > 1e-6
++    Nn = N.copy(); Nn[degisen] = (Nn_l @ Rm)[degisen]
++    Vn = np.where(degisen[:, None], Vn, V)
++    k1 = kesit(yerel(Vn), IX, sec, tb)
++    gor = (tb >= 0.0) & (tb <= 1.0 + 1e-9)
++    return Vn, Nn, dict(tb=tb[gor], once=k0[gor, 2] / H * 100, sonra=k1[gor, 2] / H * 100, hedef=hd[gor] / H * 100,
++                        ic_once=k0[gor, 3] / H * 100, ic_sonra=k1[gor, 3] / H * 100, s=s_b[gor], kose=int(degisen.sum()),
++                        kayma=float(np.linalg.norm(Vn - V, axis=1).max()))
++
++
++def main(argv):
++    girdi, cikti = argv[0], argv[1]
++    def arg(a, v):
++        return argv[argv.index(a) + 1] if a in argv else v
++    yanlar = arg("--yan", "L_,R_").split(",")
++    j, b = oku(girdi)
++    assert len(j["meshes"]) == 1 and len(j["meshes"][0]["primitives"]) == 1
++    pr = j["meshes"][0]["primitives"][0]
++    at = pr["attributes"]
++    once = {k: acc(j, b, v).copy() for k, v in at.items()}
++    once["IX"] = acc(j, b, pr["indices"]).copy()
++    V = once["POSITION"].astype(float); N = once["NORMAL"].astype(float)
++    J = once["JOINTS_0"].astype(int); W = once["WEIGHTS_0"].astype(float)
++    IX = once["IX"].astype(int).reshape(-1, 3)
++    H = V[:, 1].max() - V[:, 1].min()
++    _, ki, Bm = kemik(j, b)
++    for y in yanlar:
++        for p in PARCA:
++            V, N, r = parca_incelt(V, N, J, W, IX, ki, Bm, y, p, H)
++            print("KOLINCELT %s%s kose=%d kayma_max=%.4f (t %s)" % (y, p[0], r["kose"], r["kayma"], " ".join("%4.2f" % x for x in r["tb"])))
++            for nm in ("once", "sonra", "hedef", "ic_once", "ic_sonra", "s"):
++                print("KOLINCELT %s%s %-8s %s" % (y, p[0], nm, " ".join("%4.2f" % x if nm == "s" else "%4.1f" % x for x in r[nm])))
++    if "--kuru" in argv:
++        return 0
++    yerinde(j, b, at["POSITION"], V.astype(np.float32))
++    yerinde(j, b, at["NORMAL"], N.astype(np.float32))
++    pa = j["accessors"][at["POSITION"]]
++    pa["min"] = [float(x) for x in V.min(0)]
++    pa["max"] = [float(x) for x in V.max(0)]
++    gecici = cikti + ".gecici"
++    yaz(gecici, j, b)
++    j2, b2 = oku(gecici)
++    p2 = j2["meshes"][0]["primitives"][0]
++    hata = []
++    for k in at:
++        x = acc(j2, b2, p2["attributes"][k])
++        if k in ("POSITION", "NORMAL"):
++            if len(x) != len(once[k]):
++                hata.append(k + " sayi")
++        elif not np.array_equal(x, once[k]):
++            hata.append(k + " degisti")
++    if not np.array_equal(acc(j2, b2, p2["indices"]), once["IX"]):
++        hata.append("indeks")
++    if np.abs(acc(j2, b2, p2["attributes"]["POSITION"]).astype(float) - V).max() > 1e-6:
++        hata.append("konum")
++    if hata:
++        os.remove(gecici)
++        print("KOLINCELT HATA", hata, "yazilmadi")
++        return 2
++    os.replace(gecici, cikti)
++    print("KOLINCELT TAMAM")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/proj/tools/model/manset_ayna.py b/proj/tools/model/manset_ayna.py
+new file mode 100644
+index 0000000..da10e25
+--- /dev/null
++++ b/proj/tools/model/manset_ayna.py
+@@ -0,0 +1,437 @@
++#!/usr/bin/env python3
++"""manset_ayna.py <girdi.glb> <cikti.glb> [--hedef L_] [--kaynak R_] [--cekirdek -0.045,0.012] [--rampa 0.025,0.018]
++                  [--ic 0.0015] [--kuru] [--rapor <dosya.npz>]
++Bir bileğin manşet bandını (yen ucu + manşet + bilek derisi) öbür bileğin temiz manşetinin aynasına göre yeniden biçimler;
++TOPOLOJİ AYNI KALIR (köşe sayısı, sırası, indeksler, UV, TEXCOORD_1, COLOR_0, kemikler ve animasyonlar değişmez).
++Nihat2 (inceleme15, "bilekte beyaz manşet/saat tırtığı", 10a/12/17 yakın kareleri): sol (L_) bilekte modellenmiş kol saati
++(gümüş kayış + kabarık kadran) ve çok katlı manşet; ham T-pozda da var (w16 model_bilek). Sağ (R_) manşet temiz.
++Doku (w16 d2/d3), ağırlık (manset_onar tavanı, w16 w0) ve Taubin (w16 s3) onarımları yetmedi: kusur geometride.
++  1. Çerçeve: her yanda bilek eklemi kökenli, ön kol ekseni (Forearm -> Hand), dünya yukarısının eksene dik bileşeni ve
++     yan eksen. Kaynak yan z -> -z aynalanır; iki yan bu yerel çerçevede karşılaştırılır.
++  2. RADYAL YÜKSEKLİK ALANI: hedef bandın her konum düğümü (dikiş kopyaları birlikte) YALNIZ eksenden dışa doğrultuda
++     taşınır (eksen boyu konumu ve açısı sabit). Örtülü olmayan ve kaynağın dış yüzüne yakın düğüm (saat kadranı, şişkin
++     yen, katlı manşet) aynalı kaynağın aynı doğrultudaki EN DIŞ yüz yarıçapına gelir; örtülü iç kat ve daha derindeki açık
++     yüz (bilek kapağı, yen ağzı içi) yerinde kalır, ancak yeni dış yüzün --ic altına iner. En yakın noktaya izdüşüm
++     (w17 m1-m12) köşeleri yüzey boyunca kaydırıp üçgen katlıyordu ve bilek kapağını dışarı çekiyordu (avuçta buruşuk leke).
++     Çekirdekte tam, rampalarda smoothstep ile eski yarıçapa karışır. Normal ve ağırlık kaynak kesişiminden barisentrik
++     (kaynak kemik adları hedef yana çevrilir), rampada karışır.
++  3. UV AKTARILMAZ, DOKU YENİDEN PİŞİRİLİR: Tripo atlasında bant onlarca küçük adaya bölünmüş (nihat2 R bandı ~60 ada);
++     köşe başına aktarılan UV atlası boydan boya tarar. Bunun yerine bandın her texel'i yeni konumundan aynı radyal ışınla
++     kaynağa düşürülüp kaynağın dokusundan örneklenir (rampada eski renge karışır); ada dışı boşluğa 3 px taşırılır.
++     JPEG özgün niceleme tabloları ve alt örneklemesiyle yazılır.
++Çıktı denetimi: köşe/üçgen sayısı, indeks, UV, UV2, COLOR_0 birebir; ağırlık toplamı 1; yeniden okunan konum eşit.
++Bilinen sınır (w17 r6-r8): nihat2'de bilek eklem ekseni kesitin kenarından geçer (kesit merkezi ~0,03 birim yanda); eksen
++kesit merkezine kaydırılınca L yeninin bir yanda ~1 cm kısa olduğu (etek çentiği) görünür. Radyal taşıma kumaşı eksen boyunca
++uzatamaz; merkezli çerçeve + görünür derin teksele dış renk Godot yakın karesinde belirgin iyileşme vermedi, ters üçgeni
++artırdı (kol_incelt sonrası 6 -> 12): bu sürüm eklem eksenli kaldı."""
++import sys, os, io
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import numpy as np
++from PIL import Image, JpegImagePlugin
++from glb import oku, acc, yaz
++from el_onar import yerinde
++
++PARMAK = ["Thumb", "Index", "Middle", "Ring", "Pinky", "Avuc"]
++# Çekirdek (bilekten ön kol ekseni boyunca, model birimi): yen ucu (-0,035) ile saatin kadran kenarı (+0,010) arası
++# (nihat2 L: yen dudağı t≈-0,03, katlı manşet -0,02..0, kadran -0,005..+0,010; w17 bilek_goster/ara_bulgu).
++CEKIRDEK = (-0.045, 0.012)
++# Rampa: geride yen kumaşı 2,5 cm (yen boyunca asimetri 0,007 birime kadar dağılır), önde el sırtı 1,8 cm
++# (başparmak kökü t≈+0,03'te başlar: Kavrama'nın ölçtüğü parmak köşeleri değişmesin)
++RAMPA = (0.025, 0.018)
++# İç kat dış yüzün bu kadar altına iner (model birimi; 1 birim ≈ 1,9 m -> 2,8 mm): bant kenarı ~0,013 birim, yay sapması
++# r .035'te en çok 0,0006; 0,001'de (w17 m7) iç kat yer yer dış yüzü deliyordu
++IC_IT = 0.0015
++# Kaynak yüzey: bilekten bu aralıktaki kol üçgenleri (çekirdek + rampa + pay)
++KAYNAK_ARALIK = (-0.12, 0.07)
++KOL_ESIK = 0.2
++# Katman: eksenden dışa ışın bandın başka bir yüzüne 0,1 birim (bandın tüm kalınlığı) içinde çarpıyorsa düğüm ÖRTÜLÜ.
++# 0,015'lik sınır (w17 m7) yen altındaki bilek kapağını açık sayıyordu (r .004-.02 düğümler 3 cm dışarı çekildi).
++ORTU_UZAK = 0.1
++# Dış kat payı: örtülü değil ve kaynak dış yarıçapının en çok bu kadar altında olan düğüm dış yüze taşınır (nihat2 L:
++# kadran/kayış dış yüzün 0-5 mm üstü/altı); daha derindeki açık yüz kapak/yen içi sayılır. .004/.006/.009 -> ters üçgen
++# 4/3/5 (w17 r3); .006 seçildi. Doku da aynı payla dış yüzü (en dış kesişim) derin yüzden (en yakın yarıçap) ayırır.
++DIS_PAY = 0.006
++# Doku karışımı geometriden hızlı doyar (a/0,4): rampada eski beyaz manşet/saat rengi kalmasın (w17 m4/m5: 1,0'da rampada
++# soluk beyaz iz)
++DOKU_RAMPA = 0.4
++
++
++def cerceve(Bm, ki, y, ayna):
++    """Bilek kökenli yerel çerçeve (satırlar: ön kol ekseni, yukarı, yan); ayna: z -> -z."""
++    h = Bm[ki[y + "Hand"]][:3, 3].copy(); f = Bm[ki[y + "Forearm"]][:3, 3].copy()
++    if ayna:
++        h[2] = -h[2]; f[2] = -f[2]
++    ax = (h - f) / np.linalg.norm(h - f)
++    up = np.array([0.0, 1.0, 0.0]); up -= ax * (up @ ax); up /= np.linalg.norm(up)
++    return h, np.array([ax, up, np.cross(ax, up)])
++
++
++def ortu(Q, T, grp, P, kendi, uzak=None):
++    """Katman: P noktalarından (yerel çerçeve) ön kol eksenine dik dışa ışın, T üçgenlerinden birine (P'nin kendi konum
++    düğümlerini taşımayan) ORTU_UZAK içinde çarpıyorsa nokta ÖRTÜLÜ (yen altındaki manşet, manşet altındaki ten).
++    kendi: her nokta için kendi konum düğümleri (küme)."""
++    uzak = ORTU_UZAK if uzak is None else uzak
++    A, B, C = Q[T[:, 0]], Q[T[:, 1]], Q[T[:, 2]]
++    e1 = B - A; e2 = C - A
++    gT = grp[T]
++    out = np.zeros(len(P), bool)
++    for k, p in enumerate(P):
++        d = p.copy(); d[0] = 0.0
++        r = np.linalg.norm(d)
++        if r < 1e-9:
++            continue
++        d /= r
++        pv = np.cross(d, e2); det = (e1 * pv).sum(1)
++        with np.errstate(divide="ignore", invalid="ignore"):
++            inv = 1.0 / det; tv = p - A; u = (tv * pv).sum(1) * inv; qv = np.cross(tv, e1)
++            v = (qv @ d) * inv; uz = (e2 * qv).sum(1) * inv
++        kom = np.isin(gT, list(kendi[k])).any(1)
++        out[k] = ((np.abs(det) > 1e-12) & (u >= 0) & (v >= 0) & (u + v <= 1) & (uz > 2e-4) & (uz < uzak) & ~kom).any()
++    return out
++
++
++def smooth(x):
++    x = np.clip(x, 0.0, 1.0)
++    return x * x * (3 - 2 * x)
++
++
++class Kaynak:
++    """Aynalı kaynak yüzeyi (hedef yerel çerçevesinde) ve radyal ışın sorgusu."""
++
++    def __init__(self, Q, N, IX, sec, grp):
++        self.T = IX[sec]
++        self.A, self.B, self.C = Q[self.T[:, 0]], Q[self.T[:, 1]], Q[self.T[:, 2]]
++        n = N[self.T].sum(1)
++        self.Nt = n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
++        orta = (self.A + self.B + self.C) / 3.0
++        self.ortulu = ortu(Q, self.T, grp, orta, [set(grp[t]) for t in self.T])
++
++    def radyal(self, P, kip, parca=256):
++        """P'den (yerel çerçeve) ön kol eksenine dik, eksenden dışa ışının kaynak yüzüyle kesişimi. kip (nokta başına):
++        0 EN DIŞ kesişim (dışarıdan görünen yüz: yen, manşet ya da ten), 1 yarıçapı P'ninkine en yakın kesişim (örtülü
++        iç kat), 2 yarıçapı en yakın İÇE bakan kesişim (yen astarı). Kesişimsiz noktada üçgen -1.
++        Dönüş: üçgen sırası, barisentrik (n,3), kesişim yarıçapı."""
++        n = len(P)
++        ti = np.full(n, -1); bc = np.zeros((n, 3)); rr = np.zeros(n)
++        e1 = self.B - self.A; e2 = self.C - self.A
++        for s in range(0, n, parca):
++            p = P[s:s + parca]
++            O = p.copy(); O[:, 1:] = 0.0
++            d = p - O
++            r0 = np.linalg.norm(d, axis=1)
++            d /= np.maximum(r0, 1e-9)[:, None]
++            pv = np.cross(d[:, None], e2[None])
++            det = (e1[None] * pv).sum(2)
++            with np.errstate(divide="ignore", invalid="ignore"):
++                inv = 1.0 / det
++                tv = O[:, None] - self.A[None]
++                u = (tv * pv).sum(2) * inv
++                qv = np.cross(tv, e1[None])
++                v = (d[:, None] * qv).sum(2) * inv
++                uz = (e2[None] * qv).sum(2) * inv
++            vur = (np.abs(det) > 1e-12) & (u >= 0) & (v >= 0) & (u + v <= 1) & (uz > 0)
++            disa = (self.Nt[None] * d[:, None]).sum(2)
++            k_ = kip[s:s + parca]
++            vur = vur & ((k_[:, None] != 2) | (disa < 0))
++            puan = np.where(k_[:, None] == 0, uz, -np.abs(uz - r0[:, None]))
++            puan = np.where(vur, puan, -np.inf)
++            m = np.argmax(puan, 1)
++            r = np.arange(len(p))
++            ok = np.isfinite(puan[r, m])
++            ti[s:s + parca] = np.where(ok, m, -1)
++            bc[s:s + parca] = np.c_[1 - u[r, m] - v[r, m], u[r, m], v[r, m]]
++            rr[s:s + parca] = uz[r, m]
++        return ti, bc, rr
++
++
++def hesapla(j, b, hedef="L_", kaynak="R_", cekirdek=CEKIRDEK, rampa=RAMPA, ic=IC_IT, dokuyu=True):
++    """Radyal yükseklik alanı (belge başı, 2): düğüm yalnız eksenden dışa yönde taşınır; dış kat (t, açı) üzerinde grafik kalır."""
++    pr = j["meshes"][0]["primitives"][0]
++    at = pr["attributes"]
++    V = acc(j, b, at["POSITION"]).astype(float)
++    N = acc(j, b, at["NORMAL"]).astype(float)
++    UV = acc(j, b, at["TEXCOORD_0"]).astype(float)
++    IX = acc(j, b, pr["indices"]).astype(int).reshape(-1, 3)
++    J = acc(j, b, at["JOINTS_0"]).astype(int)
++    W = acc(j, b, at["WEIGHTS_0"]).astype(float)
++    sk = j["skins"][0]
++    ad = [j["nodes"][x]["name"] for x in sk["joints"]]
++    ki = {a: k for k, a in enumerate(ad)}
++    ibm = acc(j, b, sk["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1).astype(float)
++    Bm = np.array([np.linalg.inv(m) for m in ibm])
++    es = np.arange(len(ad))
++    for k, a in enumerate(ad):
++        if a.startswith(kaynak) and (hedef + a[len(kaynak):]) in ki:
++            es[k] = ki[hedef + a[len(kaynak):]]
++
++    def kolw(y):
++        kem = [ki[a] for a in ad if a.startswith(y) and ("Forearm" in a or a == y + "Hand" or any(a.startswith(y + p) for p in PARMAK))]
++        return (np.isin(J, kem) * W).sum(1)
++
++    hh, Rh = cerceve(Bm, ki, hedef, False)
++    hk, Rk = cerceve(Bm, ki, kaynak, True)
++    Qh = (V - hh) @ Rh.T
++    Nh = N @ Rh.T
++    Vm = V.copy(); Vm[:, 2] *= -1
++    Nm = N.copy(); Nm[:, 2] *= -1
++    Qk = (Vm - hk) @ Rk.T
++    Nk = Nm @ Rk.T
++    kwh = kolw(hedef); kwk = kolw(kaynak)
++    _, grp = np.unique(np.round(V, 6), axis=0, return_inverse=True)
++    grp = grp.ravel(); ng = grp.max() + 1
++    tc = Qk[IX].mean(1)[:, 0]
++    sec_k = (kwk[IX].min(1) > KOL_ESIK) & (tc > KAYNAK_ARALIK[0]) & (tc < KAYNAK_ARALIK[1])
++    K = Kaynak(Qk, Nk, IX, sec_k, grp)
++    Qg = np.zeros((ng, 3)); Qg[grp] = Qh
++    Ng = np.zeros((ng, 3)); np.add.at(Ng, grp, Nh)
++    Ng /= np.linalg.norm(Ng, axis=1, keepdims=True) + 1e-12
++    kwg = np.zeros(ng); np.maximum.at(kwg, grp, kwh)
++    t = Qg[:, 0]
++    a = np.minimum(smooth((t - (cekirdek[0] - rampa[0])) / rampa[0]), smooth(((cekirdek[1] + rampa[1]) - t) / rampa[1]))
++    a = np.where(kwg > KOL_ESIK, a, 0.0)
++    gi = np.nonzero(a > 0)[0]
++    th_ = Qh[IX].mean(1)[:, 0]
++    sec_h = (kwh[IX].min(1) > KOL_ESIK) & (th_ > KAYNAK_ARALIK[0]) & (th_ < KAYNAK_ARALIK[1])
++    kat = ortu(Qh, IX[sec_h], grp, Qg[gi], [{g} for g in gi])
++    ti, bc, rd = K.radyal(Qg[gi], np.zeros(len(gi), int))
++    yok = ti < 0
++    a[gi[yok]] = 0.0
++    r0 = np.linalg.norm(Qg[gi, 1:], axis=1)
++    # dış kat: örtülü değil ve kaynak dış yüzünün DIS_PAY altından yukarıda (saat kadranı, şişkin yen, manşet); daha
++    # derindeki açık yüz (bilek kapağı, yen ağzı içi, R'de yenle örtülü bölgedeki ten) yerinde kalır
++    dis = ~kat & (r0 > rd - DIS_PAY)
++    ti1, bc1, _ = K.radyal(Qg[gi], np.ones(len(gi), int))
++    ti = np.where(dis, ti, ti1); bc = np.where(dis[:, None], bc, bc1)
++    yok |= ti < 0
++    a[gi[yok]] = 0.0
++    ti = np.maximum(ti, 0)
++    rh = np.where(dis, rd, np.minimum(r0, rd - ic))
++    ag = a[gi]
++    r1 = (1 - ag) * r0 + ag * rh
++    Qg_yeni = Qg.copy()
++    Qg_yeni[gi, 1:] *= (r1 / np.maximum(r0, 1e-9))[:, None]
++    T = K.T[ti]
++    Nk_ = (bc[:, :, None] * Nk[T]).sum(1)
++    Nk_ /= np.linalg.norm(Nk_, axis=1, keepdims=True) + 1e-12
++    Nk_ = np.where(dis[:, None], Nk_, Ng[gi])
++    gpos = np.full(ng, -1); gpos[gi] = np.arange(len(gi))
++    TB = grp[IX[(gpos[grp[IX]] >= 0).any(1)]]
++
++    def ters_say(Qx, Nx):
++        P0, P1, P2 = Qx[TB[:, 0]], Qx[TB[:, 1]], Qx[TB[:, 2]]
++        fn = np.cross(P1 - P0, P2 - P0)
++        return int(((fn * Nx[TB].sum(1)).sum(1) < 0).sum())
++    Nd = Ng.copy(); Nd[gi] = (1 - ag[:, None]) * Ng[gi] + ag[:, None] * Nk_
++    ters = (ters_say(Qg, Ng), ters_say(Qg_yeni, Nd))
++    Qn = Qg_yeni[grp]
++    Vn = Qn @ Rh + hh
++    av = a[grp]
++    vi = np.nonzero(av > 0)[0]
++    pi = gpos[grp[vi]]
++    Nn = N.copy()
++    nn = (1 - av[vi, None]) * Nh[vi] + av[vi, None] * Nk_[pi]
++    nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-12
++    Nn[vi] = nn @ Rh
++    Jn, Wn = J.copy(), W.copy()
++    for i, p in zip(vi, pi):
++        d = {}
++        for jj, ww in zip(J[i], W[i]):
++            if ww > 1e-7:
++                d[int(jj)] = d.get(int(jj), 0.0) + (1 - av[i]) * ww
++        for kk, bw in zip(T[p], bc[p]):
++            for jj, ww in zip(J[kk], W[kk]):
++                if ww > 1e-7:
++                    jh = int(es[jj])
++                    d[jh] = d.get(jh, 0.0) + av[i] * bw * ww
++        en = sorted(d.items(), key=lambda x: -x[1])[:4]
++        tw = sum(w for _, w in en)
++        Jn[i] = [x for x, _ in en] + [0] * (4 - len(en))
++        Wn[i] = [w / tw for _, w in en] + [0.0] * (4 - len(en))
++    rapor = dict(gi=gi, a=a[gi], dd=np.abs(rh - r0), uy=~yok, kat=kat, kat_k=K.ortulu, ters=ters,
++                 kayma=np.linalg.norm(Qg_yeni[gi] - Qg[gi], axis=1), vi=vi)
++    sonuc = dict(V=Vn, N=Nn, J=Jn, W=Wn, rapor=rapor)
++    if dokuyu:
++        sonuc["doku"] = doku_pisir(j, b, IX, UV, Qn, av, K)
++    return sonuc
++
++
++def doku_pisir(j, b, IX, UV, Qn, av, K, tasma=3):
++    """Bant tekselleri: yeni konumdan eksene dik dışa ışın; kaynak dış yüzünün DIS_PAY yakınındaysa EN DIŞ kesişimin,
++    daha derindeyse yarıçapı en yakın kesişimin, içe bakan (yen astarı) yüzde en yakın içe bakan kesişimin rengi
++    (düğüm kuralıyla aynı ayrım). Kesişimsiz teksel eski rengini korur."""
++    im, _ = doku_oku(j, b)
++    px = np.array(im.convert("RGB")).astype(float)
++    h, w = px.shape[:2]
++    kim, bary = kaplama(IX, UV, h, w)
++    bolge = av[IX].max(1) > 0
++    m = (kim >= 0) & bolge[np.maximum(kim, 0)]
++    yy, xx = np.nonzero(m)
++    ucg = kim[yy, xx]
++    tri = IX[ucg]
++    l = bary[yy, xx]
++    P = (l[:, :, None] * Qn[tri]).sum(1)
++    a = np.clip((l * av[tri]).sum(1) / DOKU_RAMPA, 0.0, 1.0)
++    fn = np.cross(Qn[IX[:, 1]] - Qn[IX[:, 0]], Qn[IX[:, 2]] - Qn[IX[:, 0]])
++    fn /= np.linalg.norm(fn, axis=1, keepdims=True) + 1e-12
++    d = P.copy(); d[:, 0] = 0.0
++    d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12
++    yon = (fn[ucg] * d).sum(1)
++    ti, bc, rd = K.radyal(P, np.zeros(len(P), int), parca=512)
++    r0 = np.linalg.norm(P[:, 1:], axis=1)
++    kip = np.where(yon < -0.3, 2, np.where(r0 > rd - DIS_PAY, 0, 1))
++    sec = kip > 0
++    t2, b2, _ = K.radyal(P[sec], kip[sec], parca=512)
++    ti[sec] = t2; bc[sec] = b2
++    ok = ti >= 0
++    a = np.where(ok, a, 0.0)
++    T = K.T[np.maximum(ti, 0)]
++    uvk = (bc[:, :, None] * UV[T]).sum(1)
++    yeni = px.copy()
++    yeni[yy, xx] = (1 - a[:, None]) * px[yy, xx] + a[:, None] * ornek(px, uvk)
++    yazili = m.copy()
++    for _ in range(tasma):
++        bos = (kim < 0) & ~yazili
++        top = np.zeros_like(yeni); say = np.zeros((h, w))
++        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
++            ky = np.roll(yazili, (dy, dx), (0, 1)); kc = np.roll(yeni, (dy, dx), (0, 1))
++            top += kc * ky[..., None]; say += ky
++        ek = bos & (say > 0)
++        yeni[ek] = top[ek] / say[ek][:, None]
++        yazili |= ek
++    return dict(im=im, px=yeni, texel=int(m.sum()), tasma=int((yazili & ~m).sum()), uyumsuz=int((~ok).sum()), isin=int(ok.sum()))
++
++
++def doku_oku(j, b):
++    im = j["images"][j["textures"][j["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]]
++    bv = j["bufferViews"][im["bufferView"]]
++    o = bv.get("byteOffset", 0)
++    return Image.open(io.BytesIO(bytes(b[o:o + bv["byteLength"]]))), im["bufferView"]
++
++
++def ornek(px, uv):
++    """çift doğrusal örnek (uv: n,2; glTF: v aşağı)"""
++    h, w = px.shape[:2]
++    x = uv[:, 0] * w - 0.5; y = uv[:, 1] * h - 0.5
++    x0 = np.floor(x).astype(int); y0 = np.floor(y).astype(int)
++    fx = (x - x0)[:, None]; fy = (y - y0)[:, None]
++    def g(yy, xx):
++        return px[np.clip(yy, 0, h - 1), np.clip(xx, 0, w - 1)]
++    return (g(y0, x0) * (1 - fx) * (1 - fy) + g(y0, x0 + 1) * fx * (1 - fy) + g(y0 + 1, x0) * (1 - fx) * fy
++            + g(y0 + 1, x0 + 1) * fx * fy)
++
++
++def kaplama(IX, UV, h, w):
++    """Her texel'in üçgen kimliği (-1: ada dışı boşluk) ve barisentriği; texel ortası üçgen içindeyse."""
++    kim = np.full((h, w), -1, int)
++    bary = np.zeros((h, w, 3))
++    X = UV[:, 0] * w; Y = UV[:, 1] * h
++    for ti, (p, q, r) in enumerate(IX):
++        xs = np.array([X[p], X[q], X[r]]); ys = np.array([Y[p], Y[q], Y[r]])
++        x0, x1 = int(max(np.floor(xs.min() - 0.5), 0)), int(min(np.ceil(xs.max() + 0.5), w - 1))
++        y0, y1 = int(max(np.floor(ys.min() - 0.5), 0)), int(min(np.ceil(ys.max() + 0.5), h - 1))
++        if x1 < x0 or y1 < y0:
++            continue
++        d = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
++        if abs(d) < 1e-12:
++            continue
++        gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
++        l0 = ((ys[1] - ys[2]) * (gx - xs[2]) + (xs[2] - xs[1]) * (gy - ys[2])) / d
++        l1 = ((ys[2] - ys[0]) * (gx - xs[2]) + (xs[0] - xs[2]) * (gy - ys[2])) / d
++        l2 = 1 - l0 - l1
++        m = (l0 >= -1e-9) & (l1 >= -1e-9) & (l2 >= -1e-9)
++        if not m.any():
++            continue
++        kim[y0:y1 + 1, x0:x1 + 1][m] = ti
++        bary[y0:y1 + 1, x0:x1 + 1][m] = np.stack([l0[m], l1[m], l2[m]], 1)
++    return kim, bary
++
++
++def bv_degistir(j, b, bvi, veri):
++    """bufferView'ın baytlarını değiştirir; BIN yeniden dizilir (4 bayt hizalı), öbür görünümler aynen taşınır."""
++    sira = sorted(range(len(j["bufferViews"])), key=lambda k: j["bufferViews"][k].get("byteOffset", 0))
++    yeni = bytearray()
++    for k in sira:
++        bv = j["bufferViews"][k]
++        o = bv.get("byteOffset", 0)
++        parca = bytes(veri) if k == bvi else bytes(b[o:o + bv["byteLength"]])
++        while len(yeni) % 4:
++            yeni.append(0)
++        bv["byteOffset"] = len(yeni)
++        bv["byteLength"] = len(parca)
++        yeni.extend(parca)
++    return yeni
++
++
++def main(argv):
++    girdi, cikti = argv[0], argv[1]
++    def arg(ad, v):
++        return argv[argv.index(ad) + 1] if ad in argv else v
++    hedef = arg("--hedef", "L_"); kaynak = arg("--kaynak", "R_")
++    cek = tuple(float(x) for x in arg("--cekirdek", "%g,%g" % CEKIRDEK).split(","))
++    ram = tuple(float(x) for x in arg("--rampa", "%g,%g" % RAMPA).split(","))
++    ic = float(arg("--ic", IC_IT))
++    kuru = "--kuru" in argv
++    j, b = oku(girdi)
++    assert len(j["meshes"]) == 1 and len(j["meshes"][0]["primitives"]) == 1
++    pr = j["meshes"][0]["primitives"][0]
++    at = pr["attributes"]
++    assert j["accessors"][at["WEIGHTS_0"]]["componentType"] == 5126
++    jt = j["accessors"][at["JOINTS_0"]]["componentType"]
++    once = {k: acc(j, b, v).copy() for k, v in at.items()}
++    once["IX"] = acc(j, b, pr["indices"]).copy()
++    s = hesapla(j, b, hedef, kaynak, cek, ram, ic, dokuyu=not kuru)
++    r = s["rapor"]
++    tam = r["a"] > 0.999
++    print("MANSETAYNA %s<-%s dugum=%d tam=%d kose=%d ortulu=%d/%d katlanan=%d->%d uyumsuz=%d kayma_max=%.4f tam_ort=%.4f uzak_max=%.4f" % (
++        hedef, kaynak, len(r["gi"]), int(tam.sum()), len(r["vi"]), int(r["kat"].sum()), int(r["kat_k"].sum()), r["ters"][0], r["ters"][1], int((~r["uy"]).sum()), r["kayma"].max(),
++        r["kayma"][tam].mean() if tam.any() else 0.0, r["dd"].max()))
++    if "--rapor" in argv:
++        np.savez(arg("--rapor", ""), **{k: v for k, v in r.items() if k != "ters"}, V=s["V"])
++    if kuru:
++        return 0
++    d = s["doku"]
++    print("MANSETAYNA doku texel=%d isin=%d tasma=%d uyumsuz_texel=%d" % (d["texel"], d["isin"], d["tasma"], d["uyumsuz"]))
++    yerinde(j, b, at["POSITION"], s["V"].astype(np.float32))
++    yerinde(j, b, at["NORMAL"], s["N"].astype(np.float32))
++    yerinde(j, b, at["JOINTS_0"], s["J"].astype(np.uint16 if jt == 5123 else np.uint8))
++    yerinde(j, b, at["WEIGHTS_0"], s["W"].astype(np.float32))
++    pa = j["accessors"][at["POSITION"]]
++    pa["min"] = [float(x) for x in s["V"].min(0)]
++    pa["max"] = [float(x) for x in s["V"].max(0)]
++    im, bvi = doku_oku(j, b)
++    jpg_once = j["bufferViews"][bvi]["byteLength"]
++    tampon = io.BytesIO()
++    Image.fromarray(np.clip(np.round(d["px"]), 0, 255).astype(np.uint8)).save(
++        tampon, "JPEG", qtables=im.quantization, subsampling=JpegImagePlugin.get_sampling(im))
++    b = bv_degistir(j, b, bvi, tampon.getvalue())
++    gecici = cikti + ".gecici"
++    yaz(gecici, j, b)
++    j2, b2 = oku(gecici)
++    p2 = j2["meshes"][0]["primitives"][0]
++    hata = []
++    for k, v in at.items():
++        x = acc(j2, b2, p2["attributes"][k])
++        if k in ("POSITION", "NORMAL", "JOINTS_0", "WEIGHTS_0"):
++            if len(x) != len(once[k]):
++                hata.append(k + " sayi")
++        elif not np.array_equal(x, once[k]):
++            hata.append(k + " degisti")
++    if not np.array_equal(acc(j2, b2, p2["indices"]), once["IX"]):
++        hata.append("indeks")
++    W2 = acc(j2, b2, p2["attributes"]["WEIGHTS_0"]).astype(float)
++    V2 = acc(j2, b2, p2["attributes"]["POSITION"]).astype(float)
++    if np.abs(W2.sum(1) - 1).max() > 1e-4 or not np.isfinite(W2).all():
++        hata.append("agirlik")
++    if np.abs(V2 - s["V"]).max() > 1e-6:
++        hata.append("konum")
++    if hata:
++        os.remove(gecici)
++        print("MANSETAYNA HATA", hata, "yazilmadi")
++        return 2
++    os.replace(gecici, cikti)
++    print("MANSETAYNA TAMAM jpg=%d bayt (once %d)" % (len(tampon.getvalue()), jpg_once))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,15 @@
+# W17-D1 model çıktıları (Fatih koltuk altı yeşil dokusu). Kaynak -> hedef (asıl ağaçta). Üretim:
+#   /usr/bin/python3 -B tools/model/yan_doku.py assets/models/g/kadro/fatih.glb <cikti> --kusak   (HEAD fatih.glb md5 3da115db..)
+#   İçe aktarma: küçük proje /root/is/w17/d1/imp (project.godot rendering bölümü asıl projeyle aynı; aynı fatih.glb.import
+#   ve fatih_Color_*.jpg.import), godot --headless --path imp --import.
+# GİT'TE İZLİ (commit edilecek):
+/root/is/w17/d1/model/assets/models/g/kadro/fatih.glb -> assets/models/g/kadro/fatih.glb   (4094608 -> 4154084 bayt, md5 dda01a0d4ae745788f5cd33dd3adb259)
+#   kadro_katalog.json fatih "bayt" 4094608 -> 4154084: yama.diff içinde.
+# İZSİZ (.gitignore; içe aktarmanın ürünü, yerelde yeniden içe aktarma yerine kopyalanabilir):
+/root/is/w17/d1/model/assets/models/g/kadro/fatih_Color_2723f67a-4e66-4477-9a0b-f07f54f279ac.jpg -> assets/models/g/kadro/fatih_Color_2723f67a-4e66-4477-9a0b-f07f54f279ac.jpg   (GLB'den dışa çıkarılan doku; md5 74be2b67.. -> 1d0a8559..)
+/root/is/w17/d1/model/assets/models/g/kadro/fatih_Color_2723f67a-4e66-4477-9a0b-f07f54f279ac.jpg.import -> assets/models/g/kadro/fatih_Color_2723f67a-4e66-4477-9a0b-f07f54f279ac.jpg.import   (yalnız generator_parameters md5 b202b886.. -> 2e560028..; uid aynı)
+/root/is/w17/d1/model/.godot/imported/fatih_Color_2723f67a-4e66-4477-9a0b-f07f54f279ac.jpg-dbb94d35bd3e6132698cda5366423ac4.ctex -> .godot/imported/ (aynı ad)
+/root/is/w17/d1/model/.godot/imported/fatih_Color_2723f67a-4e66-4477-9a0b-f07f54f279ac.jpg-dbb94d35bd3e6132698cda5366423ac4.md5 -> .godot/imported/ (aynı ad)
+/root/is/w17/d1/model/.godot/imported/fatih.glb-269854a0f4dc523c923598e3b262fc7c.md5 -> .godot/imported/ (aynı ad; source_md5 3da115db.. -> dda01a0d..)
+# DEĞİŞMEYEN (bayt bayt aynı, kopyalanmaz): .godot/imported/fatih.glb-269854a0f4dc523c923598e3b262fc7c.scn (doku dış dosya
+#   olarak bağlı), assets/models/g/kadro/fatih.glb.import.
