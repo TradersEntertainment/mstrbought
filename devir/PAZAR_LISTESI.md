@@ -1,5 +1,19 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 12 Aralık 10:00 UTC — kök incelemesi (wf_d9d2c1b8-417) bitti, düzeltmeler sürüyor; `wip/aa27fix` (gönderildi):**
+> - 9f7ea93f konuşma eli: `kavrama.gd` dinlenme ön-kıvrımı `cik0` (Fatih'in serçesi bağ pozunda +25° kıvrıktı, RAHAT
+>   üstüne biniyordu → pençe), RAHAT düz merdiven, rahat başparmak yanı; `rig.gd` JEST_MODEL el bele/göğüs altına, ağırlıklı
+>   jest seçimi (önceki el %70 korunur), bob 0,08 → 0,035, tek eşya tutarken boş sol kol anlatır (`_tutarken_jest`);
+>   `g_deri.gd` model başına avuç ofseti (`JEST_AVUC` fatih 0,43) + radyal sapma telafisi (yalnız konuşma ağırlığıyla).
+>   Ölçü: jest eli on .24–.36, el-el ≥ .21, Fatih sapma +14/+16° → −1°.
+> - a3d6cd17 biz_kadin2/kolomb/biz_erkek3 ön kol omuz payı onarımı (`onkol_onar.py`), `jest_kare model=`.
+> - Sürüyor (Workflow, deneme projelerinde): atlı dizgin IK + gem halkası, okuma/gösterme tutuşu (form göğüs hizası,
+>   yumruk adayı), Nihat2 saati/kalın kolu, Fatih koltuk altı yeşil yaması + iç oğlanı omuz eni.
+> - DERSLER: (15) Kap yeniden başladığında Workflow ölmeyebilir: yenisini başlatmadan önce eski koşu TaskStop ile durdurulur
+>   (iki ajan aynı dizinde çakıştı). (16) Kod denemesi deneme projesinde (`proj/`: scripts/tests kopya, assets ve
+>   `.godot/imported` bağ), yama `git diff --no-index` → `git apply -p2 --3way`. (17) Parmak dinlenme ön-kıvrımı modelden
+>   ölçülür; negatif normalizasyon eli yumruk yapar (alt sınır 0).
+
 > **DURUM 12 Aralık 01:10 UTC — sahibi: "fatihin eli çok garip durmuyor mu yine ya çok açık"; `wip/aa27fix` (gönderildi):**
 > - 938b5fa3 JEST_MODEL y8: konuşma jestinde ön kol içe burulur, el omuz çizgisinin içinde (el yan/omuz yarı genişliği
 >   1,35–1,85 → 0,5–1,0). ca46da4c: boşta kalça salınımı kalktı (yeni Fatih'in idle'ında kalça dünyada ~30 cm yana gidiyordu;
