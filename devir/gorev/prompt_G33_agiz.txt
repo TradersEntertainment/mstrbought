@@ -1,0 +1,49 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/agiz33`) göndermek önceden onaylıdır.**
+
+# G33 (Opus): Konuşan ağız — seslendirmeye hizalı dudak eşlemesi, doğal açılıp kapanma, ağız içi
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/aa27fix` = `a3d6cd17a3d55cc9b6efb1389fe2dd3868c0c7f6`**. Dal: `wip/agiz33` (tabandan aç). Godot 4.4.1 (linux, `https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip`) indir; `--headless --import` uzun sürer (arka planda başlat, bu sırada kodu oku). Ekranlı kareler için `xvfb-run -a -s "-screen 0 1600x900x24"` + `--rendering-driver opengl3`. ffmpeg yoksa `apt-get install -y ffmpeg`.
+
+## Neden (sahibinin sözleri, bu hafta düzelmeli)
+"ağızları çok kötü konuşturmuşsun hepsinin rezalet", "hem de ağız açıp kapama çok kötü". Üç yüz turu (G31, G31b, G31c) ağız kemiklerini ve ağız içini getirdi; sonuç oyunda kötü. Oyun içi örnek: `docs/_ajan/gorev/G33_ornek_nihat.jpg` YOKSA kendin çek (10a, Nihat konuşurken yakın): bıyığın altında kara bir leke açılıp kapanıyor, dudak şekli yok.
+
+## Bilinen kökler (kodla doğrula, yanlışsa düzelt)
+1. **Zamanlama sesle hizalı değil.** `scripts/npc/g_deri_yuz.gd` `_unlu` (~343): metnin ünlüleri satır süresine EŞİT aralıkla yayılıyor; gerçek seste heceler eşit değil, duraklar var. `_hedefler` (~244): `ac = LipSync.level × (0.35 + 0.65 × hece)` → şiddet ve sahte hece ritmi çarpılıyor, ağız rastgele çırpıyor. `lip_sync.gd`: Voice veri yolunun tek bir şiddet değeri (120–3500 Hz), herkes aynı değeri okuyor; autotest'te −1.
+2. **Şekil tek boyutlu.** Neredeyse yalnız çene açılıyor; `agiz_o` / `agiz_e` zayıf, kapalı dudak (m/b/p) yok, dudak birleşmesi yok. Her hecede tam aç-kapa: kukla ağzı.
+3. **Ağız içi kara leke.** Çene kemiği boyalı dudak dokusunu geriyor; açıklık bıyığın altında kara bir boşluk. Diş bandı/dil/ağız içi rengi G31c'de geldi ama oyunda okunmuyor.
+
+## Hedef
+A. **Vizem zaman çizelgesi (önceden hesaplanmış, her ses dosyası için):** Türkçe yazıldığı gibi okunur: harf → ses neredeyse birebir. Her replik dosyası (`assets/audio/voice/tr/*.mp3`, ~5.800; `en/` de) için metin (`TranslationServer`/çeviri CSV'si: anahtar = dosya adı) + ses → hizalanmış vizem anahtar kareleri.
+   - Yöntem (çevrimdışı, ağ modeli yok, araç `tools/agiz/hizala.py`, numpy + ses çözme ffmpeg): sesten şiddet zarfı + spektral özellikler; hece çekirdekleri (şiddet tepeleri) bulunur; Türkçede hece sayısı = ünlü sayısı → ünlü dizisi tepelere dinamik programlama ile eşlenir (eksik/fazla tepe cezalı); ünsüzler aradaki vadilere; sessizlik (şiddet eşiği altı ≥ 120 ms) = dudak kapalı dinlenme. Doğruluk araçla ölçülür (aşağıda).
+   - Vizem sınıfları (en az): KAPALI (m b p + sessizlik), F (f v: alt dudak), YUVARLAK (o ö u ü), GENİŞ (e i ı, s z ş ç c j y), AÇIK (a), ORTA (öbür ünsüzler: d t n l r k g h), DİNLENME. Her sınıfın çene açıklığı, köşe içe/dışa, dudak öne pozu tablo olarak.
+   - Çıktı: tek bir sıkıştırılmış veri dosyası (örn. `assets/audio/voice/vizem_tr.bin` + `_en`) ya da satır başına küçük kayıt; yükleme süresini ölçerek seç. Dosyalar kayda girer; araç da.
+B. **Oyunda sürüm:** konuşan kişinin ağzı, çalan sesin GERÇEK oynatma konumundan (`hud.gd` `_voice`: `get_playback_position()` + `AudioServer.get_time_since_last_mix()` − çıkış gecikmesi) vizem çizelgesini okur. Ses yoksa (autotest, ses kapalı) aynı çizelge satır saatinden (`hud.satir_konum()`) → kareler ve testler gerçek davranışı gösterir. Çizelgesi olmayan satır: eski şiddet yolu yerine metinden üretilen ama hece sürelerini doğal dağıtan yedek (eşit aralık YOK).
+   - Eşlemli geçiş: vizemler arası 40–70 ms yumuşak geçiş (birlikte söyleme), ama KAPALI vizem (m b p) en az 1 karede tam kapanır. Çene en çok konuşma açıklığının %60'ı kadar açılır; her hecede tam kapanmaz (konuşan insan gibi: hızlı konuşmada çene yarı açık salınır). Satır sonu ve duraklarda kapanır.
+   - Dinleyen, figüran (`chatting`) sesi olmayan kişi: çok küçük, yavaş, seyrek dudak kıpırtısı ya da hiç; asla konuşan gibi çırpmaz.
+C. **Ağız görünüşü:** açık ağızda kara leke YOK: koyu kırmızı-kahve ağız içi, üst diş bandı (yalnız açıklık > eşik iken görünür, kirli beyaz), dil ipucu; dudak kenarı deri tonunda ve yumuşak. Bıyıklı/sakallı modelde açıklık bıyığın altında, bıyığı germez. YUVARLAK'ta köşeler içe ve dudak öne, GENİŞ'te köşeler yana, KAPALI'da dudaklar birleşik. Yöntem kemik (G31) ya da gerekirse ağız bölgesine ek gölgelendirici/doku katmanı; seçimini ölçüyle gerekçelendir. TEK GÖRSEL DİL: 2B çıkartma/sprite ağız YOK.
+D. **Bütün konuşan modeller:** önemli 20 (Fatih, Nihat2, Hikmet, Theodoros, İmparator, Giustiniani2, Tolga2, Niko2, Halil2, Zaganos, ...: `g_deri_yuz_veri.gd`) + konuşan bütün kadro. Tutmayan modeli rapora yaz.
+
+## Ölçütler (otomatik + görsel)
+- **Hizalama doğruluğu:** 40 rastgele satırda (TR 30 + EN 10) elle işaretli hece çekirdekleri ile aracın sonucu (işaretlemeyi spektrogram resmine bakarak SEN yaparsın, `test/hizalama_el.txt`): ortanca sapma ≤ 40 ms, %90'ı ≤ 80 ms. m/b/p'lerin ≥ %90'ında ağız ±50 ms içinde kapalı.
+- **Ses–ağız ilintisi:** sesli karelerde ağız açıklığı ile ses zarfı arasında ≥ 0,6 ilinti (gecikme ≤ 1 kare); sessizlikte ağız 150 ms içinde kapalı.
+- **Kare zamanı:** konuşmalı sahnede yüz güncellemesi önce|sonra (YUZPERF); vizem verisinin yükleme süresi ve belleği.
+- **YUZTASMA 0** bütün vizem pozlarında; parse PASS; YUZTEST PASS.
+- **Görsel kapı (en önemli):** her karakter için oyun içinde konuşma VİDEOSU (Godot `--write-movie`, 30 fps, sesli, ffmpeg ile mp4; `docs/_kanit_agiz33/video/`) + her videodan ardışık 12 karelik şerit (`kare/serit_*.jpg`, 15 fps aralık, yakın plan ve oyun kamerası). En az: Nihat 10a, Fatih 43o, Hikmet 3, İmparator 12b, Tolga 1, Giustiniani 26 + 3 figüran. **Bağımsız inceleme:** Agent aracıyla (general-purpose, YALNIZ Read ile kare/şerit okur, dosya düzenlemez; aynı anda en çok 2) iki ayrı inceleyici her şeridi 1–10 puanlar: (a) dudak şekli sese uyuyor mu (şeridin altına o anki harfleri yaz), (b) açılıp kapanma doğal mı (kukla/çırpma yok), (c) ağız içi ve dudak görünüşü (kara leke, gerilmiş doku yok). Her şerit iki inceleyiciden de ≥ 8 alana dek düzelt → yeniden çek → TAZE iki inceleyici. İnceleyiciye sonucu söyleme, yalnız ölçütü ver.
+- Önce/sonra: aynı satırların eski hâli (taban) yan yana şerit.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA/TAŞAN geometri yok; TEK GÖRSEL DİL.
+- **Yasaklar:** oturum, zamanlayıcı, bildirim araçları; Agent yalnız yukarıdaki görsel inceleme için; Tripo ya da başka model üretim isteği; ses ÜRETİMİ (var olan seslerin çözülmesi/analizi serbest); PR; `pkill`/`killall` (yalnız `kill <pid>`); `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma, ölçüt gevşetme.
+- **Dokunulabilir:** `tools/agiz/*` (yeni), `tools/yuz/*`, yüzlü GLB'ler (araç çıktısı), `scripts/npc/g_deri_yuz.gd`, `g_deri_yuz_veri.gd`, `lip_sync.gd`, `yuz_duygu.gd`, `scripts/ui/hud.gd` (YALNIZ oynatma konumunu veren küçük erişim yöntemi), `scripts/npc/g_deri.gd` (YALNIZ yüz/ağız malzemesi satırları), `assets/audio/voice/vizem_*` (yeni veri), `tests/_karakter/*yuz*`, `tests/_agiz33/*` (yeni), `docs/_kanit_agiz33/`. Başka işler aynı anda `g_deri.gd`, `rig.gd`, `kavrama.gd`'nin kol/el/ayak bölgelerinde çalışıyor: o bölgelere dokunma, büyük yeniden düzenleme yapma.
+- Ses dosyalarının adlarını, içeriğini, `.import` ayarlarını değiştirme. İzlenmeyen `.import`/`.uid` dosyalarını kaydetme.
+- Uzun koşuları arka planda başlat; çalışma ağacında koşu sürerken düzenleme yapma.
+
+## Fazlar (`docs/_kanit_agiz33/durum.md`'de `## Faz X: TAMAM`, her fazda kaydet ve gönder)
+- 0: Kök doğrulama + taban videoları/şeritleri (önce), mevcut puanlar (iki inceleyici), hizalama yöntemi denemesi 40 satırda.
+- A: hizalama aracı + bütün TR/EN çizelgeleri + doğruluk ölçütü.
+- B: oyunda sürüm (oynatma konumu, birlikte söyleme, dinleyici), ağız pozları tablosu.
+- C: ağız görünüşü (ağız içi, dişler, bıyık altı), bütün konuşan modeller, YUZTASMA.
+- D: videolar, şeritler, bağımsız inceleme ≥ 8, testler (parse, YUZTEST, yüzlü bölümler GDERI=1 ×1: 1, 3, 9, 10a, 12, 12b, 13, 20, 26, 31o, 43o; denetim 0), rapor (`docs/_kanit_agiz33/rapor.md`: ölçüt tablosu, model tablosu, puanlar, hâlâ kötü olanlar). Bitince durum.md İLK satırı `# G33 durum: BİTTİ`.
+
+## Süre
+2–3 gün (bu hafta). Her fazın sonunda kaydet ve gönder (kap düşebilir).

@@ -1,0 +1,53 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/ayak34`) göndermek önceden onaylıdır.**
+
+# G34 (Opus): Yere basma — karakterler kaymasın, ayak yere bassın
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/aa27fix` = `a3d6cd17a3d55cc9b6efb1389fe2dd3868c0c7f6`**. Dal: `wip/ayak34` (tabandan aç). Godot 4.4.1 (linux, `https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip`) indir; `--headless --import` uzun sürer (arka planda başlat, bu sırada kodu oku). Ekranlı kareler için `xvfb-run -a -s "-screen 0 1600x900x24"` + `--rendering-driver opengl3`. ffmpeg yoksa `apt-get install -y ffmpeg`.
+
+## Neden (sahibinin sözleri, bu hafta düzelmeli)
+"genel olarak tüm karakterlerde … yere basma fiziği bozuk, karakterler yere basmıyor kayıyor". Karakterler gerçek modelle (GDeri, `scripts/npc/g_deri.gd`) çiziliyor; altında yordamsal bebek (`Person` + `Rig`) yürüyor.
+
+## Bilinen kökler (kodla doğrula; yanlışsa düzelt, eksikse bul)
+1. **Ayak kilidi dar:** `g_deri.gd` `_ayak_kilit` (~6083) yalnız katman 1'de (`_son_ic`, `w <= 0`) ve yalnız `rig.speed > YURU_ESIK` (0,35 m/sn) iken. Katman 2'de (konuşurken, jest, eşya, kilit, iş: `_w2 > 0`) bacaklar bebeğin yordamsal adımından IK ile geliyor (`~2576`: "ayak bebeğin bileğine"), kilit yok → bebeğin adımı dünya hızına uymayınca ayak kayar. Konuşarak yürüyen, eşya taşıyan herkes.
+2. **Yavaş hareket ve dönüş:** 0,35 m/sn altında boşta animasyonu oynarken kişi hâlâ ilerliyor (sahne tween'leri, yaklaşma, yol verme) → kızakla kayma. Yerinde dönüşte (`rotation.y` değişir) iki ayak gövdeyle birlikte döner → ayak zeminde döner/kayar, adım yok.
+3. **Hız eşlemesi:** `_animasyon` (~518) animasyon hızı `v / (_v_walk·sc)` 0,35–2,2 kırpılıyor; `rig.speed` konum farkından yumuşatılıyor (`rig.gd:533`, lerp) → kalkış/duruşta gecikme; kırpılan bölgede adım boyu ile yol tutmaz.
+4. **Zemine uyum yok:** taban yüksekliği animasyonun en alçak ayağından (`_ayak_ek`); eğimde, basamakta, kaldırımda, engebeli toprakta (8y, 13, 23, 24 hub sokakları, 26 merdiven, 31o) ayak havada ya da gömük; ayak tabanı zemin eğimine dönmez.
+5. **Kalabalık katmanları:** `Crowd`/`PoseCrew` donmuş, `NightArmy` dört kare koşu: uzakta. Rapora durumlarını yaz; yakın planda görünen varsa düzelt.
+
+## Hedef
+A. **Ölçüm önce (denetim `AYAKKAYMA`):** GDeri'li ve kameraya ≤ 25 m her kişi için her karede iki ayak:
+   - temas: ayak tabanı (bilek − `_ayak_taban`) GERÇEK zeminin (fizik ışını ya da `Unclip.floor_y`) ≤ 2,5 cm × ölçek üstünde;
+   - kayma: temastaki ayağın dünyadaki yatay yer değiştirmesi; 0,15 sn'den uzun > 4 cm/sn → `VISAUDIT_ADAY ayak_kayma <sahne> <kisi> <hız> <durum: yürü/dur/dön/konuş/taşı>`;
+   - havada/gömük: duran/yürüyen kişide en alçak ayak > 4 cm havada ya da > 3 cm gömük (eğim dahil) → `ayak_havada` / `ayak_gomuk` (var olan `_denetle` ~3803 bebeğe göre ölçüyor; gerçek zemine göre olsun);
+   - bütün bölümler bir kez taranır (`tests/run_tests.sh` bölüm listesi, `--autotest`, 4 paralel, `--max-fps 20`): bölüm × durum × kişi tablosu `docs/_kanit_ayak34/once.txt`. Bu tablo hangi kökün ne kadar pay aldığını gösterir.
+B. **Düzeltmeler (kökten; denetim gevşetilmez):**
+   - Alt gövde ayrımı: üst gövde katman 2'de (konuşma, jest, eşya, bakış) iken ayakta/yürürken bacaklar modelin kendi yürüyüş/boşta animasyonundan + ayak kilidinden gelir; yalnız oturma, çömelme, binme, iş pozları (bacağı gerçekten kullananlar) bebek bacaklarından.
+   - Duruşta ayaklar dünyaya kilitli; gövde dönünce ya da kişi yavaşça kayınca ayaklar yerinde kalır; açı > ~35° ya da uzaklık > adım payı olunca ayak kalkıp kavisle yeni yere basar (yordamsal adım; sırayla iki ayak), yerinde dönüş adımlı.
+   - Yavaş yürüyüş: 0,35 m/sn altında da yürüme döngüsü kısa adımla (hız eşlemesi adım boyuyla), boşta animasyonu yalnız gerçekten dururken; kalkış/duruş geçişinde ayak kaymaz.
+   - Zemine uyum: kameraya ≤ 20 m görünen kişide ayak başına zemin ışını; iki kemik IK ile ayak zemine, leğen alçak ayağa göre iner (diz kırılır), ayak tabanı eğime (sınırlı açı) döner; merdiven/basamakta topuk havada kalmaz.
+   - Başarım: ışın ve IK yalnız yakın ve görünenlerde; uzaktakilerde bugünkü yol. 10a ve 13'te kare süresi önce|sonra (`tests/perf_run.sh`).
+C. **Kapsam:** bütün GDeri'li kişiler (adlılar, askerler, figüranlar), atlar ve hayvanlar ayrı iş (dokunma, yalnız rapora not).
+
+## Ölçütler
+- `AYAKKAYMA` taraması sonra: yürü/dur/dön/konuş/taşı durumlarında ADAY 0 (ya da her kalan satır raporda kökü ve neden kaldığıyla; sayı önce|sonra tablosu). Sonra ADAY → KESIN'e çevrilir (testi düşürür).
+- `ayak_havada`/`ayak_gomuk` (gerçek zemine göre) 0.
+- **Görsel kapı (en önemli):** oyun içi VİDEOLAR (Godot `--write-movie`, 30 fps; ffmpeg ile mp4; `docs/_kanit_ayak34/video/`) ve her videodan ardışık 12 karelik şeritler (`kare/serit_*.jpg`; ayağa yakın kamera + oyun kamerası; temas anında ayağın altına küçük işaret çizen tanı kipi ayrıca): yürüyüşe kalkış ve duruş, yerinde dönüş, yavaş yaklaşma, konuşarak yürüme, eşya taşıyarak yürüme, eğim, merdiven/basamak, engebeli toprak; önce (taban) | sonra yan yana. En az 8 durum × 3 kişi (Nihat2, Fatih, bir asker) + 8y/13/26 sokak figüranları.
+- **Bağımsız inceleme:** Agent aracıyla (general-purpose, YALNIZ Read ile şerit okur, dosya düzenlemez; aynı anda en çok 2) iki ayrı inceleyici her şeridi 1–10 puanlar: (a) ayak basarken kayıyor mu, (b) ayak zemine basıyor mu (havada/gömük), (c) adım/dönüş doğal mı. Her şerit iki inceleyiciden de ≥ 8 alana dek düzelt → yeniden çek → TAZE iki inceleyici. İnceleyiciye beklenen sonucu söyleme, yalnız ölçütü ver.
+- Testler: parse PASS; hedefli bölümler ×2 (1, 3, 8y, 9, 10a, 12, 12b, 13, 17, 20, 23, 24, 26, 31o, 43o) AUTOTEST PASS, VISAUDIT 0, KAVRAMAAUDIT 0; GDERI=0 ile 1, 13, 26 ×1; sonra tam paket (`tests/run_tests.sh`, 4 parça) fail 0, denetim 0, menüye dönüş 2/2.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA duran yok; TEK GÖRSEL DİL. Sahne, replik, denge, bölüm akışı değişmez.
+- **Yasaklar:** oturum, zamanlayıcı, bildirim araçları; Agent yalnız yukarıdaki görsel inceleme için; Tripo ya da başka model üretim isteği; ses üretimi; PR; `pkill`/`killall` (yalnız `kill <pid>`); `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma, ölçüt gevşetme.
+- **Dokunulabilir:** `scripts/npc/g_deri.gd` (ayak kilidi, `_hip_sabitle`, `_animasyon`, bacak IK'sı, katman ayrımı, `_denetle` ayak bölümü), `scripts/npc/rig.gd` (hız, adım, kadans), `scripts/npc/ayak.gd`, `ayak_denet.gd`, `unclip.gd` (yalnız zemin sorgusu), `scripts/npc/person.gd` (yalnız hareket/dönüş bildirimi), `scripts/ui/hud.gd` (YALNIZ denetim satırı sayımı), `tests/_ayak34/*` (yeni), `tests/run_tests.sh` (yalnız yeni test eklemek), `docs/_kanit_ayak34/`. Başka işler aynı anda `g_deri.gd`/`rig.gd`/`kavrama.gd`'nin kol, el, jest, okuma, dizgin bölgelerinde ve yüzde çalışıyor: o bölgelere dokunma, büyük yeniden düzenleme yapma (birleştirme çakışması).
+- İzlenmeyen `.import`/`.uid` dosyalarını kaydetme.
+- Uzun koşuları arka planda başlat; çalışma ağacında koşu sürerken düzenleme yapma.
+
+## Fazlar (`docs/_kanit_ayak34/durum.md`'de `## Faz X: TAMAM`, her fazda kaydet ve gönder)
+- 0: kök doğrulama, `AYAKKAYMA` denetimi + bütün bölümler taraması (önce tablosu), taban videoları/şeritleri, iki inceleyicinin taban puanları.
+- A: alt gövde ayrımı + duruşta kilit + yordamsal adım + yerinde dönüş.
+- B: yavaş yürüyüş, kalkış/duruş, hız eşlemesi.
+- C: zemine uyum (ışın + IK + leğen + ayak açısı), başarım ölçüsü.
+- D: tarama sonra (tablo), videolar, şeritler, bağımsız inceleme ≥ 8, testler, rapor (`docs/_kanit_ayak34/rapor.md`: önce|sonra tablosu, puanlar, hâlâ kötü olanlar). Bitince durum.md İLK satırı `# G34 durum: BİTTİ`.
+
+## Süre
+2–3 gün (bu hafta). Her fazın sonunda kaydet ve gönder (kap düşebilir).
