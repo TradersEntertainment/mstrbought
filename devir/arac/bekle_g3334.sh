@@ -9,8 +9,10 @@ while [ $(( $(date +%s) - bas )) -lt "$SURE" ]; do
   simdi=""
   for d in agiz33:_kanit_agiz33 ayak34:_kanit_ayak34; do
     dal=${d%%:*}; dz=${d##*:}
-    git -C $D fetch -q origin "wip/$dal" 2>/dev/null || continue
-    s=$(git -C $D show FETCH_HEAD:docs/$dz/durum.md 2>/dev/null | grep -E '^## Faz .*TAMAM|BİTTİ' | tr '\n' ';')
+    s=""
+    if git -C $D fetch -q origin "wip/$dal" 2>/dev/null; then
+      s=$(git -C $D show FETCH_HEAD:docs/$dz/durum.md 2>/dev/null | grep -E '^## Faz .*TAMAM|BİTTİ' | tr '\n' ';')
+    fi
     simdi="$simdi[$dal]$s"
   done
   if [ $ilk = 1 ]; then onceki="$simdi"; ilk=0; echo "BASLANGIC $simdi"; fi
