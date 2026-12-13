@@ -12,6 +12,12 @@
 >   4 alan kök + çürütücü + sentez) → düzeltme → şeritlerle iki bağımsız ajan ≥ 7.
 > - Bekçi: `/root/is/arac/bekle_g3334.sh` (dalların durum.md'sinde yeni faz). Ders (18): hareket kusurları tek karede görünmez;
 >   görsel kapı artık ARDIŞIK KARE ŞERİDİ ve video ile.
+> - **20:55 ara bulgu (el-kol, `/root/is/w18/{a,b}/ara_bulgu.md`) — G34 ile BİRLEŞTİRMEDE ÇAKIŞIR:** 158 modelin 79'unda yürüme/koşu
+>   eşiği (0,86·sc) < 1,6 m/sn → `Stage.approach` hızıyla yürüyen her ikinci kişi `run` oynatıyor, hız alt tavanı 0,5'te: ağır
+>   çekim koşu (aynı zamanda ayak kayması kökü). Fatih'in klibinde kök hareketi var → `_olc_anim` v_walk 0,07 ölçüyor. b'nin
+>   denemesi: KOSU_ESIK 2,1 + histerezis, yürürken konuşan katman 1'de, döngü dikişi onarımı. a: `_kol_sark` kolu 10,3°'ye
+>   çiviliyor, dirsek gövdeye giriyor; boşta klip geçişinde 0,2 sn'de el 0,7–1,3 m/sn sıçrıyor; parmak izi yok (pençe el).
+>   G34 `_animasyon`/`_olc_anim`'a dokunduysa birleştirmede elle uzlaştırılır (ayak denetimiyle önce/sonra).
 
 > **DURUM 12 Aralık 10:00 UTC — kök incelemesi (wf_d9d2c1b8-417) bitti, düzeltmeler sürüyor; `wip/aa27fix` (gönderildi):**
 > - 9f7ea93f konuşma eli: `kavrama.gd` dinlenme ön-kıvrımı `cik0` (Fatih'in serçesi bağ pozunda +25° kıvrıktı, RAHAT
