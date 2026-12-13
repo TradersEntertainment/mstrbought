@@ -1,5 +1,18 @@
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
+> **DURUM 13 Aralık 18:10 UTC — sahibinin ağır eleştirisi: "tüm karakterlerde el kol hareketleri ve yere basma fiziği bozuk,
+> kayıyorlar, ağızları rezalet, ağız açıp kapama çok kötü — bu hafta düzelt".** Üç iş kolu:
+> - **G33 ağız** (bulut, session_01RAjzxLX2uvnR8s2wFcSRgK → `wip/agiz33`, yazı `devir/gorev/prompt_G33_agiz.txt`): kök: ünlüler
+>   satır süresine EŞİT yayılıyor, sesle hizasız; şiddet × sahte ritim → çırpma; ağız içi kara leke. Hedef: her ses dosyası için
+>   çevrimdışı hizalanmış vizem çizelgesi (hece çekirdeği ↔ ünlü dizisi), gerçek oynatma konumundan sürüm, m/b/p kapanışı, ağız içi.
+> - **G34 ayak** (bulut, session_01RAjzxK9b3qbTzxWwLVcRHH → `wip/ayak34`, yazı `prompt_G34_ayak.txt`): kök: `_ayak_kilit` yalnız
+>   katman 1 ve yürürken; katman 2'de bacak bebekten; 0,35 m/sn altı ve yerinde dönüş kayıyor; zemine uyum yok. Hedef: AYAKKAYMA
+>   denetimi, alt gövde ayrımı, yordamsal adım, zemin IK.
+> - **El-kol** (yerel): w17 düzeltme Workflow'u (wf_b67aa026-86b) bitince `/root/is/w18/el-kol-kok.js` (hareket şeridi aracı +
+>   4 alan kök + çürütücü + sentez) → düzeltme → şeritlerle iki bağımsız ajan ≥ 7.
+> - Bekçi: `/root/is/arac/bekle_g3334.sh` (dalların durum.md'sinde yeni faz). Ders (18): hareket kusurları tek karede görünmez;
+>   görsel kapı artık ARDIŞIK KARE ŞERİDİ ve video ile.
+
 > **DURUM 12 Aralık 10:00 UTC — kök incelemesi (wf_d9d2c1b8-417) bitti, düzeltmeler sürüyor; `wip/aa27fix` (gönderildi):**
 > - 9f7ea93f konuşma eli: `kavrama.gd` dinlenme ön-kıvrımı `cik0` (Fatih'in serçesi bağ pozunda +25° kıvrıktı, RAHAT
 >   üstüne biniyordu → pençe), RAHAT düz merdiven, rahat başparmak yanı; `rig.gd` JEST_MODEL el bele/göğüs altına, ağırlıklı
