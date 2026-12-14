@@ -12,6 +12,12 @@
 >   4 alan kök + çürütücü + sentez) → düzeltme → şeritlerle iki bağımsız ajan ≥ 7.
 > - Bekçi: `/root/is/arac/bekle_g3334.sh` (dalların durum.md'sinde yeni faz). Ders (18): hareket kusurları tek karede görünmez;
 >   görsel kapı artık ARDIŞIK KARE ŞERİDİ ve video ile.
+> - **SAHİBİNİN YENİ İSTEĞİ (14 Aralık 00:20 UTC), bütün iş bitince:** "sitemizdeki githubdaki vs her yerdeki eski görselli
+>   fragmanları kaldır ve yenilerini çek ve fragman çekerken tespit ettiğin hataları da düzelt". Sıra: el-kol/ayak/ağız +
+>   0.99.144'ten SONRA. Envanter: site deposu (video/fragman*.mp4, sayfalardaki bağlantılar), oyun deposu (tools/trailer:
+>   montage.gd, trailer.gd, gameplay.gd, cut.py/story_cut.py/gameplay_cut.py; docs/_ajan/fragman/kaydet.sh), README, sürüm
+>   notları, release ekleri. Yeni çekim → iki bağımsız ajan ≥7 → çekimde görülen her hata kökten düzeltilir ve yeniden çekilir →
+>   yeniler yerleşince eskiler kaldırılır (yeni hazır olmadan kaldırma).
 > - **14 Aralık 00:10 UTC — el-kol kökü BİTTİ** (wf_d6d29266-0d9; tam sonuç `/root/is/w18/sonuc.json`, plan 19 adım
 >   `devir/w18/sentez_plan.md`, şerit aracı `devir/w18/dizi_KULLANIM.md`). Düzeltme Workflow'u wf_d52ad581-0dc (betik
 >   `devir/w19/el-kol-duzelt.js`): 6 alan (k2 konuşma jesti, k1 katman geçişi + kıpırdanma, e el + sarkık kol, m emote + eşya
