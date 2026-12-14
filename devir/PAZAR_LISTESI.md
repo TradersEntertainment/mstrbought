@@ -12,6 +12,11 @@
 >   4 alan kök + çürütücü + sentez) → düzeltme → şeritlerle iki bağımsız ajan ≥ 7.
 > - Bekçi: `/root/is/arac/bekle_g3334.sh` (dalların durum.md'sinde yeni faz). Ders (18): hareket kusurları tek karede görünmez;
 >   görsel kapı artık ARDIŞIK KARE ŞERİDİ ve video ile.
+> - **14 Aralık 00:10 UTC — el-kol kökü BİTTİ** (wf_d6d29266-0d9; tam sonuç `/root/is/w18/sonuc.json`, plan 19 adım
+>   `devir/w18/sentez_plan.md`, şerit aracı `devir/w18/dizi_KULLANIM.md`). Düzeltme Workflow'u wf_d52ad581-0dc (betik
+>   `devir/w19/el-kol-duzelt.js`): 6 alan (k2 konuşma jesti, k1 katman geçişi + kıpırdanma, e el + sarkık kol, m emote + eşya
+>   devri, y yürüyüş/boşta klipleri, t Theodoros yen), her biri `/root/is/w19/<alan>/` deneme projesinde (`proj_kur.sh`), bağımsız
+>   çürütücü + en çok 2 onarım. Plan adım 3 (kalça/model y lerp'i) G34 birleşmesinden sonra bende.
 > - **20:55 ara bulgu (el-kol, `/root/is/w18/{a,b}/ara_bulgu.md`) — G34 ile BİRLEŞTİRMEDE ÇAKIŞIR:** 158 modelin 79'unda yürüme/koşu
 >   eşiği (0,86·sc) < 1,6 m/sn → `Stage.approach` hızıyla yürüyen her ikinci kişi `run` oynatıyor, hız alt tavanı 0,5'te: ağır
 >   çekim koşu (aynı zamanda ayak kayması kökü). Fatih'in klibinde kök hareketi var → `_olc_anim` v_walk 0,07 ölçüyor. b'nin
