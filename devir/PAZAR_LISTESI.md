@@ -962,6 +962,13 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
   formülü DEĞİŞMEZ"). k1: konuşarak duruşta ayak kayması kötüleşiyor (21→37 cm), Fatih konuşarak yürürken bozuk Tripo walk.
   m: kilit ≤1,3× 5/9 emote'ta tutmuyor, carry/drop_carry yapılmadı, gizli kişide `await emote()` asılı. Workflow onar2'de.
   Birleştirmede y'nin yürüyüş/hız parçaları G34b'ye göre elle seçilecek (G34b ayağın sahibi).
+- 15 Ara 18:20 G33b BİTTİ (`wip/agiz33b` edfabb7fe): açıklık/m-b-p/turuncu dudak ölçüde iyi, ama görsel kapı GEÇMEDİ
+  (sonra 3–7). Şeritlere baktım: Tolga kama yarık, Giustiniani sakalda ters üçgen delik, Fatih köşede sivri diş
+  üçgenleri, Nihat yamuk delik; kök G31 aracının kalınlıksız kesiği (dudak rulosu yok, düz diş bandı, 2 köşe kemiği).
+  **G33c açıldı** session_01RAjzxJyP8BoUvdJtu19Keb → `wip/agiz33c` (taban agiz33b): dudak rulosu, yumuşak köşe, diş yayı,
+  dudak ortası kemikleri; iki yaklaşım (şablon ağız / yerel yeniden ağ) 5 zor modelde kör karşılaştırma, sonra 156 model.
+  Yazı `devir/gorev/prompt_G33c_agiz.txt`. Bekçi `devir/arac/bekle_g33c34b.sh`. G33b ile G34b çakışmasız birleşiyor;
+  kaftan yaması (`devir/w19/yama_astar_komsu.diff`) ikisinin üstüne temiz uygulanıyor.
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
