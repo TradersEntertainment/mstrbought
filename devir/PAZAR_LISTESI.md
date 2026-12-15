@@ -980,6 +980,11 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
   (`devir/gorev/prompt_G33c2_agiz.txt`): üçgen eki sınırı ≤ 600'e kadar serbest (YUZPERF + sahne üçgeni ölçüsüyle), Faz A2
   yeniden tartım (kesik ≥ 16–20 parça eğri, kalın rulo, büzülen O/U, OYUN İÇİ şerit), sonra B, C. Eski G33c oturumu
   session_01RAjzxJyP8BoUvdJtu19Keb boşta (durduruldu).
+- 15 Ara 20:05 G33c-2 Faz A2 TAMAM (455ea54be): MELEZ seçildi (şablon: 17 sütun, 3 sıra bombeli dudak, diş yayı 11×3;
+  tutmazsa yerel). Önizlemede (`kare/faz_a2/sablon_son.jpg`) Hikmet/Giustiniani/Nihat'ta gerçek dudak kalınlığı ve yuvarlak
+  O/U var (büyük ilerleme); Fatih'te sol köşe altında ince açık şerit/kanat hâlâ görünüyor (Faz C'de bak). Şablon ek üçgeni
+  230–480. **YUZTEST 160 → 600 değişikliğini G33c-2'nin izin denetimi reddetti; birleştirmede BEN yapacağım**
+  (`tests/_yuz31/yuz_denetim.gd` satır 8 ve ~235; YUZPERF + RINFO sahne üçgeni 10a/26 önce|sonra ile).
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
