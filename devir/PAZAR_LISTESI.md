@@ -969,6 +969,11 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
   dudak ortası kemikleri; iki yaklaşım (şablon ağız / yerel yeniden ağ) 5 zor modelde kör karşılaştırma, sonra 156 model.
   Yazı `devir/gorev/prompt_G33c_agiz.txt`. Bekçi `devir/arac/bekle_g33c34b.sh`. G33b ile G34b çakışmasız birleşiyor;
   kaftan yaması (`devir/w19/yama_astar_komsu.diff`) ikisinin üstüne temiz uygulanıyor.
+- 15 Ara 19:05 G33c Faz 0 TAMAM (ef686c88d): yüzsüz kaynak 156 modelde yuzsuz.py ile geri kuruluyor (iki hata düzeltildi),
+  G31 normal hatası bulundu (alt dudak kopyası normali geriye: turuncu iç yüzün bir kökü), köşe/kesik ölçü araçları.
+  RİSK: YUZTEST (`tests/_yuz31/yuz_denetim.gd`, G33c'ye dokunulmaz) üçgen eki ≤ 160; G33c göz kapağı geometrisini
+  (oyunda görünmüyor, KIRPMA=false) bütçe için çıkarıyor. Dudak rulosu + diş yayı + dil bütçeye sığmazsa kalite
+  bütçe yüzünden düşmesin: teslimde bak; gerekirse sınır YUZPERF ölçüsüyle yükseltilir (tasarım sınırı, kalite kapısı değil).
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
