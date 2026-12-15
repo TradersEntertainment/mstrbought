@@ -1,0 +1,46 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/ayak34c`) göndermek önceden onaylıdır.**
+
+# G34c (Opus): Yere basma 3. tur — kalabalık başarımı, merdivende ayak basamakta, dönüşte bacak çaprazı yok, Fatih yokuş/merdiven duruşu, KESIN
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/ayak34c-taban` = `b6ce1fda578cf829884edb3f6679fb4dd96a0abf`** (= G34b'nin son hâli `wip/ayak34b` db9a1bd59 + Fatih kaftanının "turuncu testere dişi" düzeltmesi: `g_deri.gd` `_astar_komsu`, komşu kumaş kapısı). Dal: `wip/ayak34c` (tabandan aç). Godot 4.4.1 (linux, `https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip`) indir; `--headless --import` uzun sürer (arka planda başlat; bellek yetmezse G34/G34b'nin yaptığı gibi sesleri geçici `.gdignore` ile dışarıda bırak, sonra sil, KAYDETME). Ekranlı kareler için `xvfb-run -a -s "-screen 0 1600x900x24"` + `--rendering-driver opengl3`. ffmpeg yoksa `apt-get install -y ffmpeg`. **Disk sınırlı:** depoyu ikinci kez tam klonlama/`git worktree` ile çıkarma; taban karşılaştırması için yalnız değişen betikleri ayrı bir proje kopyasına al (assets'i bağlantıyla), eski kare/video ara dosyalarını sil.
+
+## Neden (sahibinin sözü)
+"genel olarak tüm karakterlerde … yere basma fiziği bozuk, karakterler yere basmıyor kayıyor".
+
+## G34b'nin bıraktığı yer (ÖNCE OKU: `docs/_kanit_ayak34b/rapor.md`, `durum.md`, `yontem.md`, `ozet_once_sonra.md`, `puan_tur1.md`, `kare/`, `video/`, `basarim/`)
+Ölçüde ilerleme var (AYAKKAYMA KESIN sayılacak satır 118 → 15; düşük kare hızında deney sahnesi 0), ama **görsel kapı tutmadı ve kör inceleyiciler taban ile sonu neredeyse aynı puanladı**. Benim şeritlere bakışım (TAM BOY aç, kendin de bak):
+- `kare/serit_sonra_merdiven_nihat.jpg`: basan ayağın burnu basamağın ön kenarından havaya taşıyor (#59, #62), #80'de bacaklar çaprazlanıyor; inceleyiciler 4,8/5,3/5,5.
+- `kare/serit_sonra_donus_nihat.jpg`: #43–#49 sol bacak sağın arkasından çaprazlanıyor, dizler içe.
+- Fatih yokuş/merdivende "geniş, diz kırık, emekler gibi" (c 3–6). Kaftanın turuncu üçgenleri bu tabanda düzeldi (kaftan astarı; şeritlerde doğrula, artık kumaş ağırlığı işi DEĞİL).
+- **Başarım gerilemesi:** 26'da GAyak + IK 4,8 → 9,3 ms/kare (40 kişi), betik 72,8 → 90,6 ms (+%25). Bu haliyle birleştirilemez.
+
+## Hedef
+1. **Başarım (önce bu):** 26'da GAyak + IK ≤ taban35 düzeyi + %10 (≈ ≤ 5,3 ms/kare), betik süresi taban35'e göre ≤ +%5; 10a/13 gürültü düzeyinde. Yol (öneri, ölçerek seç): görünen ağ sorgusunu yalnız "ağ gerek" bayrağı olan kişiye (çarpışmasız ağ üstünde duran), merdiven/eğim kesitini yalnız zemin kenarı adayında, seyrek ve uzak kişilerde (kameradan > 15 m ya da seyrek güncellenen) ucuz kip (tek ışın, kesit yok), ışın sonuçlarını kare içi önbellek. Görsel davranış yakında değişmez.
+2. **Merdiven:** basan ayağın tabanı basamağın ÜSTÜNDE: basamak ayaktan kısaysa bilek ve topuk basamağın içine, burun taşması ≤ 2 cm (gerekirse ayak hafif çapraz/dışa açık basar, gerçek insanlar gibi); salınan ayağın burnu basamak kenarını aşarak yükselir (sürtmez, içinden geçmez); iki bacak hiçbir karede çaprazlanmaz; çıkış ve iniş; Nihat2, Fatih, asker.
+3. **Dönüş:** yerinde ve yürürken dönüşte bacaklar ÇAPRAZLANMAZ (ayakların sol/sağ sırası korunur, aralarındaki yanal uzaklık ≥ 10 cm), dönüş yönündeki ayak önce dışa açılır, öbürü getirilir; diz ayağın yönünde (içe değil).
+4. **Fatih yokuş/merdiven duruşu:** "geniş, diz kırık, emekler gibi" görüntünün kökünü ölç (kök/leğen indirimi, IK'nın dizi kırması, adım genişliği); yokuşta ve merdivende kalça inişi ve diz açısı Nihat2 ile aynı aralıkta; düz zeminde değişmez.
+5. **Temas işareti aracı:** işaret taban ortasında (bilek izdüşümü değil) ve yalnız basılı ayakta (araç düzeltmesi; taban ve son çekimde aynı araç).
+6. **Kalan AYAKKAYMA + KESIN:** G34b'nin KESIN denemesinde hedefli ×2'de çıkan 10 satır (17, 26, 43o) ve kalan 15 satır: kökleriyle düzelt (kişinin KÖKÜNÜ yerleştiren sahne kodu kapsam dışıysa satırı kanıtlı olarak `ayak_kok_*` sınıfına koymak serbest, gizlemek yasak) → `AyakDenet.KAYMA_KESIN = true` ile hedefli ×2 ve tam paket temiz.
+7. **Hıza göre kayma ölçüsü:** 5 modelde (Nihat2, Fatih, asker, theodoros, biz_kadin2) hareket hızı 0,5–4,5 m/sn (0,25 adım) kararlı yürüyüşte temas başına kayma (> 5 cm oranı, en büyük): tablo. Bu işte `_animasyon`'un yürü/koş eşiği ve `speed_scale` formülü SENİN DIŞINDA (başka bir iş orada); tabloyu ve kötü hız bantlarını rapora yaz, o kodu değiştirme.
+
+## Ölçütler
+- Başarım tablosu 10a/13/26 (taban35 | G34b | sonra), `tests/_ayak34/basarim.sh`, makine boşken, ilk ölçüm atılır.
+- AYAKKAYMA bütün bölümler taraması (62 koşu, `tests/_ayak34/tara.sh`) G34b | sonra; KESIN açık iken hedefli ×2 (1, 3, 8y, 9, 10a, 12, 12b, 13, 17, 20, 23, 24, 26, 31o, 43o) AUTOTEST PASS, VISAUDIT 0, KAVRAMAAUDIT 0, AYAKKAYMA KESIN 0; GDERI=0 ×1 (1, 13, 26); tam paket (`tests/run_tests.sh`, parçalı) fail 0, denetim 0, menüye dönüş 2/2; parse PASS; check_keys `sorun: 0`.
+- Merdiven ölçüsü (yeni, deney sahnesi): basılı ayakta burun taşması (cm), taban alanının basamak üstünde kalan oranı (≥ %85), salınımda ayağın basamağa girmesi 0, bacak çaprazı (ayak sırası terslenen kare) 0. Dönüş ölçüsü: bacak çaprazı 0, diz–ayak yön farkı ≤ 25°.
+- **Görsel kapı (en önemli):** G34b'nin 8 durum × 3 kişi şeritleri ve videoları (ayağa yakın + oyun kamerası, düzeltilmiş temas işareti) **+ OYUN İÇİ şeritler**: 13 şehir figüranları, 10a ordugâhta yürüyen Nihat ve asker, 8y, 26 kalabalık, ve **oyunda gerçek bir merdiven** (bölümlerde kişilerin merdiven/basamak çıktığı bir yer bul: sur merdiveni, Ayasofya basamakları vb.; yoksa raporda yaz). Taban = G34b sonu (`wip/ayak34b`) | sonra. **İki bağımsız kör inceleyici** (Agent, general-purpose, YALNIZ Read; aynı anda en çok 2; beklenen sonucu söyleme, önce/sonra etiketini gizle, nötr adla karışık): (a) kayma, (b) basma (havada/gömük/taşma), (c) adım/dönüş doğallığı. Her şerit iki inceleyiciden de **≥ 8 hedef, ≥ 7 KESİN alt sınır**; merdiven, dönüş, eğim ve Fatih şeritlerinde ayrıca sonra − taban ≥ +1,5 (fark görünmüyorsa iyileşme görünmüyor demektir). Altındaysa kök → düzelt → yeniden çek → TAZE iki inceleyici. Puanı yükseltmek için kamerayı uzaklaştırmak/kırpımı küçültmek YASAK.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA duran yok; TEK GÖRSEL DİL. Sahne, replik, denge, bölüm akışı değişmez.
+- **Yasaklar:** oturum, zamanlayıcı, bildirim araçları; Agent yalnız yukarıdaki görsel inceleme için; Tripo ya da başka model üretim isteği; ses üretimi; PR; `pkill`/`killall` (yalnız `kill <pid>`; desenle öldürme yok); `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma, ölçüt gevşetme.
+- **Dokunulabilir:** `scripts/npc/g_ayak.gd`, `ayak_denet.gd`, `unclip.gd` (yalnız zemin sorgusu), `klip_duzelt.gd`, YENİ dosyalar `scripts/npc/*`, `scripts/npc/g_deri.gd` (YALNIZ G34/G34b'nin eklediği ayak/bacak/alt gövde satırları ve bunlara bağlanan tek satırlık çağrılar), `tests/_ayak34/*`, `tests/_ayak34b/*`, `tests/_ayak34c/*` (yeni), `tests/check_keys.py`, `tests/run_tests.sh` (yalnız yeni test eklemek), `docs/_kanit_ayak34c/`. **Çakışma uyarısı:** başka işler aynı anda `g_deri.gd` ve `rig.gd`'de kol/el/jest/katman geçişi/emote, `_animasyon` (yürü/koş eşiği, `speed_scale`, klip döngü dikişi `_dongu_duzelt`, boşta klip geçişleri), yüz/ağız üstünde çalışıyor: `_animasyon`, `_k1_mi`, `_son_ic`'in kol kısmı, `_kol_sark`, etek/astar kodu, yüz kodu, `rig.gd`'nin tamamı SENİN DIŞINDA.
+- İzlenmeyen `.import`/`.uid` dosyalarını kaydetme.
+- Uzun koşuları arka planda başlat; çalışma ağacında koşu sürerken düzenleme yapma.
+
+## Fazlar (`docs/_kanit_ayak34c/durum.md`'de `## Faz X: TAMAM`, her fazda kaydet ve gönder)
+- 0: G34b kanıtlarını oku; bu tabanda başarım (taban35 ve G34b) ve merdiven/dönüş ölçüleri; temas işareti aracı; taban şeritleri (G34b sonu, düzeltilmiş araçla).
+- A: başarım, merdiven, dönüş.
+- B: Fatih yokuş/merdiven duruşu, kalan AYAKKAYMA ve KESIN, hıza göre kayma tablosu.
+- C: tarama sonra, oyun içi + deney şeritleri ve videolar, bağımsız inceleme (≥ 8 hedef, ≥ 7 kesin, hedef şeritlerde ≥ +1,5), testler, başarım, rapor (`docs/_kanit_ayak34c/rapor.md`). Bitince durum.md İLK satırı `# G34c durum: BİTTİ`.
+
+## Süre
+1–2 gün. Her fazın sonunda kaydet ve gönder (kap düşebilir).

@@ -985,6 +985,17 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
   O/U var (büyük ilerleme); Fatih'te sol köşe altında ince açık şerit/kanat hâlâ görünüyor (Faz C'de bak). Şablon ek üçgeni
   230–480. **YUZTEST 160 → 600 değişikliğini G33c-2'nin izin denetimi reddetti; birleştirmede BEN yapacağım**
   (`tests/_yuz31/yuz_denetim.gd` satır 8 ve ~235; YUZPERF + RINFO sahne üçgeni 10a/26 önce|sonra ile).
+- 15 Ara 21:00 G34b BİTTİ (`wip/ayak34b` db9a1bd59): AYAKKAYMA KESIN sayılacak 118 → 15, düşük kare hızında 0; ama görsel
+  kapı TUTMADI (kör inceleyiciler taban ≈ son; merdiven 4,8–5,5, eğim 5,8–6,7, Fatih c 3–6) ve **26'da başarım +%25**
+  (GAyak 4,8 → 9,3 ms). Şeritlerde: merdivende burun basamaktan taşıyor, dönüşte bacaklar çaprazlanıyor.
+  Kaftan düzeltmesi kayıt b6ce1fda5 = ayak34b + `_astar_komsu` → `wip/ayak34c-taban` (geçici index + commit-tree ile; ağaç yok).
+  **G34c açıldı** session_01RAjzxLyuw6QPup9a1ERZPH → `wip/ayak34c` (`devir/gorev/prompt_G34c_ayak.txt`): başarım önce
+  (26 ≤ taban35 +%10), merdiven tabanı basamakta, dönüşte çapraz yok, Fatih yokuş duruşu, KESIN, hıza göre kayma tablosu,
+  oyun içi şeritler, hedef şeritlerde sonra − taban ≥ +1,5. Bekçi `devir/arac/bekle_g33c34c.sh`.
+- DERS (15 Ara 20:55): bu depoda `git worktree add` tam çekim yapıyor ve disk hakkını bitirdi (yerel çalışan Workflow'u
+  tehlikeye attı). Dal üstüne kayıt için ağaçsız yol: geçici GIT_INDEX_FILE + `git hash-object -w` + `update-index
+  --cacheinfo` + `write-tree` + `commit-tree`. Disk açmak için w16, w17, k1–k23, ok20–ok25, inceleme5–14 silindi
+  (`/root/is/w19/w16_sonuc.json` korundu).
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
