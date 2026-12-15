@@ -944,6 +944,9 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
 - Oturumlar: G33b session_01RAjzxMWzxF3FCdbqyBXpwh, G34b session_01RAjzxJyR7kYLyybtyCV2fp.
 - Bekçi `/root/is/arac/bekle_g3334b.sh` (kopya `devir/arac/`).
 - El-kol Workflow wei3qnopb (wf_d52ad581-0dc sürdürmesi) sürüyor; `proj_kur.sh` tabanı ff6dec27c'ye sabitlendi (W19_TABAN).
+- Birleştirme denemesi (15 Ara 09:10, yamalar o anki hâliyle): `devir/w19/alan_commit.sh` (kopya `/root/is/w19/birles/`) her alanı
+  ff6dec27c üstünde ayrı kayda çevirir (hud.gd şerit kancası dışarıda). taban35'e karşı: e ve k2 temiz; y 6, k1 4, m 5, t 1 çakışma
+  (hepsi g_deri.gd, G34 bölgeleri); alanlar arası yalnız m+y (5). Gerçek birleştirme yamalar son hâline gelince yeniden.
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
