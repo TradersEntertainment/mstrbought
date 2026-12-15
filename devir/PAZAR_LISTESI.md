@@ -957,6 +957,11 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
 - Birleştirme denemesi (15 Ara 09:10, yamalar o anki hâliyle): `devir/w19/alan_commit.sh` (kopya `/root/is/w19/birles/`) her alanı
   ff6dec27c üstünde ayrı kayda çevirir (hud.gd şerit kancası dışarıda). taban35'e karşı: e ve k2 temiz; y 6, k1 4, m 5, t 1 çakışma
   (hepsi g_deri.gd, G34 bölgeleri); alanlar arası yalnız m+y (5). Gerçek birleştirme yamalar son hâline gelince yeniden.
+- 15 Ara 18:00 el-kol ikinci sınama: m, k1, y GEÇMEDİ (k2 de 16:00'da). y'de ENGEL: adım 9 `_dongu_duzelt` run_tests SHARD 2
+  ayak_kayma testini ~%30 kırmızı yapıyor; y ayrıca G34b ile 7 çakışma (KOSU_ESIK, speed_scale — G34 kuralı "speed_scale
+  formülü DEĞİŞMEZ"). k1: konuşarak duruşta ayak kayması kötüleşiyor (21→37 cm), Fatih konuşarak yürürken bozuk Tripo walk.
+  m: kilit ≤1,3× 5/9 emote'ta tutmuyor, carry/drop_carry yapılmadı, gizli kişide `await emote()` asılı. Workflow onar2'de.
+  Birleştirmede y'nin yürüyüş/hız parçaları G34b'ye göre elle seçilecek (G34b ayağın sahibi).
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
