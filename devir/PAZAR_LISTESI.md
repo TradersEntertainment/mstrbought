@@ -944,6 +944,10 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
 - Oturumlar: G33b session_01RAjzxMWzxF3FCdbqyBXpwh, G34b session_01RAjzxJyR7kYLyybtyCV2fp.
 - Bekçi `/root/is/arac/bekle_g3334b.sh` (kopya `devir/arac/`).
 - El-kol Workflow wei3qnopb (wf_d52ad581-0dc sürdürmesi) sürüyor; `proj_kur.sh` tabanı ff6dec27c'ye sabitlendi (W19_TABAN).
+- G34b Faz B bulgusu (15 Ara 12:50): Fatih'in yürüme klibi öbürlerinden eğik DEĞİL (oyunda gövde 0,7°, baş salınımı 5,7 cm);
+  kaftanın yürürken açılıp turuncu astarı göstermesi bacak derisinden. Fatih zaten `ETEK` listesinde (g_deri.gd:794) ama
+  uyluk/baldır eşikleri (0,09→0,17 / 0,075→0,15) geniş kaftana yetmiyor olabilir → BENİM işim (birleştirmeden sonra):
+  model başına ETEK eşiği/ağırlık payı ölç, yürüme şeridinde açılma ve astar görünümü önce/sonra.
 - Birleştirme denemesi (15 Ara 09:10, yamalar o anki hâliyle): `devir/w19/alan_commit.sh` (kopya `/root/is/w19/birles/`) her alanı
   ff6dec27c üstünde ayrı kayda çevirir (hud.gd şerit kancası dışarıda). taban35'e karşı: e ve k2 temiz; y 6, k1 4, m 5, t 1 çakışma
   (hepsi g_deri.gd, G34 bölgeleri); alanlar arası yalnız m+y (5). Gerçek birleştirme yamalar son hâline gelince yeniden.
