@@ -1,0 +1,39 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/ayak34b`) göndermek önceden onaylıdır.**
+
+# G34b (Opus): Yere basma 2. tur — merdiven, eğim, dönüş başı, Fatih'in yürüyüşü, kalan kaymalar
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/taban35` = `9634d267682b7b5d1dbe4de372fd2896958927a2`** (w17 + G34 ayak + G33 ağız birleşik). Dal: `wip/ayak34b` (tabandan aç). Godot 4.4.1 (linux, `https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip`) indir; `--headless --import` uzun sürer (arka planda başlat; bellek yetmezse G34'ün yaptığı gibi sesleri geçici `.gdignore` ile dışarıda bırak, sonra sil). Ekranlı kareler için `xvfb-run -a -s "-screen 0 1600x900x24"` + `--rendering-driver opengl3`. ffmpeg yoksa `apt-get install -y ffmpeg`.
+
+## Neden (sahibinin sözü)
+"genel olarak tüm karakterlerde … yere basma fiziği bozuk, karakterler yere basmıyor kayıyor".
+
+## G34'ün bıraktığı yer (OKU: `docs/_kanit_ayak34/rapor.md`, `durum.md`, `yontem.md`, `tablo_once_sonra.md`, `puan_tur4.md`, `kare/`, `video/`)
+`scripts/npc/g_ayak.gd` (kilit, yordamsal adım, zemin uyumu), `scripts/npc/ayak_denet.gd` (AYAKKAYMA), `g_deri.gd` alt gövde ayrımı (`_bacak_anim_mi`), araçlar `tests/_ayak34/*`. Düz zeminde yürü/konuş/taşı/yavaş/duruş 7–9. Kalanlar (rapor "Hâlâ kötü"):
+1. **Merdiven 5–6:** basan ayak basamak kenarında/üstünde; ayağın model boyu (bilek–burun ~20 cm) burun ışınından (14 cm) uzun olabilir.
+2. **Eğim 5–7:** yokuşta taban açık kalıyor, yokuş aşağı küçük kayma.
+3. **Dönüşün başı 5–6:** ilk dönüş adımında küçük kayma, dizler birbirine yaklaşıyor (kutup animasyondan).
+4. **Fatih yürüyüşü "c" 5–7:** yürüme klibi 15–20° öne eğik (kalça 5–10°, omurga 6–7°), baş adımda ~10 cm iniyor, kaftan açılıp iç astar (turuncu parçalar) görünüyor. G34 kapsam dışı saydı; ARTIK KAPSAMDA: çalışma zamanında klip başına ölçülmüş düzeltme (kalça/omurga eğikliği ofseti, baş inişinin sönümü), kaftan açılması eğiklik düzelince yeniden ölç (kumaş ağırlığı işi gerekiyorsa rapora). Model/animasyon yeniden üretimi YOK (Tripo yasak).
+5. **AYAKKAYMA kalanları:** yürü 37, taşı 25, dön 6, dur 9, konuş 4; havada 61 (çoğu kuşatma bölümlerinde moloz/barikat/basamak/çarpışmasız ağ: 26, 26o, 37o, 31o, 29o, 32o, 33o), gömük 19. Hedef: hepsi 0 ya da her kalan satır için kanıtlı kök (ör. çarpışmasız görünen ağ → zemin sorgusu görünen ağa göre); sonra **ADAY → KESIN** (`AyakDenet.KAYMA_KESIN = true`), tam paket bununla temiz.
+6. **Kalabalık başarımı:** 26'da yakındaki yürüyenlerin GAyak maliyeti ölçülmedi: ölç (kişi sayısı × µs), gerekirse yakın kişi sınırı/öncelik.
+7. **`check_keys` hatası:** `tests/check_keys.py`, `scripts/ui/hud.gd`'deki `DSHOT_GECIKME` ortam değişkeni adını metin anahtarı sanıyor; her tam paket parçasında `fail=1`. Düzeltme `check_keys.py` tarafında (ortam değişkeni adlarını, örn. `OS.get_environment("…")`/`has_environment` bağlamını dışarıda bırak); hud.gd'ye dokunma.
+
+## Ölçütler
+- AYAKKAYMA bütün bölümler taraması (62 koşu, `tests/_ayak34/tara.sh`) önce (bu taban) | sonra tablosu; yürü/dur/dön/konuş/taşı 0, havada/gömük 0 ya da kanıtlı kök; KESIN açık iken hedefli testler ve tam paket temiz.
+- **Görsel kapı:** G34'ün 8 durum × 3 kişi (Nihat2, Fatih, asker) video + şeritleri (ayağa yakın + oyun kamerası, temas işareti) + 8y/13/26 sokak figüranları; önce (bu taban) | sonra. **İki bağımsız kör inceleyici** (Agent, general-purpose, YALNIZ Read; aynı anda en çok 2; beklenen sonucu söyleme): (a) kayma, (b) basma (havada/gömük), (c) adım/dönüş doğallığı. Her şerit iki inceleyiciden de **≥ 8 hedef, ≥ 7 kesin alt sınır**; merdiven, eğim, dönüş başı ve Fatih özellikle; altındaysa düzelt → yeniden çek → TAZE iki inceleyici.
+- Testler: parse PASS; hedefli ×2 (1, 3, 8y, 9, 10a, 12, 12b, 13, 17, 20, 23, 24, 26, 31o, 43o) AUTOTEST PASS, VISAUDIT 0, KAVRAMAAUDIT 0; GDERI=0 ×1 (1, 13, 26); tam paket (`tests/run_tests.sh`, 4 parça) fail 0 (check_keys dahil), denetim 0, menüye dönüş 2/2; başarım 10a/13/26 önce|sonra.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA duran yok; TEK GÖRSEL DİL. Sahne, replik, denge, bölüm akışı değişmez.
+- **Yasaklar:** oturum, zamanlayıcı, bildirim araçları; Agent yalnız yukarıdaki görsel inceleme için; Tripo ya da başka model üretim isteği; ses üretimi; PR; `pkill`/`killall` (yalnız `kill <pid>`); `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma, ölçüt gevşetme.
+- **Dokunulabilir:** `scripts/npc/g_ayak.gd`, `ayak_denet.gd`, `unclip.gd` (yalnız zemin sorgusu), YENİ dosyalar `scripts/npc/*` (ör. Fatih klip düzeltmesi için), `scripts/npc/g_deri.gd` (YALNIZ G34'ün eklediği ayak/bacak/alt gövde satırları ve bunlara bağlanan tek satırlık çağrılar), `tests/_ayak34/*`, `tests/_ayak34b/*` (yeni), `tests/check_keys.py`, `tests/run_tests.sh` (yalnız yeni test eklemek), `docs/_kanit_ayak34b/`. **Çakışma uyarısı:** başka bir iş aynı anda `g_deri.gd` ve `rig.gd`'de kol/el/jest/katman geçişi/emote ile `_animasyon` (yürüme/koşu eşiği, klip döngü dikişi onarımı `_dongu_duzelt`, boşta klip geçişleri) üstünde çalışıyor: `_animasyon`, `_k1_mi`, `_son_ic`'in kol kısmı, `_kol_sark`, `rig.gd`'nin tamamı SENİN DIŞINDA. Fatih'in eğiklik düzeltmesini `g_ayak.gd`'de ya da yeni dosyada yap, g_deri.gd'de tek çağrı satırıyla bağla.
+- İzlenmeyen `.import`/`.uid` dosyalarını kaydetme.
+- Uzun koşuları arka planda başlat; çalışma ağacında koşu sürerken düzenleme yapma.
+
+## Fazlar (`docs/_kanit_ayak34b/durum.md`'de `## Faz X: TAMAM`, her fazda kaydet ve gönder)
+- 0: G34 kanıtlarını oku; bu tabanda önce taraması ve önce şeritleri (merdiven, eğim, dönüş, Fatih özellikle).
+- A: merdiven + eğim + dönüş başı.
+- B: Fatih yürüyüşü (eğiklik, baş inişi, kaftan), kalan AYAKKAYMA satırları (havada/gömük kökleri), check_keys.
+- C: KESIN, tarama sonra, videolar, şeritler, bağımsız inceleme (≥ 8 hedef, ≥ 7 alt sınır), testler, başarım, rapor (`docs/_kanit_ayak34b/rapor.md`). Bitince durum.md İLK satırı `# G34b durum: BİTTİ`.
+
+## Süre
+1–2 gün. Her fazın sonunda kaydet ve gönder (kap düşebilir).

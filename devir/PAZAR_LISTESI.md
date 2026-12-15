@@ -937,6 +937,14 @@ Hazırlandığı an: 17 Kasım. Durum: 0.99.123 yayında (yeni surda 15 bölüm)
 Görev yazıları hazır ve danışman (Fable) incelemesinden geçti: `devir/gorev/prompt_C12_fon.txt`, `devir/gorev/prompt_A14.txt`.
 Taban dal: `wip/ist2-taban19` = a38ad405.
 
+## 15 Aralık 08:20 UTC — G33/G34 incelendi; ikinci turlar açıldı
+- Birleşik taban `wip/taban35` = 9634d267 (ff6dec27c + wip/ayak34 + wip/agiz33; çakışma yok; deneme projesinde parse PASS 398, 10a AUTOTEST PASS).
+- G33 ağız: zamanlama ölçüde iyi, ama görsel kapı 2–6 (ağız yarık gibi; kök benim %60 çene kuralım). G33b → dal `wip/agiz33b`, yazı `devir/gorev/prompt_G33b_agiz.txt`.
+- G34 ayak: düz zeminde 7–9; merdiven/eğim/dönüş başı/Fatih 5–7; KESIN kapalı. G34b → dal `wip/ayak34b`, yazı `devir/gorev/prompt_G34b_ayak.txt`.
+- Oturumlar: G33b session_01RAjzxMWzxF3FCdbqyBXpwh, G34b session_01RAjzxJyR7kYLyybtyCV2fp.
+- Bekçi `/root/is/arac/bekle_g3334b.sh` (kopya `devir/arac/`).
+- El-kol Workflow wei3qnopb (wf_d52ad581-0dc sürdürmesi) sürüyor; `proj_kur.sh` tabanı ff6dec27c'ye sabitlendi (W19_TABAN).
+
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
    geçer (bugün geçici anahtarla eski sette).

@@ -1,0 +1,41 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Dal oluşturmak, her adımda kaydetmek ve yalnız kendi dalına (`wip/agiz33b`) göndermek önceden onaylıdır.**
+
+# G33b (Opus): Konuşan ağız 2. tur — ağız GÖRÜNÜR biçimde açılıp kapansın, dudak şekli okunsun
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). Taban: **`wip/taban35` = `9634d267682b7b5d1dbe4de372fd2896958927a2`** (w17 + G34 ayak + G33 ağız birleşik). Dal: `wip/agiz33b` (tabandan aç). Godot 4.4.1 (linux, `https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip`) indir; `--headless --import` uzun sürer (arka planda başlat, bu sırada kodu oku; bellek yetmezse G33'ün yaptığı gibi sesleri geçici `.gdignore` ile dışarıda bırak, sonra sil). Ekranlı kareler için `xvfb-run -a -s "-screen 0 1600x900x24"` + `--rendering-driver opengl3`. ffmpeg yoksa `apt-get install -y ffmpeg`.
+
+## Neden (sahibinin sözleri)
+"ağızları çok kötü konuşturmuşsun hepsinin rezalet", "hem de ağız açıp kapama çok kötü".
+
+## G33'ün bıraktığı yer (OKU: `docs/_kanit_agiz33/rapor.md`, `durum.md`, `kare/`, `kare/once_sonra/`, `video/`, `test/`)
+Zamanlama ve kapanma ölçüde iyi: HMM hizalama (`tools/agiz/hizala.py`, `hmm.py`; çizelgeler `assets/audio/voice/vizem_tr.res`/`vizem_en.res`), ortanca 22,5 ms, m/b/p %91,8, ses–ağız ilintisi 10/11 çekimde ≥ 0,6. Oynatıcı `scripts/npc/lip_sync.gd` (gerçek ses konumu), poz tablosu `lip_sync.gd POZ`, yüz `scripts/npc/g_deri_yuz.gd`. **Ama görsel kapı geçmedi (iki kör inceleyici 2–6).** Görüntüde ağız neredeyse hiç açılmıyor: `kare/once_sonra/serit_hikmet_yakin.jpg` (önce geniş ama yanlış zamanlı ve kara içli; sonra ince bir yarık), `kare/serit_nihat_yakin.jpg` (bıyığın altında yarık).
+Bunun nedeni G33 görevindeki BENİM yanlış kuralımdı: "çene en çok konuşma açıklığının %60'ı" → etkin tavan tam çenenin ~0,30'u. **Bu kural KALKTI** (ölçüt gevşetme değil, yanlış tasarım kuralının düzeltilmesi; bunu rapora böyle yaz).
+
+## Hedef
+1. **Açıklık:** ünlüye göre gerçek insan ağzı kadar açılsın. Ölçü yakın karede (yüz ≈ 400 px boy, `tests/_agiz33/cek.gd` yakın kipi): dudaklar arası dikey açıklık / yüz boyu (alın–çene): A 0,06–0,09; E/I 0,03–0,05; O/U 0,04–0,06; ORTA ünsüz 0,015–0,03; m/b/p ve sessizlik 0 (dudak birleşik). Oyun kamerasında (1,6 m) da açılıp kapanma görülür olmalı. Çene tavanını (`AGIZ_SINIR`, `AGIZ_EN`, çene eğrisi, Tolga/Giustiniani 0,5 istisnaları) bu ölçüye göre model başına ayarla; YUZTASMA artmasın (artıyorsa köşe/çene geometrisini model başına sınırla, açıklığı değil).
+2. **Şekil okunsun:** O/U'da dudaklar öne çıkıp yuvarlaklaşsın (köşe içe + dudak öne + biraz çene), bıyıklı modelde (Nihat2, Hikmet, Fatih, İmparator, Giustiniani2) yuvarlaklık bıyığın altından görünsün (alt dudak ve köşeler); E/I'de köşeler yana, dişler görünür; A'da dil ipucu ve üst dişler. Birlikte söyleme ve hızlı konuşmada yarı açık salınım korunur (her hecede tam kapanma yok), ama m/b/p tam kapanır.
+3. **"Turuncu parlayan iç" kökü:** G33'e göre bu ağız içi değil, modelin alt dudak/çene DOKUSU gün batımı/meşale ışığında (İmparator, Giustiniani; tabanda da var). Kökü ölç (doku rengi, UV adası, malzeme). Düzelt: yüzlü GLB'nin dokusunda ilgili adayı deri/dudak tonuna çek (`tools/yuz/` araç zinciri; araç çıktısı GLB, yeniden içe aktarma) ya da yüz malzemesinde yerel düzeltme; ölçüyle gerekçelendir.
+4. **Fatih'in diş bandı** "gri düz çubuk" görünüyor: diş rengi/bandın biçimi (kirli beyaz, üst dişler ayrık okunur, alt kenar yumuşak).
+5. Hizalama %90 ≤ 80 ms (şu an %82,5): fısıltı/yankılı satırlar için iyileştir (ikincil; açıklık ve şekil önce).
+
+## Ölçütler
+- Açıklık tablosu (yukarıdaki oranlar) önemli 20 modelde (Fatih, Nihat2, Hikmet, Theodoros, İmparator, Giustiniani2, Tolga2, Niko2, Halil2, Zaganos, …) ve 3 figüranda: önce (G33) | sonra.
+- m/b/p ±50 ms kapalı ≥ %90; ses–ağız ilintisi ≥ 0,6 her çekimde; sessizlikte 150 ms içinde kapalı (G33 ölçüleri gerilemez).
+- YUZTASMA ≤ 58 piksel (G33 düzeyi; hedef 0); parse PASS; YUZTEST PASS; yüzlü bölümler GDERI=1 ×1 (1, 3, 9, 10a, 12, 12b, 13, 20, 26, 31o, 43o) AUTOTEST PASS, denetim 0; YUZPERF önce|sonra.
+- **Görsel kapı (en önemli):** oyun içi konuşma VİDEOLARI (30 fps, sesli, mp4) + ardışık 12 karelik şeritler, yakın ve oyun kamerası, şeridin altında o anki harf: Nihat 10a, Hikmet 3, Fatih (yakın; 43o'da oyun kamerası uzaksa 10a/12'de Fatih konuşması), İmparator 12b, Tolga, Giustiniani 26, Theodoros 10a/23 + 3 figüran; önce (G33 sonrası = bu tabanın hâli) | sonra. **İki bağımsız kör inceleyici** (Agent, general-purpose, YALNIZ Read; aynı anda en çok 2; beklenen sonucu söyleme, yalnız ölçütü ver): (a) dudak şekli sese uyuyor mu, (b) açılıp kapanma doğal ve görünür mü, (c) ağız içi ve dudak görünüşü. Her şerit iki inceleyiciden de **≥ 8 hedef, ≥ 7 kesin alt sınır**; altındaysa düzelt → yeniden çek → TAZE iki inceleyici.
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA/TAŞAN geometri yok; TEK GÖRSEL DİL (2B çıkartma/sprite ağız YOK).
+- **Yasaklar:** oturum, zamanlayıcı, bildirim araçları; Agent yalnız yukarıdaki görsel inceleme için; Tripo ya da başka model üretim isteği; ses ÜRETİMİ (var olan seslerin çözülmesi/analizi serbest); PR; `pkill`/`killall` (yalnız `kill <pid>`); `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni (G33 bunu bir kez yaptı: YAPMA); `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma, ölçüt gevşetme.
+- **Dokunulabilir:** `tools/agiz/*`, `tools/yuz/*`, yüzlü GLB'ler ve dokuları (araç çıktısı; yalnız yüz/ağız bölgesi), `scripts/npc/g_deri_yuz.gd`, `g_deri_yuz_veri.gd`, `lip_sync.gd`, `yuz_duygu.gd`, `scripts/npc/g_deri.gd` (YALNIZ yüz/ağız malzemesi satırları), `assets/audio/voice/vizem_*`, `tests/_agiz33/*`, `tests/_agiz33b/*` (yeni), `tests/_karakter/*yuz*`, `docs/_kanit_agiz33b/`. Başka işler aynı anda `g_deri.gd`, `rig.gd`, `kavrama.gd`, `hud.gd`, `g_ayak.gd`'de kol/el/jest/ayak üstünde çalışıyor: o dosyalara (yukarıdaki istisna dışında) dokunma.
+- Ses dosyalarının adlarını, içeriğini, `.import` ayarlarını değiştirme. İzlenmeyen `.import`/`.uid`/`*_Color_*.jpg` dosyalarını kaydetme (değiştirdiğin GLB'nin dokusu izleniyorsa onu kaydet).
+- Uzun koşuları arka planda başlat; çalışma ağacında koşu sürerken düzenleme yapma.
+
+## Fazlar (`docs/_kanit_agiz33b/durum.md`'de `## Faz X: TAMAM`, her fazda kaydet ve gönder)
+- 0: G33 kanıtlarını oku, açıklık ölçüsünü kur (yakın kare piksel ölçüsü), önce tablosu ve önce şeritleri (bu taban).
+- A: açıklık + şekil (çene tavanı, O/U öne çıkma, E/I köşe, dişler/dil), model başına sınır, YUZTASMA.
+- B: turuncu dudak/çene dokusu kökü ve düzeltmesi, Fatih diş bandı.
+- C: videolar, şeritler, bağımsız inceleme (≥ 8 hedef, ≥ 7 alt sınır), testler, rapor (`docs/_kanit_agiz33b/rapor.md`: ölçüt tablosu, açıklık tablosu, puanlar, hâlâ kötü olanlar). Bitince durum.md İLK satırı `# G33b durum: BİTTİ`.
+
+## Süre
+1–2 gün. Her fazın sonunda kaydet ve gönder (kap düşebilir).

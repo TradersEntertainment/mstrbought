@@ -12,7 +12,7 @@ case "$D" in /root/is/w19/*) ;; *) echo "dizin /root/is/w19 altinda olmali"; exi
 O=/home/user/nothistorygame
 W=/root/is/w18/arac/proj
 mkdir -p "$D/a" "$D/proj/.godot"
-git -C "$O" archive HEAD scripts tests tools | tar -x -C "$D/a"
+git -C "$O" archive "${W19_TABAN:-ff6dec27c}" scripts tests tools | tar -x -C "$D/a"
 cp "$W/scripts/npc/yakin_dizi.gd" "$D/a/scripts/npc/yakin_dizi.gd"
 cp "$W/scripts/ui/hud.gd" "$D/a/scripts/ui/hud.gd"
 cp -r "$D/a/scripts" "$D/a/tests" "$D/a/tools" "$D/proj/"
