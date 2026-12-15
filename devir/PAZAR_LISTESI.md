@@ -948,6 +948,12 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
   kaftanın yürürken açılıp turuncu astarı göstermesi bacak derisinden. Fatih zaten `ETEK` listesinde (g_deri.gd:794) ama
   uyluk/baldır eşikleri (0,09→0,17 / 0,075→0,15) geniş kaftana yetmiyor olabilir → BENİM işim (birleştirmeden sonra):
   model başına ETEK eşiği/ağırlık payı ölç, yürüme şeridinde açılma ve astar görünümü önce/sonra.
+- Fatih kaftanı ÇÖZÜLDÜ (deneme projesi /root/is/w19/etek, taban35): turuncu testere dişli zar `_etek_astar`'ın iç entarinin
+  siyaha yakın gölgesini dış kaftanın turuncusuyla boyamasıydı (eğiklik/ağırlık değil). `_astar_komsu` (KOMŞU KUMAŞ KAPISI):
+  koyu parçanın çevresi başka doygun kumaşsa astar olmaz. Yama `devir/w19/yama_astar_komsu.diff`, önce/sonra
+  `devir/w19/fatih_kaftan_astar_once_sonra.jpg` (üst önce, orta sonra, alt astarsız). 38 ETEK modelinde ASTARIZ farkı yalnız
+  imparator 5, notaras 75, theodoros 156, zaganos 2, baltaoglu 2, napolyon 38, fatih 33 köşe; bağdaş ve yürüyüş karelerinde
+  gerileme yok. Birleştirmede uygulanacak.
 - Birleştirme denemesi (15 Ara 09:10, yamalar o anki hâliyle): `devir/w19/alan_commit.sh` (kopya `/root/is/w19/birles/`) her alanı
   ff6dec27c üstünde ayrı kayda çevirir (hud.gd şerit kancası dışarıda). taban35'e karşı: e ve k2 temiz; y 6, k1 4, m 5, t 1 çakışma
   (hepsi g_deri.gd, G34 bölgeleri); alanlar arası yalnız m+y (5). Gerçek birleştirme yamalar son hâline gelince yeniden.
