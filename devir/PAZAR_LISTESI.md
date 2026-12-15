@@ -974,6 +974,12 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
   RİSK: YUZTEST (`tests/_yuz31/yuz_denetim.gd`, G33c'ye dokunulmaz) üçgen eki ≤ 160; G33c göz kapağı geometrisini
   (oyunda görünmüyor, KIRPMA=false) bütçe için çıkarıyor. Dudak rulosu + diş yayı + dil bütçeye sığmazsa kalite
   bütçe yüzünden düşmesin: teslimde bak; gerekirse sınır YUZPERF ölçüsüyle yükseltilir (tasarım sınırı, kalite kapısı değil).
+- 15 Ara 19:27 G33c Faz A (7c51b6aef): risk gerçekleşti — şablon yaklaşımı bütçeyi aştığı için (190–204 > 160) yerel seçildi;
+  önizlemede (`kare/faz_a/yerel.jpg`) açıklık düz kenarlı yamuk, rulo 1–2 px, O/U küçük dikdörtgen, kör c ≈ 4. Bulut oturumuna
+  mesaj gitmiyor (kimlik reddi) → G33c'yi DURDURDUM, aynı dalda **G33c-2** açtım: session_01RAjzxLmRbRMPDCfTyXKTiV
+  (`devir/gorev/prompt_G33c2_agiz.txt`): üçgen eki sınırı ≤ 600'e kadar serbest (YUZPERF + sahne üçgeni ölçüsüyle), Faz A2
+  yeniden tartım (kesik ≥ 16–20 parça eğri, kalın rulo, büzülen O/U, OYUN İÇİ şerit), sonra B, C. Eski G33c oturumu
+  session_01RAjzxJyP8BoUvdJtu19Keb boşta (durduruldu).
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
