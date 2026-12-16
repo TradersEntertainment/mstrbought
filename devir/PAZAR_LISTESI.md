@@ -1268,3 +1268,11 @@ Görsel (görsel programa, G/H/K ile birlikte):
 - Kadro onay bekleyen 11 (bekle dosyası): fatih, hikmet, hasan, huseyin, niko, kadri, tellal, ordu_pazarci, tuccar,
   servis_soforu, asir. Onay gelince: bekle dosyalarını sil (düz yol), `KADRO=ozel.json ISCI_SAYI=2 ./kadro.sh uc_b 0/1`
   + ozel2.json (setsid). Kredi 10.065 (17:17); ~7.000 eksik, sahibine söylendi.
+
+## 16 Ara 11:10 — G33d Faz A sonrası yön değişikliği
+- G33d Faz A: ünlü çene ortancası Hikmet 0,67, Nihat 0,59, Fatih 0,56, Tolga 0,53, Theodoros 0,48; ama kör ara puanlar Fatih
+  3–4, Tolga 2–5 (Hikmet/Nihat/Theodoros 6–7). Kök: G33c ölçütündeki açıklık tablosu (A 0,06–0,09 yüz boyu) TAVAN gibi
+  okundu; oyun kamerasında insan oranında açıklık okunmuyor. Karar: tablo yalnız ALT sınır, stilize açıklık (A ≤ 0,13).
+  Fatih bıyık, Tolga dokudaki boyalı gülümseme de eklendi. Bulut oturumuna mesaj gitmediği için G33d durduruldu, devamı
+  G33d-2 (session_01RAjzxKiREjKbzhHHYGtsYU, istem devir/gorev/prompt_G33d2_agiz.txt). DERS: yardımcı istemine baştan
+  "ek dosyası" yolu konmalı (G34d'de var).
