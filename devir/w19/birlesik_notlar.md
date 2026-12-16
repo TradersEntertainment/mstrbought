@@ -135,3 +135,14 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
 - G33f açıldı: session_01RAjzxLJxe1vPYa5MsqwZAD → wip/agiz33f (taban wip/agiz33f-taban), görev devir/gorev/prompt_G33f_agiz.txt,
   süre Cuma 15:00 UTC. Bekçi bekle_g33f.sh.
 - Açık soru (sahibi): oyun kamerasında ağız okunmuyor (çerçeve sınırı) → konuşmada kamera konuşana yaklaşsın mı?
+
+## #43 Fatih duruşu KAYIT + asıl ağaç ff (16 Ara ~18:30)
+- A43 = d37de785a (parent M2 03ba6da01): g_deri.gd 3 yollu merge-file (M2 ↔ projG taban ↔ f43), g_ayak.gd f43 sürümü.
+  _dongu_duzelt kök dönüşüyle Hip kayması (GDERI_KOKDON0 eskisi); g_ayak _dur_evi (kip 2→1 sonrası 0,25 sn ileri-geri ofset 0),
+  _yuvarlanmis (topuk kalkık basan ayak durma evine adım), GAYAK_DURTOP0 eskisi.
+  Ölçü: kalkis Fatih duruş adımı 0,713→0,590 m, ≤0,35 m'ye 0,56→0,20 sn, kalça düşüşü 8,3→4,9 cm; konus 2. duruş 0,585→0,321 m.
+  Kayma 3 yeniden kalkış durumunda biraz arttı (1,7→2,7 cm). Reg üçlüsü (f43 proj) temiz.
+- Asıl ağaç yerel/aa27fix → A43 ff (ff46.sh), içe aktarılmış 156 GLB + 11 doku yerinde. wip/aa27fix'e henüz GÖNDERİLMEDİ.
+- Doğrulama koşuyor: /root/is/w19/birlesik/e5/dogrula.sh (projG = A43 betikleri + hud kancası; parse, YUZTEST, reg üçlüsü,
+  ci.sh pA43 20 bölüm/çeşit). Temizse → wip/aa27fix.
+- #41 onarım 5: yeni ajan (projT), rapor t4/rapor.md "Onarım 5".
