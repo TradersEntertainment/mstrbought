@@ -29,3 +29,7 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
 - Ağırlık uçurumu (k2v3 ÖNEMLİ): `_jw_yumusat` (JW_YON_HIZ 6/sn, GDERI_JWYUM0) yalnız bilek yönelimi bloğunda. psoh_q
   ölçüsünde nihat2 11,700 olayı el/ön kol 24,7 -> 6,1 derece; ELESYA 0, AYAKKAYMA 3/3 0, KLIPDONGU 0, parse 400.
 - G34d açıldı: session_01RAjzxLTN9Pa1Nqmf2PkXz1 (`wip/ayak34d`); ek bilgi `wip/aa27fix:docs/_ajan/gorev/G34d_ek.md`.
+- Uzun ölçü (45 sn sohbet, 1349 kare): önce/sonra yalnız uçurum karesi değişti (24,7 -> 6,1); yürü-konuş (yuru_konus)
+  birleşik ağaçta uçurum 0, önce = sonra. GÖRSEL KAPIDA BAK: nihat2 sohbet t=8,933 tepki başı (lock 0->1) katman 1->2
+  geçişi sürerken (w2 0,67->0,83) el ön kola göre tek karede 23,7 derece (jw 0; k1/m alanı); t=8,800 geçiş başı 16,3.
+  t=20,7-20,8 konuşma sonu iniş 13-24 derece/kare üç kare (yumuşak rampa, bırakış hızı).
