@@ -1,3 +1,12 @@
+# DURUM 16 Aralık 09:05 UTC
+- G33c BİTTİ (wip/agiz33c 9757a11a6): ağız geometrisi 156 modelde ama oyunda görsel kapı GEÇMEDİ (sonra 2–6). Kök: konuşmada
+  çene payı küçük (Fatih ≤ 0,26), diş yayı gizli, O/U okunmuyor, açıklık tek yana kayık, uzakta siyah nokta.
+- G33d açıldı: session_01RAjzxNbXaoxYBSxgiZYPo7, dal wip/agiz33d (taban dd549464 = G33c + YUZTEST sınırı 600). Görev
+  devir/gorev/prompt_G33d_agiz.txt. YUZTASMA profil tanımı değişti (dudak aralığından görünen iç taşma değil). Bekçi
+  /root/is/arac/bekle_g33d.sh.
+- Birleştirme ön çözümü /root/is/bdene + deneme projesi /root/is/w19/birlesik (G34c+G33c+y,k1,e,m,k2,yük): parse PASS,
+  ELESYA/AYAKKAYMA/KLIPDONGU hata 0. t (Theodoros yeni) onar:t2 bitince eklenecek. Notlar devir/w19/birlesik_notlar.md.
+
 # Pazar günü yapılacaklar (İstanbul uyarlamasının sonu)
 
 > **DURUM 13 Aralık 18:10 UTC — sahibinin ağır eleştirisi: "tüm karakterlerde el kol hareketleri ve yere basma fiziği bozuk,
