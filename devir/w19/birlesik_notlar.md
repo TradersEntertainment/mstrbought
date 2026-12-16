@@ -33,3 +33,4 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   birleşik ağaçta uçurum 0, önce = sonra. GÖRSEL KAPIDA BAK: nihat2 sohbet t=8,933 tepki başı (lock 0->1) katman 1->2
   geçişi sürerken (w2 0,67->0,83) el ön kola göre tek karede 23,7 derece (jw 0; k1/m alanı); t=8,800 geçiş başı 16,3.
   t=20,7-20,8 konuşma sonu iniş 13-24 derece/kare üç kare (yumuşak rampa, bırakış hızı).
+- 11:45 K1 sına3 GEÇMEDİ (engel: zorlanan kıpırdanma zarfı → birlesik/proj rig.gd düzeltildi, kayıtsız). Ayak bulguları G34d ek 1 olarak wip/aa27fix b3cde50ec (docs/_ajan/gorev/G34d_ek.md). Satır başı el hızı birleşik ağaçta ölçülüyor (k1olc.sh).
