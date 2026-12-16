@@ -193,3 +193,15 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   Stüdyo k4: muhafız ve azap uzat 1,0, avuç/uç 0; kalkan başın hemen üstünde, kollar kemer.
 - WallFight yanan asker alevleri Props.cyl turuncu prizmalardı (KUTU) → Flame.blaze. 26'daki turuncu prizmaların kaynağı olup
   olmadığı oyun içi 26 çekiminde bakılacak.
+- Kalkan kutbu (16 Ara 22:15): dirsek kutbu (dış 0,3 + ileri 0,6 − yukarı 1) → BURIZ omuz burulması 138–153° → 105–129° (ADAY,
+  eşik 86°; baş üstü kolda anatomik dış dönme ~90° doğal). kalasL'de uygulandı, TUTOLC/KALKANDUZ/KALKANPROF izleri silindi.
+- biz_muhafiz pelerini T-pozda kola bağlı (model ağırlığı): kollar kalkınca kolun altında kırmızı kanat gibi kalkıyor (26 yan şerit).
+  pelerin_onar.py --kol denendi (853 köşe): yen ve bileklikler parçalanıp kanat gibi koptu → REDDEDİLDİ (bu modelde kol ekseninden
+  uzaklık eşikleri kalın yen/bilekliği de yakalıyor). Sonraki iş: modele özgü eşik ya da yalnız sırt pelerini üçgen kümesi.
+- #31 kökleri (26 şeritleri): (1) gedikteki tekerlekli siperler sur_set_sahne._build_breach_set (ve eski set land_walls ~527):
+  Props.solid + Props.box kalaslar + 10 yüzlü Props.cyl tekerlek, dokusuz turuncu/kahve = "turuncu düz prizma kümesi"; onaylı model
+  var: assets/models/g/seri/siper.glb (Bizans haçlı üç panel + destek; ön yüz modelin +x'i, panel geriye yatık). Çarpıştırıcı
+  (2,4×2,2×0,2, z 1,0) ile görsel uyumu (ok saplanması) gerekli. (2) BattleExtras._debris durum 0 taş blokları Props.box (bej küp)
+  → tas_grubu_gri modeli adayı. Birleşik ağaçta yapılacak.
+- Oyun içi 26 çekimi (d26): biz-erkek fıçı taşıyıcıları iyi; muhafız 3/4/6 koşu şeritleri kalabalıkta, kamera çoğu karede
+  başkasının içinde (araç). biz-muhafiz-1/7/8/9 ve yuru2 "yerinde" iptal.
