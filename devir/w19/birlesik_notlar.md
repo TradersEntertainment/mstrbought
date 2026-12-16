@@ -47,3 +47,17 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   (3) Düzeltme gerek değişirken klibin açı değişimiyle devreye girmez (GDERI_SARKGEC0): birleşik ağaçta konuşma başı/sonu
   tek kare zaten 4-5,5 cm (E tek başına 18), d19B azap L 5,5 → 1,1; tepki (esA) birebir. Maliyet 20 kişi 3x aralıklı:
   değişmedi (gürültü içinde). Gerileme: parse 400, ELESYA 0, AYAKKAYMA 3x0, KLIPDONGU 0. Araçlar /root/is/w19/birlesik/e4.
+- 16 Ara 14:30 (projE, kayıtsız; hepsi bayraklı):
+  - #37 bilek: BILEK_KAPAN_T 0,2 sn sönme + koronal düzeltme yalnız SALINIM (GDERI_BILEKSAL0); jest_kare proj|projE
+    0/2/3 × 4 kişi: avuç (yuk) birebir, bilek burulması ≤ 3° değişti (hikmet j3 -26 → -20). soh/gd19B yük altında
+    ölçüldü, sessiz makinede yeniden.
+  - #39 koşudan duruş: kök `_kosu_mu` hızlı duruşu YURU_ESIK'te bırakıyordu; G34'ün walk eşiği YAVAS_ESIK → duruştan 3-4
+    kare sonra 2 kare walk (ayak 9-25 cm/kare). `_kosu_mu(taban)` (GDERI_DURKES0). Ardından g_ayak.gd: kalkan ayak (adımın
+    ilk yarısı) leğeni indirmez; duran kişide kilitli ayağın YATAY gerilmesinden leğen inişi PEL_YATAY 0,08 m'yle sınırlı
+    (GAYAK_PELADIM0). Leğen kare başı 0,13-0,39 → ≤ 0,071 m; kilitli kayma ≤ 0,3 cm. G34d'nin alanı: birleştirmede elle.
+  - #38 devir: rendered (xvfb) 12:repair birleşik ağaçta alanın eli sahiplik karesinde 0,8 m aşağı atlıyordu (ara 0,43-1,07).
+    Kök: G34 _wa > 0 iken AnimationPlayer süreçte kollar dahil bütün kemikleri ham klibe yazar; _el_karis/_el_hedef_karis
+    karışım başını "iskeletin son pozu" diye okuyordu. Düzeltme `_kol_anlik` (advance'tan önce kol pozu; GDERI_KOLANLIK0).
+    Küçükler: put_carry erken çıkış kilidi, receive_from veren geçerliliği, take_from her yolda _uzat_birak, rig
+    _emote_yeni GDeri geçerliliği + kilit.
+  - Başsız gözcü (MV3D/H) birleşik ağaçta GEÇERSİZ (_wa > 0); rendered gözcü geçerli (frame_pre_draw'a _tum'dan sonra bağlı).
