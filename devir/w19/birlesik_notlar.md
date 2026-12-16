@@ -69,3 +69,10 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   proj silindi → 13 GB boş.
 - #38 kalan (12:repair devir 7-9, kürsüde oturan Fatih veren): buluşma iki kolun erim kesişimine çekiliyor
   (Person._devir_bulus, GDeri.omuz_erim; GDERI_DEVIRERIM0=1 eskisi). Ölçüm x12r_pE2.
+- 15:30 #38 BİTTİ (ölçüm): ilk deneme (yalnız çözücü) kötüleştirdi (0,22-0,27): alanın hedefi `ve = el_konumu` süreçte
+  okunuyor = HAM oturan klip eli. Düzeltme `GDeri.el_cizilen` (_kol_anlik'in son ÇİZİLEN el konumu, an_W; tazeyse) +
+  `Person._devir_bulus` (iki omuzun erim*0,9 kürelerine dönüşümlü izdüşüm; GDERI_DEVIRERIM0=1 eskisi).
+  Rendered 12:repair (x12r_pE3): AUTOTEST PASS, err 0; 9 devirde sahiplik ara 0,061-0,115 m (önce 0,11-0,30).
+  Şeritler m4/d12r (yan: uşak başı hizasında alıyor; oyun: oturan Fatih kolu öne-aşağı uzatıyor). reg_E6 hepsi 0.
+  KAYIT 53965bf6c → wip/aa27fix (bilek kapanma, koşudan duruş, leğen, kol anlık, devir buluşma). proj = projE.
+  Sırada: rendered 10a devir gerilemesi (MV3_DEVIR=1, x10a_pE3).
