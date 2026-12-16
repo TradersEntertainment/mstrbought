@@ -78,3 +78,7 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   Sırada: rendered 10a devir gerilemesi (MV3_DEVIR=1, x10a_pE3).
 - 15:15 #38 gerileme yok: rendered 10a (projM, MV3_DEVIR=1) yeni 0,124 / 0,141 — eski (GDERI_DEVIRERIM0=1) 0,154 / 0,228.
   Sahiplik sonrası eşya-el maks yeni 0,086/0,129, eski 0,086/0,115 (≈ aynı). PASS, err 0, KAVRAMAAUDIT 0. #38 kapandı.
+- 15:50 e6 kod incelemesi (wf_b738dbba-7ae, 2 mercek + çürütücü): devir merceği 0 bulgu; poz merceği 4 → 2 gerçek (ikisi de
+  küçük): (1) seyrek 2 kişide atlanan karede el_cizilen iki güncelleme eski anlık görüntüyü veriyordu (1-2 cm gecikme) →
+  `_anlik_gecerli` (_kol_anlik koyar, _son_ic sonrası düşer); (2) omuz_erim aynada (GDERI_AYNA, isteğe bağlı) eksi erim →
+  absf. projE + projM'de; parse PASS. Doğrulama koşuyor: reg_E7 + rendered x12r_pE4 + x10a_pE4.
