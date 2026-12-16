@@ -61,3 +61,11 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
     Küçükler: put_carry erken çıkış kilidi, receive_from veren geçerliliği, take_from her yolda _uzat_birak, rig
     _emote_yeni GDeri geçerliliği + kilit.
   - Başsız gözcü (MV3D/H) birleşik ağaçta GEÇERSİZ (_wa > 0); rendered gözcü geçerli (frame_pre_draw'a _tum'dan sonra bağlı).
+
+## 16 Ara 15:10 — Workflow wf_d52ad581-0dc BİTTİ
+- Sına 3: k2 GEÇTİ, y GEÇTİ; k1/e/m/t "2 onarımdan sonra geçmedi". k1 (#35) ve e (#36) kökleri birleşik ağaçta düzeltildi;
+  m (#38) sürüyor; t (#41) yerel ajana verildi (projT, t4/: yen tek karede 60-118° dönüş → katlama + sürekli geçiş; başarım).
+- Disk: 1,1 GB kalmıştı → app_userdata'daki bitmiş deneme önbellekleri (w17/w18/w19 alan ve çürütücü, 91 dizin) + tv1/tv2
+  proj silindi → 13 GB boş.
+- #38 kalan (12:repair devir 7-9, kürsüde oturan Fatih veren): buluşma iki kolun erim kesişimine çekiliyor
+  (Person._devir_bulus, GDeri.omuz_erim; GDERI_DEVIRERIM0=1 eskisi). Ölçüm x12r_pE2.
