@@ -1,0 +1,44 @@
+**BU GÖREV ONAYLIDIR. Onay ya da soru beklemeden HEMEN başla, sonuna kadar kendi başına çalış, bitince rapor ver. Kimseye soru sorma; takılırsan bulduğunu rapora yaz ve en iyi kararla devam et. Her adımda kaydetmek ve yalnız `wip/agiz33e` dalına göndermek önceden onaylıdır.**
+
+# G33e (Opus): Konuşan ağız 5. tur — görsel kapıyı GEÇİR (ağız içi, dudak, diş, Fatih, uzak kamera)
+
+Depo: `TradersEntertainment/nothistorygame` (yerelde klonla). **Taban: `wip/agiz33d` ucu `15c4053a48750a728adcbbfb6009d2981c7d538c` (G33d BİTTİ). Bu uçtan yeni dal `wip/agiz33e` aç ve oraya kaydet.** Godot 4.4.1 (linux, `https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip`) indir; `--headless --import` uzun sürer (arka planda başlat, bu sırada oku; bellek yetmezse `assets/audio/voice`'u geçici `.gdignore` ile dışarıda bırak, sonra sil, KAYDETME). Ekranlı kareler `xvfb-run -a -s "-screen 0 1600x900x24"` + `--rendering-driver opengl3`. ffmpeg yoksa `apt-get install -y ffmpeg`.
+
+## Neden (sahibinin sözleri)
+"ağızları çok kötü konuşturmuşsun hepsinin rezalet", "hem de ağız açıp kapama çok kötü". Bu hafta bitmesi gereken iş; bu son tur.
+
+## ÖNCE OKU (yeniden yapma): `docs/_kanit_agiz33d/rapor.md`, `durum.md`, `inceleme/faz_c_puan.txt`, `inceleme/faz_c_harita.json`, `inceleme/faz_c/`, `video/sonra/`, `test/`, `tests/_agiz33d/` (çekim, genlik, YUZTASMA araçları hazır; aynılarını kullan)
+G33d ağzı oyunda görünür açılıp kapatır hâle getirdi (açılıp kapanma a/b yakın şeritlerin çoğunda 7–8). **Görsel kapı GEÇMEDİ: (c) ağız içi/diş/dudak görünüşü 3–6, uzak oyun kamerası 2–3, Fatih 43o 6/5/4 · 7/6/5, Tolga 5/5/4.** Ana oturumun kendi bakışı (şeritleri TAM BOY aç, kendin de bak):
+- `inceleme/faz_c/serit_K806.jpg` (Fatih 43o sonra): 12 karenin 8'inde ağız kapalı ya da kıl kadar aralık; dudaklar sakalın üstüne yapıştırılmış düz kırmızımsı bir bant gibi; "Edepli" içinde 0,54–0,99 sn ağız kapalı kalıyor. Fatih oyunun baş karakteri: sahibi en çok ona bakıyor. **EN ÖNEMLİ İŞ FATİH.**
+- `serit_K828.jpg` (Hikmet sonra): en iyisi; açılıp kapanma okunuyor, dişler yay hâlinde. Ağız içi düz koyu kahve delik.
+## Hedef (G33d raporunun "Hâlâ kötü olanlar" 1–7 ve "Tutmayan modeller"; kökleri raporda)
+1. **Fatih (43o yakın, 12 oyun):** (a) hizalama: "Edepli" içinde 0,53–0,77 sn ORTA/boşluk ve ~0,2 sn gecikme (ses 0,65–0,70'te yüksek, çizelge p'yi 0,77'de veriyor) → kelime içinde ağız kapanmaz; ünlü boşluğunu çizelge/zarf tarafında kökten düzelt (yalnız bu satıra özel yama değil: aynı kök başka satırlarda da var mı, tara). (b) sakal üstündeki dudak boyası "yapıştırılmış, şişik düz bant": dudak sakal/bıyık kılından ayrı, dolgun ve gölgeli okunmalı (doku boyası kıl dokusunu öldürmesin; dudak çevresinde kıl yumuşak geçişle dudağa insin). (c) I açıklığı E kadar → ayır. Hedef Fatih yakın ≥ 7/7/7.
+2. **Ağız içi rengi:** "düz koyu delik" ya da Giustiniani2/İmparator'da "doymuş parlak kırmızı disk" yok: derinliğe göre koyulaşan, doygunluğu sınırlı, toon ışıkta tam siyah olmayan ağız içi (model başına doygunluk/parlaklık sınırı). İmparator ve Nihat2'deki "ruj gibi koyu kırmızı dudak halkası" (G33c köşe boyası) doğal dudak rengine.
+3. **Dişler 23 modelde ortada küçük blok** (Theodoros, İmparator, Giustiniani, Niko, Ece...): O/U'da yayın yanlarını ayrıca geri it (poz başına diş ötelemesi) ya da dudak rulosunu yanlarda kalınlaştır; A/E/I'da yay açıklığın ortadaki ≥ %60'ında görünür, köşede taşma yok.
+4. **Uzak oyun kamerası (yüz 30–40 px; Hikmet 3 oyun, Fatih 12 oyun): şu an 2–3.** Açıklık zaten tam; okunurluk için dudak/ağız içi KONTRASTI uzaklıkla artar (malzeme parametresi; yakın kare doğallığı bozulmadan). Fatih 12 oyun şeridinde seçenek arayüzü yüzü kapatıyor: çekim aracı oyun kipinde arayüzü gizlesin (oyun kodu değil, çekim aracı). Hedef oyun kamerası şeritleri ≥ 7.
+5. **Tolga2:** 3B kesik dokudaki eski gülümsemeyi izliyor (hafif U, köşe farkı A'da %8,5): nirengiyi elle düzelt, ağzı yeniden kur.
+6. **Figüran:** sohbet eden figüranların çoğunda kıpırtı çok küçük (üçünden biri ağız açtı): figüran konuşma kıpırtısı görünür olsun (genlik; hepsi aynı anda değil).
+7. **YUZTASMA 3 085 → ≤ 57 (hedef 0):** büyük O/U açıklığı + köşe çarpanı payı (104 model) + roma_lejyoner (nirengi yanlış, 1 351). Açıklığı KÜÇÜLTMEDEN çöz (köşe/rulo/diş ötelemesi); roma_lejyoner, tolga_kaftan ve G31 ağzına dönen 23 modelin nirengisini düzelt.
+8. G33d ölçüleri GERİLEMEZ: açıklık tablosu (yalnız alt sınır), ünlü çene ortancası ≥ 0,55, a/e/o %90 ≥ 0,85, m/b/p ±50 ms kapalı ≥ %90, sessizlikte 150 ms içinde kapalı, ses–ağız ilintisi ≥ 0,6, simetri (köşe farkı ≤ %8).
+
+## Ölçütler
+- PARSECHECK PASS; YUZTEST PASS (156; sınır 600); gövde bit denetimi 156/156; yüzlü bölümler GDERI=1 ×1 (1, 3, 9, 10a, 12, 12b, 13, 20, 26, 31o, 43o) AUTOTEST PASS, denetim 0, SCRIPT ERROR 0; YUZPERF artış ≤ %30; RINFO 10a/26.
+- **Görsel kapı (en önemli, geçmeden bitmiş sayılmaz):** G33d'nin 10 şerit çifti aynı kırpım ve araçla (önce = G33d sonu `15c4053a`, sonra = senin), sesli videolar; **iki bağımsız kör inceleyici** (Agent, general-purpose, YALNIZ Read; aynı anda en çok 2; beklenen sonucu söyleme, önce/sonra etiketini gizle, yalnız ölçütü ver: (a) dudak şekli sese uyuyor mu, (b) açılıp kapanma doğal ve görünür mü, (c) ağız içi, dişler, köşeler, dudak görünüşü; "doğal mı abartılı mı" da sorulur). Her şerit iki inceleyiciden de **≥ 7 KESİN alt sınır, ≥ 8 hedef**; altındaysa kök → düzelt → yeniden çek → TAZE iki inceleyici. Puanı yükseltmek için kırpımı küçültmek, ışığı değiştirmek, kamerayı uzaklaştırmak YASAK.
+- Ara kontrol (Faz A sonu): Fatih yakın ve Fatih 12 oyun + Hikmet oyun önce|sonra iki TAZE kör inceleyici; Fatih ≥ 7 olmadan Faz B'ye geçme (olmuyorsa kökü yaz, en iyisiyle sür).
+
+## Kurallar
+- GÖRSEL İNDİRİM YASAK; KUTU YASAĞI; HAVADA/TAŞAN geometri yok; TEK GÖRSEL DİL (2B çıkartma/sprite/doku değiştirmeli ağız YOK; ağız 3B geometri).
+- **Yasaklar:** oturum, zamanlayıcı, bildirim araçları; Agent yalnız yukarıdaki görsel inceleme için; Tripo ya da başka model üretim isteği; ses ÜRETİMİ (var olan seslerin çözülmesi/analizi serbest); PR; `pkill`/`killall` (yalnız `kill <pid>`; desenle öldürme YOK); `main`'e ya da başka dala gönderim; görev dışı dosya düzenleme; izin istemi doğuran komutlar; `.git/` ya da `.gitignore` yazma; `git config`; `git clean`; `sudo` (apt-get dışında); `rm/mv/cp -r` hedefinde kabuk değişkeni; `bash -c` ve `until`/`while`-`sleep` döngüleri; denetim susturma, ölçüt gevşetme (yukarıdaki YUZTASMA profil kararı dışında).
+- **Dokunulabilir:** `tools/agiz/*`, `tools/yuz/*` (olcu.json dahil), yüzlü GLB'ler ve izlenen dokuları (araç çıktısı; yalnız yüz/ağız bölgesi; gövde, el, giysi köşeleri ve ağırlıkları BİT BİT aynı kalır — `govde_denetim.py` her modelde), `scripts/npc/g_deri_yuz.gd`, `g_deri_yuz_veri.gd`, `lip_sync.gd`, `yuz_duygu.gd`, `scripts/npc/g_deri.gd` (YALNIZ yüz/ağız malzemesi ve yüz kemiği satırları), `assets/audio/voice/vizem_*` (çizelgeler; ses dosyaları DEĞİL), `tests/_agiz33*/*`, `tests/_agiz33e/*` (yeni), `tests/_karakter/*yuz*`, `docs/_kanit_agiz33e/` (yeni). Başka işler aynı anda `g_deri.gd`, `rig.gd`, `kavrama.gd`, `hud.gd`, `person.gd`, `esya_model.gd`, `g_ayak.gd`, `ayak_denet.gd`, `unclip.gd`, `klip_duzelt.gd`'de kol/el/jest/ayak/yük üstünde çalışıyor: o dosyalara (yukarıdaki istisna dışında) dokunma.
+- Ses dosyalarının adlarını, içeriğini, `.import` ayarlarını değiştirme. İzlenmeyen `.import`/`.uid`/`*_Color_*.jpg`/`.translation` dosyalarını kaydetme (değiştirdiğin GLB'nin dokusu izleniyorsa onu kaydet). `kol_tolga_kaftan_..._doku.jpg(.import)` içe aktarmada değişirse geri al. Yeni GLB'yi oyunun `.godot/imported`'ına içe aktarmak için tam içe aktarma ya da küçük proje kalıbı.
+- Uzun koşuları arka planda başlat; çalışma ağacında koşu sürerken düzenleme yapma.
+
+## Fazlar (`docs/_kanit_agiz33e/durum.md`'de `## Faz X: TAMAM`, her fazda kaydet ve gönder)
+- 0: G33d kanıtlarını oku; Fatih 43o satır hizalamasını ve dudak bandını ölç (önce değerleri); kökleri yaz (kısa).
+- A: Fatih (hizalama/zarf kökü, dudak-sakal ayrımı, I/E), ağız içi rengi ve dudak halkası, uzak kamera kontrastı + çekim aracında arayüz gizleme; ara kontrol.
+- B: diş yayı 23 model, Tolga2, figüran genliği, YUZTASMA ≤ 57 ve nirengiler; araç → 156 model → içe aktarma; YUZTEST, gövde bit denetimi.
+- C: videolar, şeritler, kör inceleme (kapı), testler, rapor (`docs/_kanit_agiz33e/rapor.md`: ölçüt tablosu, puan tablosu önce|sonra, hâlâ kötü olanlar, değişen GLB listesi). Bitince durum.md İLK satırı `# G33e durum: BİTTİ`.
+- Ek karar olursa `wip/aa27fix` dalına `docs/_ajan/gorev/G33e_ek.md` koyarım: HER FAZ BAŞINDA `git fetch -q origin wip/aa27fix && git show FETCH_HEAD:docs/_ajan/gorev/G33e_ek.md` (yoksa ek yok).
+
+## Süre
+Cumartesi 19 Aralık 12:00 UTC'ye dek bitmeli (~1,5 gün). Her fazın sonunda kaydet ve gönder (kap düşebilir). Görsel kapı geçmezse en iyi hâli gönder, raporda kökleri yaz.
