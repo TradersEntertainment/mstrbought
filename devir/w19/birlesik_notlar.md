@@ -109,3 +109,8 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   KAYIT B 7764911e7 → wip/aa27fix GÖNDERİLDİ (53965bf6c → 28429cfa5 A → 5b311e511 M (G34d) → 7764911e7 B).
 - Sıradaki: #41 bitince (projT asıl ağacın assets'ini kullanıyor) asıl ağaç ff + değişen 160 GLB içe aktarma (deneme
   projeleri ESKİ yüz GLB'leriyle koşuyor: ff6dec27c ↔ M arası 156 kadro glb + theodoros + vizem_*.res), sonra görsel kapı.
+- 19:10 #43 Fatih duruşu ÖLÇÜLDÜ (projN tests/_ayak34/sahne.gd DURUSOLC=1, frame_post_draw; /root/is/w19/f43/o/):
+  kalkis 1,3 m/sn: duruştan ~0,3 sn önce (hâlâ walk) yan açıklık 0,18-0,25 → 0,45 m; duruşta (idle) adım 0,55-0,71 m
+  0,6 sn sürüyor (idle'da BÜYÜYOR), kalça 0,975 → 0,896 (−8 cm), ayaklar ancak t+0,7 sn'de toplanıyor. Nihat duruşta adım
+  0,08 → 0,04, kalça yerinde. Boşta duruş dar ve dik (sorun yok). GAYAK_PELADIM0=1 yan sıçramayı değiştirmiyor (kök değil).
+  Yerel ajan (2. yuva) /root/is/w19/f43/proj'de kök + düzeltme; teslim yama.diff + önce/sonra tablo/şerit.
