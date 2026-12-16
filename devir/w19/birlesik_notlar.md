@@ -175,3 +175,21 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   FOV uyarlanır. v1'de 10a Fatih tamyan dizde kesik, 3 Hikmet masa arkasında, Nihat ayakları kenarda.
 - Şeritlerde görülen adaylar: 3 Hikmet yürüyüş başında derin çömelme (oturuş→yürü geçişi?), 10a Fatih boşta öne eğik,
   10a zeminde turuncu koni (ne olduğu bakılacak; KUTU?).
+
+## Kalas kökü + 26 kalkanlı muhafız + yanan asker alevi (16 Ara ~22:00, proje kapi/kalasL = kapiA44 + bunlar)
+- Kalas: el kalasın 10–15 cm altında havadaydı. Kök: kalas döngüden ÖNCE animasyon klibinin omzuna konuyor, kollar katman 2'de
+  omurga/köprücük DİNLENMEDEYKEN çözülüyor (zincir dışı kemikler döngüden sonra dinlenmeye yazılır); üstüne kalça döngüden sonra
+  dinlenme yerine dönüyor (1–4 cm). Çözüm: _tutus_son (kolların ve kalçanın son yazımından sonra aynı karede) kalası son omuza koyar,
+  sağ kolu gerçek omuzdan yeniden çözer; _duz_parmak parmak uçlarını alt yüze oturtur (iki deneme açısından doğrusal).
+  KAVRAMA denetimine dikdörtgen kesit dalı ("kalas"). Stüdyo z4: erkek/nihat/keşiş avuç 0, uç 0, KAVRAMAAUDIT yok.
+  Oyunda kalas taşıyanlar artık biz_erkek (hamalın sırt rulosu kalası yüz hizasına itiyordu): wall_fight add_carriers.
+- 26 "iki kol başın üstünde dümdüz koşan muhafız" (1/10): Rig.shield_up (BattleExtras.overhead_shield, ok yağmurunda siper).
+  Bebek kolları dik yukarı ×1,2 uzar, kalkan uzamış bebek elinin üstüne; GDeri'de dal yoktu → model kolları dümdüz, kalkan başın
+  30–40 cm üstünde. Çözüm: GDeri _kalkan_yerlestir (modelin başının tepesi + 4 cm, 7 cm önde, 0,2 rad öne eğik), _kalkan_el
+  (iki el yarıçapın 0,6'sında, avuç yukarı yassı, dirsek dışa-öne), _tutus_son'da son omuzdan yeniden çözüm; Rig model_kol iken
+  kalkanı yerleştirmez. Alt yüz kalkanın ağından (üçgen örneklemeli ızgara).
+  Ek bulgu: Bizans kalkanı modeli (silah_bizans_kalkan) Kavrama kalibresinde yüz ekseninden 16,6° dönük (+Z değil). Başın üstünde
+  levha normali alan ağırlıklı üçgen normallerinden bulunup düzeltildi; ELDEKİ kalkanda da aynı sapma var (yan dönük): sonra bakılacak.
+  Stüdyo k4: muhafız ve azap uzat 1,0, avuç/uç 0; kalkan başın hemen üstünde, kollar kemer.
+- WallFight yanan asker alevleri Props.cyl turuncu prizmalardı (KUTU) → Flame.blaze. 26'daki turuncu prizmaların kaynağı olup
+  olmadığı oyun içi 26 çekiminde bakılacak.
