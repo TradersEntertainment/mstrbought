@@ -100,3 +100,12 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   17, 26, 20) + regG8.
 - G33e Faz A TAMAM (wip/agiz33e 265e4f52): dolgu33e (yutulan ünlü), E çenesi 0,68, Fatih dudak biyik2, ağız içi renk,
   uzak kamera kontrastı, figüran sohbet. Ara puan Fatih 43o 6/6/4 (≥7 değil); 12 oyun / Hikmet 2-3 değişmedi.
+- 18:30 CI kurallı ci pG8 (projG = A+M): 12×9, 10a×3, 3, 9, 4, 10z, 14, 17, 26, 20 hepsi PASS, err 0, KAVRAMAAUDIT 0;
+  tek düşüş 12:next → 17 `VISAUDIT float SPK_NAPOLEON` (sandalyede). regG8: ELESYA 0, AYAKKAYMA 3×0, KLIPDONGU 0.
+- #45 Napolyon float KÖK (kanıtlı): Unclip.on_mesh önbelleği (_stand) yalnız fizik karesine bağlı; change_scene yeni sahneyi
+  aynı fizik karesinde kuruyor → 12'de o karede kurulan önbellek (43 ağ) 17'nin ilk denetiminde kullanılıyor, sandalye yok
+  → float. projN2'de 12'den çıkarken önbellek bilerek dolduruldu: 2/2 float (yeniden kurunca on_mesh true, 2728 ağ).
+  Düzeltme: anahtar fizik + işlem karesi + sahne kimliği → doldurulmuş önbellekle 2/2 temiz; pG9 12:next ×2, 17, 17:osm temiz.
+  KAYIT B 7764911e7 → wip/aa27fix GÖNDERİLDİ (53965bf6c → 28429cfa5 A → 5b311e511 M (G34d) → 7764911e7 B).
+- Sıradaki: #41 bitince (projT asıl ağacın assets'ini kullanıyor) asıl ağaç ff + değişen 160 GLB içe aktarma (deneme
+  projeleri ESKİ yüz GLB'leriyle koşuyor: ff6dec27c ↔ M arası 156 kadro glb + theodoros + vizem_*.res), sonra görsel kapı.
