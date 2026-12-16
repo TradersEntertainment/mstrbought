@@ -114,3 +114,11 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   0,6 sn sürüyor (idle'da BÜYÜYOR), kalça 0,975 → 0,896 (−8 cm), ayaklar ancak t+0,7 sn'de toplanıyor. Nihat duruşta adım
   0,08 → 0,04, kalça yerinde. Boşta duruş dar ve dik (sorun yok). GAYAK_PELADIM0=1 yan sıçramayı değiştirmiyor (kök değil).
   Yerel ajan (2. yuva) /root/is/w19/f43/proj'de kök + düzeltme; teslim yama.diff + önce/sonra tablo/şerit.
+
+## #41 Theodoros yen (16 Ara 17:40)
+- Onarım 3 teslim (t4/yen.diff, rapor.md): TOPLAMA politikası; 60 fps |Δφ| L 158°→14,9°, GECIS 5→0, kutu 0; başarım ~2,2× (eski yolla aynı, ≤2× tutmadı).
+- Benim incelemem (tam boy): yürüyüşte gerileme — sol yen 68/72 karede toplanıyor, altın sivri boynuz (eskisi GECIS'siz 24–44°/kare itişti);
+  surprise başı/sonu sivri uç; s=−2 radyal 0,12 kötü biçim. → aynı ajana onarım 4: toplama yalnız gerçek GECIS'te, serbest yolda hızlı φ,
+  ilk durum çözülmüş, derin düzey ≥0,25 radyal, açılma.
+- Asıl ağaç ff (#46) bekliyor: projT assets = /root/is/w19/t/proj/assets (asıl ağaca dosya başına bağ; theodoros gerçek dosya a7f5).
+  Birleştirmede: kayıtlı theodoros (7764911e7, db6c…) üstüne yen_ici.py uygulanacak (t/model/LISTE.txt), imza denetimiyle.
