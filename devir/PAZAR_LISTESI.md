@@ -996,6 +996,29 @@ Taban dal: `wip/ist2-taban19` = a38ad405.
   tehlikeye attı). Dal üstüne kayıt için ağaçsız yol: geçici GIT_INDEX_FILE + `git hash-object -w` + `update-index
   --cacheinfo` + `write-tree` + `commit-tree`. Disk açmak için w16, w17, k1–k23, ok20–ok25, inceleme5–14 silindi
   (`/root/is/w19/w16_sonuc.json` korundu).
+- 16 Ara 00:12 ve 01:15: kap iki kez yeniden başladı; el-kol Workflow'u wf_d52ad581-0dc aynı betikle resume (yarım kalan
+  onarımlar baştan). Disk için w19'daki ilk çürütücü dizinlerinin (k1v1, k2v1, mv1, yv1, tv1, ev1) PNG kareleri silindi (2,3 GB).
+- 16 Ara 03:40 G33c-2 Faz B TAMAM (7308d63d5): melez ağız 156/156 (şablon 138, yerel 12 — fatih dahil, oturtma 4);
+  gövde bit denetimi 156/156 birebir; YUZTEST yalnız `ucgen_ek` (133, sınır 600'e çıkınca geçer). Faz C (oyun içi) sürüyor.
+- 16 Ara 04:15 **G34c BİTTİ** (`wip/ayak34c` 82e9e4141), rapor `docs/_kanit_ayak34c/rapor.md`:
+  - Tutanlar: betik süresi 26 +%3,9 (taban35'e göre); merdiven inişi burun taşması 20–35 → 1–4 cm; çapraz 0 (Fatih yürürken
+    dönüş 3 → 1 kare); açılışta 40 cm açık bacak hatası düzeldi; Fatih leğen/diz ölçüde Nihat2 aralığında; hedefli ×2 30/30.
+  - Tutmayanlar: GAyak 26 6762 µs (taban35 4626, +%46; G34b 7697); KESIN (22/30; 26 hendek askerleri düzeltildi ama yeniden
+    denenmedi; `KAYMA_KESIN=false`); **görsel kapı yine tutmadı** (son ort ~6,4; +1,5 hiçbir şeritte yok, en çok merdiven
+    Fatih +1,17).
+  - İnceleyicilerin ortak bulgusu (iki sürümde de): taşıyarak/konuşarak yürüme ve kalkışta işaret yerde kalırken ayak
+    100–150 px ileride (kök kesinleşmedi); Nihat2 inişte sahanlık kenarında burun sürünüyor; Fatih yokuş/merdiven
+    "çömelik, emekler gibi"; yürürken dönüş sonunda basılı ayak kayıyor.
+  - BENİM BAKIŞIM (şeritler tam boy): Fatih oyun kamerasında yokuşta ve merdivende öne kapanık, dizler kırık; deney
+    sahnesinde düz zeminde de. **Kökü el-kol y alanında bulundu:** Fatih walk klibinde kökün 1,98 boy ilerleyip başa
+    ışınlanması (v_walk 0,07 → walk 2,2 tavanında) + 1/30 sn donma; y'nin `_dongu_duzelt`'i ile "s2 fatih yürü 1,6"
+    taban 2 → 7 (çömelik poz gitti). Ayrıca y eşiği (koşu ağır çekimi) ayak kaymasının bir kısmının kökü. Yani yere basma
+    sorununun yarısı klip/hız tarafında; G34'ler IK'da kaldıkça görsel fark çıkmıyor.
+  - KARAR: G34'ü ayrı turda sürdürmüyorum. El-kol bitince birleşik ağaçta (G34c + y + ötekiler) ayak şeritleri yeniden
+    çekilir ve puanlanır; kalan kayma kökü (taşıma/konuşma yürüyüşü, inişte burun sürtmesi, dönüş sonu) BİRLEŞİK ağaçta
+    klip+hız+IK tek sahipte çözülür (yerel ya da G34d; y'nin hız/döngü parçaları ve G34c birlikte).
+  - Yan gözlem: 26 oyun kamerasında sol altta 4'lü turuncu düz renkli sekizgen prizma kümesi ve alt kenarda büyük
+    turuncu düzlem (kamerayla birlikte gidiyor; birinci şahıs eldeki eşya olabilir) → KUTU YASAĞI, birleştirmeden sonra kök.
 
 ## A. Son taşıma (1 yardımcı, ≈3–4 saat)
 1. **8y**: siper kenarında çömelen asker yerden 18 cm havada. Kök neden bulunacak, tek zemin yapılacak; sonra 8y yeni sete
