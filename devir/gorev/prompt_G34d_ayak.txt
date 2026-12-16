@@ -15,6 +15,16 @@ Merdiven ölçüsü iyileşti (burun taşması 20–35 → 1–4 cm), dönüşte
 - Yürürken dönüşte basılı ayak dönüşün sonunda kayıyor (a 4–5); yerinde dönüşte ayaklar yakın/hafif çapraz.
 - Koşu 2,0–2,4 m/sn'de kayma ("paten"), çocukta kayma, SHARD 2 `ayak_kayma` oynak.
 
+## Birleşmede açık kalan ve SENİN baktığın noktalar (ön çözüm notları)
+- W19Y `_govde_duzelt` (gövde salınımı) ile G34b `klip_duzelt.gd` SALINIM_K ikisi de Fatih'in yürüyüşüne dokunuyor: üst üste mi?
+- W19Y `_dongu_duzelt` (kök kayması/evre) ile G34 `_hip_sabitle`: aynı kayma iki kez mi düzeltiliyor?
+- `_kosu_mu` artık G34'ün süzülmüş hızıyla (`v = _v34`) çağrılıyor: koşu eşiği/aşım (KOSU_GIR/CIK/ASIM) bu hızla doğru mu?
+- Konuşurken DURMA anında ayak kayması (W19 K1 çürütücüsü: p_yuru_b0.3) — konuşan duranın alt bedeni katman 1'de.
+- Tepki klibi (emote) sürerken `_yon34`/`_gecis_t` güncellenmiyor: klip bitip yürüyüşe dönüşte sıçrama/kayma var mı?
+- El-kol alanlarının son çürütücü turları (sına 3) bu taban kurulurken sürüyordu. Ek bilgi/değişiklik olursa
+  `wip/aa27fix` dalına `docs/_ajan/gorev/G34d_ek.md` olarak koyarım: HER FAZ BAŞINDA `git fetch -q origin wip/aa27fix &&
+  git show FETCH_HEAD:docs/_ajan/gorev/G34d_ek.md` (yoksa ek yok) ve yazanı uygula.
+
 ## SEN TEK SAHİPSİN
 Bu turda `_animasyon` (yürü/koş eşiği, `_kosu_mu`, `speed_scale`, G34 hız eşlemesi `_v34`/`f_hedef`/kadans), klip düzeltmeleri (`klip_duzelt.gd`, `_dongu_duzelt`, `_dikis_zamanla`, `_govde_duzelt`, `_hip_sabitle`) ve GAyak/IK (`g_ayak.gd`, `ayak_denet.gd`, `unclip.gd` zemin sorgusu) SENİN: kaymanın kökü hangisindeyse orada düzelt. W19Y'nin bayrakları (GDERI_DONGU0/ESIK0/GECIS0/BOSCESIT0/KOSUCIKIS0/HIZLIGIR0/KOSUKALIS0/SALINIM0/LASONUM0/DIKIS0) ölçüm için kullanılabilir. W19Y'nin `klip_dongu` testi (`tests/_karakter/klip_dongu.tscn`, KLIPDONGU hata 0) GERİLEMEZ; W19 K1'in konuşarak yürüme/duruş davranışı ve kol katmanı (k1, `kol_ayri`, `_w2k`) DEĞİŞMEZ (yalnız bacak/leğen/ayak satırlarına dokun).
 
