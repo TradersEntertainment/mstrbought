@@ -146,3 +146,15 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
 - Doğrulama koşuyor: /root/is/w19/birlesik/e5/dogrula.sh (projG = A43 betikleri + hud kancası; parse, YUZTEST, reg üçlüsü,
   ci.sh pA43 20 bölüm/çeşit). Temizse → wip/aa27fix.
 - #41 onarım 5: yeni ajan (projT), rapor t4/rapor.md "Onarım 5".
+
+## A43 gönderildi + #41 onarım 5 incelemesi (16 Ara ~19:30)
+- Doğrulama (projG = A43): PARSECHECK 400, YUZTEST PASS (158/156), ELESYA/AYAKKAYMA×3/KLIPDONGU hata 0, ci pA43 21 bölüm/çeşit
+  hepsi pass, err/kavrama/digerdus 0 → d37de785a wip/aa27fix'e GÖNDERİLDİ.
+- Görsel kapı (el-kol + yere basma): kapi/kapiA43 (projG'den kur.sh), çekim kapi/s43/cek.sh (10a, 12:nihat, 3, 43o, 13:city, 26),
+  ölçüt kapi/s43/olcut.md (ağız ve Theodoros yeni hariç). Puanlayıcılar çekim bitince (Workflow, yuva sınırı: sırayla).
+- #41 onarım 5 (t4/rapor.md): GECIS 0, kutu 0, yürüme/wave/surprise ÖNCE ile aynı; başarım 2,04× (eski 2,01×).
+  Benim tam boy bakışım (t4/m5k kırpımlar): shrug k1–k25 çan toplanmış dar kanat (5–6), 15 fps arms_cross çıkışı çan yana açık
+  sert kanat ~1,5 sn (5). İkisi de ÖNCE'nin ışınladığı "tuzak" yerleri. → onarım 6 ajanı (projT): tuzak geçişi (en derin düzeyde
+  ≤2 karede kutu geçişi, sonra açılma) ya da daha iyisi; 8 montaj ≥7.
+- G33f Faz 0 TAMAM (d9f37a1b8): Fatih kökleri (diş yayı cep derin sırasının ardında, ağız içi yamalı normaller, biyik2 lila dudak
+  halkası, O/U köşe); Faz A sürüyor. Bekçi yeniden kuruldu.
