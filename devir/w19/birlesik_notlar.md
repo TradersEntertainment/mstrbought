@@ -16,3 +16,16 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
 - t: 3 çakışma, hepsi iki taraf (G34 _wa ilk kare + yen hazırlığı; ağ önbellek anahtarı G33 AGIZ_IC_SURUM + yen eki;
   seyrek karede yen güncellemesi sonra AYAKKAYMA ölçüsü). theodoros.glb + Color jpg (+.import) /root/is/w19/t/model/LISTE.txt'ten
   ağaca; .godot/imported'a /root/is/w19/t/imp'ten.
+
+## 16 Ara ~09:55 — birleşik taban kaydedildi (çalışma ağacına dokunmadan, plumbing)
+- C1 c2acc4783 = merge(ayak34c d1ea78c76, agiz33d tabanı dd549464b), çakışmasız. C2 8e61ee542 = el-kol (liste.txt, 63 dosya)
+  + Theodoros. Gönderildi: `wip/aa27fix` ve `wip/ayak34d` (G34d tabanı). Yerel `yerel/aa27fix` hâlâ ff6dec27c: Workflow
+  (deneme projeleri asıl ağacın assets'ine bağlı) bitince `git merge --ff-only 8e61ee542` + `.godot/imported` theodoros
+  (`/root/is/birles19/imp/.godot/imported/theodoros*`) + G33c yüz GLB içe aktarma.
+- Theodoros: t alanının GLB'si ff6dec27c modelinden üretilmişti; G33c 156 modelin ağzını değiştirdiği için (theodoros.glb
+  2376976 -> 2398472) aynı araç G33c GLB'sine yeniden koşuldu (`yen_ici.py`, md5 db6cde1a, doku d3f2e401 t ile aynı).
+  Oyunda yen imzası 814 / (0,08125; 0,454265; -0,075486) birebir (yen_olc, /root/is/birles19/thp). KURAL: G33d
+  theodoros.glb'yi yeniden üretirse birleştirmede yen_ici.py yeniden koşulur ve imza denetlenir.
+- Ağırlık uçurumu (k2v3 ÖNEMLİ): `_jw_yumusat` (JW_YON_HIZ 6/sn, GDERI_JWYUM0) yalnız bilek yönelimi bloğunda. psoh_q
+  ölçüsünde nihat2 11,700 olayı el/ön kol 24,7 -> 6,1 derece; ELESYA 0, AYAKKAYMA 3/3 0, KLIPDONGU 0, parse 400.
+- G34d açıldı: session_01RAjzxLTN9Pa1Nqmf2PkXz1 (`wip/ayak34d`); ek bilgi `wip/aa27fix:docs/_ajan/gorev/G34d_ek.md`.
