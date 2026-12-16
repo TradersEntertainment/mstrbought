@@ -90,3 +90,13 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   0,42 m (#38 kökü, 53965bf6c'de gitti); kalan: her seferinde _el_karis = 1,0 (karışımın İLK karesi), _devir_veren, _devir_w 1.
   Okumadan vermeye geçişte (VARIS_DIK, tutuş değişimi) hedef düzeyinde karışımın başı = son çizilen el; IK o pozu 0,6-1,7 cm
   ıskalıyor (uzat 1,000). İz: projX (KVIZ/EKHIZ).
+- 17:20 #44 KÖK + DÜZELTME: başarısız karelerde EKHIZ yok → hedef karışımı (_el_hedef_karis) hiç çalışmamış. Genel eşya
+  kavrama dalında (g_deri ~5266) yalnız `_el_yaklas` iken çağrılıyordu; veren Fatih'te (DEVIR_KOL) kemik slerp'i
+  (_el_karis) eli son çizilen poza çekerken kv_P yeni tutuşta kalıyordu. Düzeltme: kavrama varken her karışım hedefte
+  (`TUT_HEDEF_KARIS`, GDERI_TUTKARIS0=1 eskisi; esya bayrağı yalnız yaklaşan alanda). projX 12 ""/leblebi ×12: 24/24 kv=0
+  (önce ~%30); KVIZ uc en çok 0,0066 (normal tutuş). Denetim gevşetilmedi.
+  KAYIT A 28429cfa5 (e7: _anlik_gecerli, omuz_erim absf, #44) + birleşme M 5b311e511 (A + G34d 421568ae1; ağaç cf074ae1 =
+  projG betikleri, fark yalnız hud kancası/deneme araçları). Doğrulama projG'de: ci pG8 (12×9, 10a×3, 3, 9, 4, 10z, 14,
+  17, 26, 20) + regG8.
+- G33e Faz A TAMAM (wip/agiz33e 265e4f52): dolgu33e (yutulan ünlü), E çenesi 0,68, Fatih dudak biyik2, ağız içi renk,
+  uzak kamera kontrastı, figüran sohbet. Ara puan Fatih 43o 6/6/4 (≥7 değil); 12 oyun / Hikmet 2-3 değişmedi.
