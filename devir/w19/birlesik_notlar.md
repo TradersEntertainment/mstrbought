@@ -39,3 +39,11 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   0,56–1,08 m/s (ölçüt ≤ 1,0; riza 0,83, ölçüt ≤ 0,6), bas2 0,60–1,32; jest=0 ile 0,14–0,37 (katman geçişi iyi). Konuşarak
   duruş ayak 0,1–0,7 cm, kon>yürü 2,3–5,8 cm (G34c kilidiyle; K1 çürütücüsünün 52 cm'si G34'süz HEAD'deydi). Fatih
   konuşarak yürüme ayak 21 cm (bilek ölçüsü; G34d alanı). KALAN: satır başı el hızı sınırda (görsel kapıda bak), SW_SOL_A.
+- 13:20 E sına3 GEÇMEDİ → birleşik ağaçta düzeltildi, wip/aa27fix a7d7a61cf. (1) e0 tepki sonu bilek: E tek başına 27 cm;
+  birleşik ağaçta (M'nin tepki çıkışıyla) zaten 8,7 cm, düzeltmeden sonra 10,0 (≤ 25). (2) Kalabalık 30 kişi: sabit işlem
+  sırasında öndeki kollar TABAN_BUTCE'yi her kare bitiriyordu → adil sıra (önceki karede geri çevrilen önce), TABAN_ZORLA
+  0,6 sn muafiyet, geri çevrilen kolun tabanı inmez (GDERI_SARKADIL0 eskisi). >%10 örnek tohum 3: %3,3 → %0,1, tohum 19:
+  %2,4 → %0,3 (bütçesiz %0,1); tek örnekli kalan fatih L %34 / 4,1 cm t 9,0 (bütçesizde yok; ZORLA 0,4 değiştirmedi).
+  (3) Düzeltme gerek değişirken klibin açı değişimiyle devreye girmez (GDERI_SARKGEC0): birleşik ağaçta konuşma başı/sonu
+  tek kare zaten 4-5,5 cm (E tek başına 18), d19B azap L 5,5 → 1,1; tepki (esA) birebir. Maliyet 20 kişi 3x aralıklı:
+  değişmedi (gürültü içinde). Gerileme: parse 400, ELESYA 0, AYAKKAYMA 3x0, KLIPDONGU 0. Araçlar /root/is/w19/birlesik/e4.
