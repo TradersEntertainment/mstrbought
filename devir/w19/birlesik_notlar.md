@@ -82,3 +82,11 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   küçük): (1) seyrek 2 kişide atlanan karede el_cizilen iki güncelleme eski anlık görüntüyü veriyordu (1-2 cm gecikme) →
   `_anlik_gecerli` (_kol_anlik koyar, _son_ic sonrası düşer); (2) omuz_erim aynada (GDERI_AYNA, isteğe bağlı) eksi erim →
   absf. projE + projM'de; parse PASS. Doğrulama koşuyor: reg_E7 + rendered x12r_pE4 + x10a_pE4.
+- 16:30 G34d BİTTİ (wip/ayak34d 421568ae1): temas kayması 35-121 → 1,5-4 cm, AYAKKAYMA 415 → 181, kapı 10/27 (Fatih duruşu
+  c 2-4 tabanla aynı; merdiven işaret aracı). projG = projE + G34d (git merge-file temiz). Ölçü (tests/_ayak34d/olc.sh, 32
+  durum) projG ≈ projG0 (yalnız G34d) birebir: birleşme ayağı bozmuyor. Fatih duruşu ayrı iş (#43; ölçüde diz/gövde
+  Nihat'tan farklı değil, yan açıklık 0,43-0,46 m).
+- CI engeli (#44): 12 ""/leblebi başsız ~%30 KAVRAMAAUDIT fatih çimdik (uc 1,1-1,7 cm, avuç ≤ 2,6 cm). a7d7a61cf/8e61ee542'de
+  0,42 m (#38 kökü, 53965bf6c'de gitti); kalan: her seferinde _el_karis = 1,0 (karışımın İLK karesi), _devir_veren, _devir_w 1.
+  Okumadan vermeye geçişte (VARIS_DIK, tutuş değişimi) hedef düzeyinde karışımın başı = son çizilen el; IK o pozu 0,6-1,7 cm
+  ıskalıyor (uzat 1,000). İz: projX (KVIZ/EKHIZ).
