@@ -12,3 +12,7 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   TEPKI_CIKIS/yumuşak dalı önce, sonra y'nin boşta en yakın evre dalı, sonra y _cikis_karisim; _olc_anim: G34 h_en/h_cok
   + m ust; @yol_ = (h_cok-h_en); bos: (BOSTA veya tepki klibi) ve env, veya @kok_. rig.gd: emote_hazir + katman1.
   DENETLE: tepki klibi sırasında _yon34/_gecis_t güncellenmez (kısa); Fatih tepki klibinde @kok_ ile KLIP_KALCA.
+- k2: temiz. yük: temiz.
+- t: 3 çakışma, hepsi iki taraf (G34 _wa ilk kare + yen hazırlığı; ağ önbellek anahtarı G33 AGIZ_IC_SURUM + yen eki;
+  seyrek karede yen güncellemesi sonra AYAKKAYMA ölçüsü). theodoros.glb + Color jpg (+.import) /root/is/w19/t/model/LISTE.txt'ten
+  ağaca; .godot/imported'a /root/is/w19/t/imp'ten.

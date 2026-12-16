@@ -487,7 +487,7 @@ index 7138a5d..ee99807 100644
  	page.remove_meta("goster_alici")
  	await fatih.receive_item(m2, at, read)
 diff --git a/a/scripts/npc/g_deri.gd b/proj/scripts/npc/g_deri.gd
-index 32b31d2..66f5548 100644
+index 32b31d2..d30d600 100644
 --- a/a/scripts/npc/g_deri.gd
 +++ b/proj/scripts/npc/g_deri.gd
 @@ -54,6 +54,48 @@ const OKU_INCE := 0.008
@@ -1346,7 +1346,15 @@ index 32b31d2..66f5548 100644
  	_imza = imza + by * 7.0 + kisi.global_position.y * 3.0
  	return dis or absf(_snap[k] - by) > 0.002
  
-@@ -816,14 +1526,25 @@ func _kur() -> void:
+@@ -756,6 +1466,7 @@ func _kur() -> void:
+ 	_kol_k = float(orn["kol_k"])
+ 	_el_k = float(orn["el_k"])
+ 	_bas_k = float(orn["bas_k"])
++	_yen_iskelet()
+ 	_etek_agirlik()
+ 	_kucuk_iskelet()
+ 	for i in skel.get_bone_count():
+@@ -816,14 +1527,25 @@ func _kur() -> void:
  	for an in ["idle", "walk", "run", "standing_relax", "look_around"]:
  		if ap.has_animation(an):
  			ap.get_animation(an).loop_mode = Animation.LOOP_LINEAR
@@ -1372,7 +1380,1282 @@ index 32b31d2..66f5548 100644
  	_hepsi.append(self)
  	if not _bagli:
  		_bagli = true
-@@ -2648,6 +3369,18 @@ func _hazirla() -> void:
+@@ -836,6 +1558,10 @@ func _kur() -> void:
+ 	if _ayak34 and _bacak_anim_mi():
+ 		_wa = 1.0
+ 		_wa_ilk = false
++	# W19 adım 18 (onarım 2): yen hazırlığı (çan köşeleri, kutu durakları; ~18 ms) kurulum karesinde: ilk görünen karede
++	# takılma yapıyordu (çürütücü tv2)
++	if not _yen.is_empty() and not _yen_hazir:
++		_yen_hazirla()
+ 	kurulan += 1
+ 	kurulum_us += Time.get_ticks_usec() - t0
+ 	if not _uyarildi.has("+" + ad):
+@@ -953,6 +1679,15 @@ static func _glb_imza(a: String) -> String:
+ 		var s := str(Yuz.Veri.M.get(a, {})).md5_text()
+ 		if f:
+ 			s = "%d-%s" % [f.get_length(), FileAccess.get_md5(yol)]
++		elif not OS.has_environment("GDERI_AGIMZA0"):
++			# W19 adım 18 (çürütücü tv1): dışa aktarılmış oyunda GLB yok, imza yalnız yüz verisinin özetiydi: yüz verisi aynı
++			# kalan model değişikliğinde (yen dokusu) eski ağ önbellekten okunuyordu. İçe aktarılmış sahnenin özeti eklenir
++			# (.import'un remap yolu; pck'de okunur)
++			var cf := ConfigFile.new()
++			if cf.load(yol + ".import") == OK:
++				var ic := str(cf.get_value("remap", "path", ""))
++				if ic != "" and FileAccess.file_exists(ic):
++					s += "-" + FileAccess.get_md5(ic)
+ 		_glb_md5[a] = s
+ 	return _glb_md5[a]
+ 
+@@ -983,6 +1718,9 @@ func _etek_agirlik() -> void:
+ 		# G31 (DÜZELTME 3): anahtar GLB içeriğini de kapsar (yüz aracı GLB'yi yerinde değiştirir)
+ 		var key := "%s|%s|%d|%.3f|%s|%d|%d|%.3f|%.3f|%d|a%d" % [ad, mi.name, int(etek), en, _glb_imza(ad), int(dissiz), int(el), _el_k,
+ 			_bas_k, int(bp), Yuz.AGIZ_IC_SURUM]
++		# W19 adım 18: yen sarkıtma ağırlıkları ağa girer (dışa aktarılmış oyunda kod özeti boş: anahtar ayrı)
++		if not _yen.is_empty() and mi == _yen_mi:
++			key += "|yen%d" % _yen.size()
+ 		var yeni: Mesh = _etek_ag.get(key)
+ 		if yeni == null:
+ 			yeni = _ag_diskten(key, mi)
+@@ -1136,7 +1874,11 @@ static var _ag_tuz := ""
+ 
+ static func _ag_yol(key: String) -> String:
+ 	if _ag_tuz == "":
+-		_ag_tuz = str(SURUM) + FileAccess.get_md5("res://scripts/npc/g_deri.gd") + str(Engine.get_version_info()["string"])
++		var kod := FileAccess.get_md5("res://scripts/npc/g_deri.gd")
++		# W19 adım 18: dışa aktarılmış oyunda betik ikili (.gdc): .gd özeti boştu, kod değişikliği önbelleği geçersiz kılmıyordu
++		if kod == "" and not OS.has_environment("GDERI_AGIMZA0"):
++			kod = FileAccess.get_md5("res://scripts/npc/g_deri.gdc")
++		_ag_tuz = str(SURUM) + kod + str(Engine.get_version_info()["string"])
+ 	return AG_DIZIN.path_join((key + _ag_tuz).md5_text() + ".res")
+ 
+ 
+@@ -1236,6 +1978,9 @@ func _etek_kur(mi: MeshInstance3D, etek := true, en := 1.0, dissiz := false, el
+ 		var bo: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+ 		var we: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+ 		var bpv := bo.size() / maxi(v.size(), 1)
++		# W19 adım 18: çan ağırlığı yen evrelerine (EN'den önce: rampa özgün konumla)
++		if not _yen.is_empty() and bpv > 0 and mi == _yen_mi:
++			_yen_agirlik(v, bo, we, bone_of, m)
+ 		if en != 1.0:
+ 			_en_uygula(v, bo, we, bone_of, m, en)
+ 			arr[Mesh.ARRAY_VERTEX] = v
+@@ -1346,6 +2091,1214 @@ func _etek_kur(mi: MeshInstance3D, etek := true, en := 1.0, dissiz := false, el
+ 	return out
+ 
+ 
++## W19 (plan adım 18, onarım 1) YEN SARKITMA: Theodoros'un geniş (çan) yenleri Tripo'da T-pozun yerçekimine göre biçilmiş;
++## ön kolla katı döndükleri için kol inince ya da öne gelince çan yatay bir kumaş şeridi olarak gövdeye ve L kalçadaki
++## parşömen kutusuna uzanıyordu (çürütücü tv1, 10a konuşma: L yen dudağı kutuya 10/24 karede 2,9 cm). Modelde sabit
++## döndürme (yen_sarkit L70) kökü çözmedi: 150 karelik tarama (10a, 23, tepki stüdyosu, okuma; w19/t arac2/pol4.py) her
++## karede kutudan uzak tek L açısını +140° buldu ama o açıda dinlenmede L yeni 63 cm'ye açılıyor (özgün 44, R 43,5: "kol
++## çok açık"); L+90/R-90 simetrik (50/52 cm) ama 10a konuşmada 13/24 kare kutuda; L70 dinlenmede L'yi ~5 cm dışa itip
++## simetriyi bozuyordu (önden 227/224 -> 258/224 px). Çanın yönü POZA bağlı olmalı.
++## Çözüm: ön kolun bükülme kemiğine (ForearmTwist02, ekseni ön kol) bağlı YEN_EVRE yen kemiği (kendi ekseni çevresinde
++## dönen kardeşler, k. evre φ·k/YEN_EVRE). Çan köşelerinin ön kol/el ağırlığı yen_sarkit'in rampasıyla (dirsekte 0, t 0,45'te
++## tam; bilekte eksene yakın et ve el dönmez) evrelere aktarılır (_yen_agirlik, ağ kurulurken). Her karede φ:
++##   hedef 0 (Tripo yönü: dinlenme silueti ve bütün kutusuz pozlar özgünle aynı, simetrik); kutuya giren açılar yasak:
++##   kutu çanın yoluna girince çan en yakın serbest açıya itilir, kutu çekilince kritik sönümlü yayla (YEN_OMEGA) 0'a
++##   döner, dönüşte yasak bölgenin sınırında durur (kutu iki kapsülle örtülür, çan köşeleri ön kol çerçevesinde silindirik
++##   koordinatla: yasak açı aralıkları analitik).
++##   Hedef olarak yerçekimine sarkıtma (her karede çanı aşağı döndürmek) denendi, bırakıldı: okumada ve jestte ön kollar
++##   karnın 10-15 cm önünde yatayken sarkan çan karnı ve kemeri kesiyordu (R -25..-50 sabit dönüşte kemer çevresinde kırık
++##   yeşil parçalar, w19/t ok/m_s70_25.jpg). Yerçekimi yalnız kutudan kaçışın yanını seçer (YEN_YERCEKIM).
++## GDERI_YENSARK0=1: kapalı (kemik, bağ, ağırlık eklenmez; ağ önbelleği anahtarı da eskisi).
++## Kutu (GDeri ağ uzayı, döküm tests/_w19t/ag_dok + arac2/deg.py, 315 köşe, özgün GLB'den renkle seçim tv1 kutu_olc ile
++## aynı; boy 47,8 cm): yassı (kesit ~5 × 3 cm). İki paralel kapsül: merkez çizgisi, eksen (aşağı), t aralığı, iki çizginin
++## merkezden kayması (kesitin geniş yönünde), yarıçap. Uydurma bütün kutu köşelerini 0,0202 birimde örter (tek kapsül en iyi
++## 0,0292; eksen çevresinde 0,0316). Tek kalın kapsülle 10a konuşma #03'te bütün açılar yasak çıkıp çan kutuda kalıyordu
++## (6 köşe 1,9 cm), gerçek LBS taramasında +52..+84 ve +120..+160 serbestti (arac2/yen_kaba.py).
++## Kutu kalça ile bel arasında bükülür (ağırlıkları ThighTwist/Spine/Waist): çizgiler her karede kutu köşelerinin kendi
++## derisiyle taşınır (_yen_hazirla: YEN_KUTU_DURAK durak × iki yan; durak noktası = o bant-yan köşelerinin deri ağırlıklı
++## ortalaması + dinlenmedeki kayması). Yarıçap 0,0225: 101 pozda (10a oyun içi 53, tepki stüdyosu 48) kutu köşelerinin
++## çizgilere en büyük uzaklığı 0,0217 (bant ortalamalı 3 durakla 0,0322: 10a'da 34/315 köşe dışarıda kalıyor, serbest
++## sanılan açıda çan köşesi kutuya 0,6-1,4 cm giriyordu; arac2/yen_sim.py, kap_kont2)
++const YEN_SARK := {"theodoros": [Vector3(0.0918, 0.4412, -0.0772), Vector3(0.041, -0.962, -0.268), -0.110, 0.125,
++	Vector3(-0.00502, 0.00331, -0.01264), 0.0225]}
++## MODEL BAĞI (onarım 2; çürütücü tv2 küçük: "kutu sabitleri elle oturtulmuş, modele bağlı denetimsiz"): YEN_SARK
++## seçiminin (durak başına, iki yan) köşe sayısı toplamı ve ortası (ağ uzayı) yüklemede ölçülür (GDERI_YENIMZAYAZ=1
++## yazar). Sapma (sayı YEN_IMZA_PAY[0] oran, orta YEN_IMZA_PAY[1] ağ birimi) modelin değiştiği demek: uyarı ve yen
++## sarkıtma kapalı (yanlış yerdeki kutuyla çarpışma hesaplamaktansa özgün davranış)
++const YEN_SARK_IMZA := {"theodoros": [814, Vector3(0.08125, 0.454265, -0.075486)]}
++const YEN_IMZA_PAY := [0.05, 0.005]
++## Kutu çizgisinin durak sayısı (uçlar dahil): 3 durakla bükülen kutunun örtüsü 0,0229, 5 ile 0,0217
++const YEN_KUTU_DURAK := 5
++## Evre sayısı: komşu evreler arası açı φ/YEN_EVRE; LBS'nin iki evre arasındaki köşede kesik daralması cos(φ/2/YEN_EVRE)
++## (φ 120°'de 3 evre: %6, rampada t 0,2-0,45; tek evrede %50: dirsekte boru çöküyordu)
++const YEN_EVRE := 3
++## yen_sarkit.py ile aynı rampa (ön kol boyu birimi, dirsekten): ölçüsü orada (dikiş ayrılan 0; bilek derisi elle hizalı)
++const YEN_T_RAMPA := Vector2(-0.05, 0.45)
++const YEN_BILEK_T := Vector2(0.85, 1.0)
++const YEN_BILEK_R := Vector2(0.25, 0.4)
++const YEN_T_EL := 1.05
++## Yay açısal hızı (rad/sn, kritik sönüm): ~0,6 sn'de yerleşir (kumaş gecikmesi; 15 fps ölçümde kare başına en çok ~25°)
++const YEN_OMEGA := 8.0
++## Çanın dönebileceği en büyük açı (rad, iki yana; 160°): 10a konuşmada kutunun serbest bıraktığı açılar +52..+84 ve
++## +120..+160 (arac2/yen_kaba.py, #03)
++const YEN_ACI_EN := 2.8
++## Yasak açı çizelgesinin adımı (rad, 2°)
++const YEN_ADIM := 0.0349
++## Kutu kapsülü örneklemesi: çizgi parçası (iki durak arası) başına örnek (örnek küreleri kapsülü √(ρ² + (aralık/2)²) ile
++## örter; aralık 0,0147 birim: 3 durak × 8 örnekle aynı sıklık, yarıçap 0,0237). Pay yok: kapsüller kutu köşelerini zaten
++## örter; ölçüt kutuya > 0,5 cm giren köşe 0 (tv1 kutu_olc). 101 pozda her 4°'lik serbest açıda kaba kuvvet LBS ile giren
++## köşe 0 (iki yan, yen_sim.py TUM)
++const YEN_KUTU_BOL := 4
++## Çan köşesi sayılan en küçük uzaklık (ön kol boyu birimi, EN'den önce; ölçüdeki yen sınıfıyla aynı: r > 0,3). İç boru ve
++## bilek eti (r < 0,25) çanın ağzının içinde kalır: 0,25 (EN'li) ile çanın ağzı kutunun üstünü örttüğünde (el kutunun
++## üstünde) iç köşeler bütün açıları yasaklayıp çanı kutuda bırakıyordu (arac2/yen_tani3.py)
++const YEN_R_EN := 0.3
++## Çan köşesi sayılan en küçük yen ağırlığı (evrelerin toplamı); kalanı (üst kol sızıntısı 0,03-0,10, bilekte el) her karede
++## gerçek pozuyla eklenir: ihmal edilince 10a konuşmada çan köşesinin yeri 9,6 cm'ye dek yanlış çıkıyordu (arac2/yen_tani2)
++const YEN_WY_EN := 0.5
++## Kısıta giren en küçük dönüş payı (f/wy: köşenin çanın açısıyla dönme oranı). Rampanın dirsek ucundaki köşeler (t < ~0,17)
++## φ'nin ancak üçte birince döner: kutuya değmeleri dönüşsüz özgün derinin dirsek temasıdır, onları kurtarmak için çan
++## 2,5-3 katı açıyla savrulur. Gülme (tepki stüdyosu laugh): tek dirsek köşesi (t 0,16, pay 0,33; kutu zarfında 3 mm)
++## -100..+56'yı yasaklayıp L çanını -100°'ye (kanat gibi yukarı) itiyordu; gerçek taramada bütün açılarda ölçü sınıfı
++## giren 0. 0,4 ile laugh serbest, 101 pozun hiçbir serbest açısında giren yok (yen_sim.py FMIN)
++const YEN_PAY_EN := 0.4
++## Takılı çanın bekleme süresi (sn): hedef açı serbest, arası kutuyla kapalı. Tepki stüdyosunda (laugh_2, wave_2) çan
++## kutunun öbür yanında -96°'de (kanat gibi yukarı) kalıyordu, hedef 0 serbestken; yayın zaman sabiti 1/YEN_OMEGA'nın iki
++## katı: jestte kutunun kısa geçişinde çan sallanmaz, kol çekilince düşer
++const YEN_TUZAK_SN := 0.25
++## SÜREKLİ KAÇIŞ (_yen_kacis; GDERI_YENKACIS0=1 eskisi): temas yanı aralığı (hücre), temastayken itişe ters ucun cezası
++## (hücre, 20°) ve kaçılmayan dar cebin genişliği (hücre, 8°). Benzetim (w19/t arac4/pol_sim.py): ceza 10 ile 30 aynı
++## sonucu veriyor; cep 0 ile 4 60 fps'te aynı, 4 cep kapanınca doğan geçişleri önlüyor
++const YEN_TEMAS_HUCRE := 2
++const YEN_TEMAS_CEZA := 10
++const YEN_CEP := 4
++static var YEN_KACIS0 := OS.has_environment("GDERI_YENKACIS0")
++static var YEN_TEKRAR0 := OS.has_environment("GDERI_YENTEKRAR0")
++## Serbest dönüşün (yay) en büyük hızı (rad/sn; GDERI_YENHIZ0=1 kapatır): 60 fps'te kare başına 6° (çürütücü tv2
++## ölçütü "60 fps'te kare başına en çok ~6°"). Kritik sönümlü yayın tepe hızı ω·x0/e: yalnız |x0| > 122°'den
++## dönüşte bağlar. Stüdyo 60 fps birak'ta L 134,5°'den dönüş kare başına 7,4° ölçüldü (w19/t st/f60)
++const YEN_HIZ_EN := TAU
++static var YEN_HIZ0 := OS.has_environment("GDERI_YENHIZ0")
++## Kanıt atlamanın aralık payı (hücre)
++const YEN_DENE_PAY := 3
++## Kaçışta yerçekimi ağırlığı (rad / birim): itilen çan iki yandaki en yakın serbest açıdan bedeli küçük olana geçer;
++## bedel = yol (şimdiki açıdan oraya + oradan hedefe, rad) + YEN_YERCEKIM·(1 − s), s = çan köşelerinin ortalama radyal
++## kaymasının yerçekimi yönüne izdüşümü / boyu (+1 çan tam aşağı sarkık, −1 tam yukarı). Yalnız yolla 10a konuşmada (L eli
++## kutunun üstünden kalkarken) çan kutunun "yukarı" yanına -48° (s −0,52) ve -124°'ye (s −0,92) kaçıp kanat gibi kalkıyor,
++## sonraki karede +120'ye savruluyordu (w19/t arac2/bk/y10g konus2 #1-#3). Kare dizisi benzetimi (Python eşi, y10g, y10f,
++## okuma, tepki stüdyosu 48 poz): 0,68'den büyük ağırlık bu kareleri aşağı yana (+96, +106; s +0,9) alıyor (benzetimde
++## 0,8 ile tepki stüdyosu jest0_1 tek pozda -120'ye kalkıyordu). Okumada L çanı kutunun dışına aşağı sarkıyor (+121,5;
++## yalnız yolla -36°: el üstünde kalkık astar); kemerin/kutunun önü açık, KESISIM sol diğer geçiş 162 -> 136 mm
++## (w19/t ok/pm_iz3)
++const YEN_YERCEKIM := 1.2
++## Ağırlığın evre dışı payının kaydırabileceği en büyük uzaklık (ağ birimi; kaba eleme için, üst sınır)
++const YEN_KAYMA_EN := 0.08
++## Durgun kısa yolun denendiği en büyük |φ| (rad, ~11°): ötesinde δ (0,19·|φ|) kanıtı hep başarısız kılar
++const YEN_DURGUN_ACI := 0.2
++## Durgun kısa yolun öbek ızgarası (ağ birimi, ~16 cm dünya) ve kayan nokta payı (_yen_hucre_bos)
++const YEN_OBEK := 0.08
++const YEN_OBEK_PAY := 1e-4
++## Yasak çizelgesinin aday ızgarası (_yen_yasak). Başarım (yen_olc stüdyosu, --fixed-fps 15, 420 güncelleme; w19/t olc/sure*):
++## ızgarasız (yükseklik sırası + evre dışı payın en büyük kayması kadar pencere) kare başına 3950 köşe-örnek yinelemesi,
++## yalnız ~190'ı aralık üretiyordu; _yen_guncelle ortalama 2,4-3,1 ms, en çok 10 ms (bütün GDeri işinin ~%85'i).
++## Hücre rk·(1 + YEN_IZ_PAY): |fark| < rk iken komşu hücre garantisi kayan nokta yuvarlamasına karşı paylı.
++## Anahtar = (satır + OF)·EN + sütun + OF, girdi = anahtar·K + köşe (PackedInt64Array, yerel sıralama + bsearch)
++const YEN_IZ_PAY := 0.001
++const YEN_IZ_OF := 1000
++const YEN_IZ_EN := 2048
++const YEN_IZ_K := 4096
++
++var _yen: Array[Dictionary] = []     # yan başına: tw, kem, boy, phi, v, ilk + çan dizileri (_yen_hazirla)
++var _yen_mi: MeshInstance3D = null
++var _yen_hazir := false
++var _yen_kare := -1
++var _yen_kutu: Array = []            # durak × yan: [kayma, [[kemik, Σw·v/N, Σw/N], ...]] (_yen_hazirla)
++var _yen_kk := PackedInt32Array()    # kutu kemikleri; durak başına girdiler _yen_kb[g].._yen_kb[g+1]: yerel kemik, nokta, ağırlık
++var _yen_kl := PackedInt32Array()
++var _yen_kp := PackedVector3Array()
++var _yen_kw := PackedFloat32Array()
++var _yen_kb := PackedInt32Array()
++var _yen_bag := {}                   # kemik → bağ pozu (yen ağının derisi)
++static var _yen_skin := {}
++static var _yen_sifir := PackedByteArray()
++## Poz imzası (_yen_atla): yen hesabının dayandığı kemikler (iki yanın ForearmTwist02'si, evre dışı ağırlığın kemikleri,
++## kutu çizgilerinin kemikleri; _yen_hazirla) ve son yen güncellemesindeki küresel pozları. GDERI_YENIMZA0=1: eskisi
++## (atlanan karede yalnız yay oynarken)
++var _yen_imza_kem := PackedInt32Array()
++var _yen_imza_son: Array[Transform3D] = []
++static var YEN_IMZA0 := OS.has_environment("GDERI_YENIMZA0")
++
++
++static func yen_acik(a: String) -> bool:
++	return YEN_SARK.has(a) and not OS.has_environment("GDERI_YENSARK0")
++
++
++## Kemikler (iskelet örneğe özgü) ve bağlar (Skin paylaşımlı: model ve ağ başına bir kez kopyalanır, _kucuk_iskelet gibi).
++## Adlar "Forearm" içerir: EN (_en_uygula) ve kol astarı onları ön kol sayar.
++func _yen_iskelet() -> void:
++	_yen.clear()
++	if not yen_acik(ad):
++		return
++	var mi: MeshInstance3D = null
++	for c in model.find_children("*", "MeshInstance3D", true, false):
++		if (c as MeshInstance3D).mesh != null and (c as MeshInstance3D).skin != null:
++			mi = c as MeshInstance3D
++			break
++	if mi == null:
++		return
++	var key := "%s|%s" % [ad, mi.name]
++	var sk: Skin = _yen_skin.get(key)
++	var yeni := sk == null
++	if yeni:
++		sk = mi.skin.duplicate()
++	for yan in ["L_", "R_"]:
++		var tw := skel.find_bone(yan + "ForearmTwist02")
++		var fa := skel.find_bone(yan + "Forearm")
++		var el := skel.find_bone(yan + "Hand")
++		if tw < 0 or fa < 0 or el < 0:
++			continue
++		var bag := -1
++		for b in sk.get_bind_count():
++			var bi := sk.get_bind_bone(b)
++			if bi < 0:
++				bi = skel.find_bone(sk.get_bind_name(b))
++			if bi == tw:
++				bag = b
++				break
++		if bag < 0:
++			continue
++		var kem := PackedInt32Array()
++		for e in YEN_EVRE:
++			var nm: String = yan + "ForearmYen%d" % (e + 1)
++			var bi := skel.get_bone_count()
++			skel.add_bone(nm)
++			skel.set_bone_parent(bi, tw)
++			skel.set_bone_rest(bi, Transform3D.IDENTITY)
++			skel.reset_bone_pose(bi)
++			kem.append(bi)
++			if yeni:
++				sk.add_named_bind(nm, sk.get_bind_pose(bag))
++		var boy := skel.get_bone_global_rest(fa).origin.distance_to(skel.get_bone_global_rest(el).origin)
++		_yen.append({"yan": yan, "tw": tw, "kem": kem, "boy": boy, "phi": 0.0, "v": 0.0, "tuzak": 0.0, "ilk": true})
++	if yeni:
++		_yen_skin[key] = sk
++	mi.skin = sk
++	_yen_mi = mi
++
++
++## Çan köşelerinin ön kol/el zinciri ağırlığı evrelere (_etek_kur'da, EN'den önce: rampa özgün konumla, yen_sarkit gibi).
++## Evre 0 = eski ağırlık; s = YEN_EVRE × rampa, köşe ⌊s⌋ ve ⌊s⌋+1. evreler arasında; zincir dışı ağırlık (üst kol) yerinde.
++func _yen_agirlik(v: PackedVector3Array, bo: PackedInt32Array, we: PackedFloat32Array, bone_of: Array, m: Transform3D) -> void:
++	var bpv := bo.size() / maxi(v.size(), 1)
++	for ys: Dictionary in _yen:
++		var yan: String = ys["yan"]
++		var yb := PackedInt32Array()
++		for bi: int in ys["kem"]:
++			var b := bone_of.find(bi)
++			if b < 0:
++				break
++			yb.append(b)
++		if yb.size() < YEN_EVRE:
++			continue
++		var E := skel.get_bone_global_rest(skel.find_bone(yan + "Forearm")).origin
++		var H := skel.get_bone_global_rest(skel.find_bone(yan + "Hand")).origin
++		var boy := E.distance_to(H)
++		if boy < 1e-6:
++			continue
++		var ax := (H - E) / boy
++		var zincir := {}
++		for b in bone_of.size():
++			var bi: int = bone_of[b]
++			if bi < 0 or yb.has(b):
++				continue
++			var nm := skel.get_bone_name(bi)
++			if nm.begins_with(yan + "Forearm") or nm.begins_with(yan + "Hand"):
++				zincir[b] = true
++		for k in v.size():
++			var d := m * v[k] - E
++			var t := d.dot(ax) / boy
++			if t <= YEN_T_RAMPA.x or t > YEN_T_EL:
++				continue
++			var r := (d - ax * d.dot(ax)).length() / boy
++			var g := smoothstep(YEN_T_RAMPA.x, YEN_T_RAMPA.y, t) \
++					* (1.0 - smoothstep(YEN_BILEK_T.x, YEN_BILEK_T.y, t) * (1.0 - smoothstep(YEN_BILEK_R.x, YEN_BILEK_R.y, r)))
++			if g <= 1e-4:
++				continue
++			var pay := 0.0
++			for j in bpv:
++				if zincir.has(bo[k * bpv + j]):
++					pay += we[k * bpv + j]
++			if pay <= 1e-4:
++				continue
++			var s := g * YEN_EVRE
++			var e0 := mini(int(s), YEN_EVRE - 1)
++			var a := s - e0
++			var w := {}
++			for j in bpv:
++				var b := bo[k * bpv + j]
++				var ww := we[k * bpv + j]
++				if ww <= 0.0:
++					continue
++				if not zincir.has(b):
++					w[b] = w.get(b, 0.0) + ww
++				elif e0 == 0:
++					w[b] = w.get(b, 0.0) + ww * (1.0 - a)
++			if e0 > 0:
++				w[yb[e0 - 1]] = w.get(yb[e0 - 1], 0.0) + pay * (1.0 - a)
++			w[yb[e0]] = w.get(yb[e0], 0.0) + pay * a
++			var sirali := w.keys()
++			sirali.sort_custom(func(x, y): return w[x] > w[y])
++			var top := 0.0
++			for j in mini(bpv, sirali.size()):
++				top += w[sirali[j]]
++			for j in bpv:
++				if j < sirali.size() and w[sirali[j]] > 0.0:
++					bo[k * bpv + j] = sirali[j]
++					we[k * bpv + j] = w[sirali[j]] / maxf(top, 1e-6)
++				else:
++					bo[k * bpv + j] = 0
++					we[k * bpv + j] = 0.0
++
++
++## İlk güncellemede son ağdan (önbellekten de gelebilir): çan köşeleri ön kol bükülme kemiğinin çerçevesinde (t ekseni
++## boyunca, r eksene uzaklık, θ eksen çevresinde açı; dikiş kopyaları bir kez), yen ağırlığı wy ve dönüş payı f (Σ evre
++## ağırlığı × k/YEN_EVRE); evre dışı ağırlıklı köşelerin ağ konumu ve kemikleri (her karede gerçek pozla). Sıra wy·t'ye göre
++## (köşenin yerel yüksekliği: eksen çevresinde dönüşle değişmez). Kutu: iki çizgide YEN_KUTU_DURAK durak; durak noktası kutu
++## silindirindeki o bant-yan köşelerinin deri ağırlıklı ortalaması (üst Spine01/Waist, alt ThighTwist02/Calf) + kayma.
++func _yen_hazirla() -> void:
++	_yen_hazir = true
++	if not is_instance_valid(_yen_mi) or _yen_mi.mesh == null or _yen_mi.skin == null or not YEN_SARK.has(ad):
++		_yen.clear()
++		return
++	var sk := _yen_mi.skin
++	var bag_kemik := PackedInt32Array()
++	_yen_bag.clear()
++	for b in sk.get_bind_count():
++		var bi := sk.get_bind_bone(b)
++		if bi < 0:
++			bi = skel.find_bone(sk.get_bind_name(b))
++		bag_kemik.append(bi)
++		if bi >= 0:
++			_yen_bag[bi] = sk.get_bind_pose(b)
++	var yen_bag := {}
++	for i in _yen.size():
++		var kem: PackedInt32Array = _yen[i]["kem"]
++		for e in kem.size():
++			var b := bag_kemik.find(kem[e])
++			if b >= 0:
++				yen_bag[b] = [i, float(e + 1) / YEN_EVRE]
++	var kd: Array = YEN_SARK[ad]
++	var km: Vector3 = kd[0]
++	var ke: Vector3 = (kd[1] as Vector3).normalized()
++	var t0: float = kd[2]
++	var t1: float = kd[3]
++	var secim: float = (kd[4] as Vector3).length() + float(kd[5])
++	var en := 1.0 if ad in EN_KOL_YOK else en_carpan()
++	var hvn := (kd[4] as Vector3).normalized()
++	var kw: Array = []
++	for n in YEN_KUTU_DURAK * 2:
++		kw.append({})
++	var ksay := PackedInt32Array()
++	ksay.resize(YEN_KUTU_DURAK * 2)
++	var korta := PackedVector3Array()
++	korta.resize(YEN_KUTU_DURAK * 2)
++	var cn: Array = []
++	for i in _yen.size():
++		cn.append({})
++	for si in _yen_mi.mesh.get_surface_count():
++		var arr := _yen_mi.mesh.surface_get_arrays(si)
++		if arr.size() <= Mesh.ARRAY_WEIGHTS or not (arr[Mesh.ARRAY_VERTEX] is PackedVector3Array) \
++				or not (arr[Mesh.ARRAY_BONES] is PackedInt32Array) or not (arr[Mesh.ARRAY_WEIGHTS] is PackedFloat32Array):
++			continue
++		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
++		var bo: PackedInt32Array = arr[Mesh.ARRAY_BONES]
++		var we: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
++		var bpv := bo.size() / maxi(v.size(), 1)
++		if bpv == 0:
++			continue
++		for k in v.size():
++			var d := v[k] - km
++			var tt := d.dot(ke)
++			if tt >= t0 and tt <= t1 and (d - ke * tt).length() < secim:
++				var yi := 0 if (d - ke * tt).dot(hvn) > 0.0 else 1
++				for n in YEN_KUTU_DURAK:
++					if absf(tt - lerpf(t0, t1, float(n) / (YEN_KUTU_DURAK - 1))) <= (t1 - t0) * 0.5 / (YEN_KUTU_DURAK - 1):
++						var g := n * 2 + yi
++						ksay[g] += 1
++						korta[g] += v[k]
++						for j in bpv:
++							var w := we[k * bpv + j]
++							var bi: int = bag_kemik[bo[k * bpv + j]] if bo[k * bpv + j] < bag_kemik.size() else -1
++							if w > 0.0 and bi >= 0:
++								var a: Vector4 = kw[g].get(bi, Vector4.ZERO)
++								kw[g][bi] = a + Vector4(v[k].x, v[k].y, v[k].z, 1.0) * w
++			var wy := [0.0, 0.0]
++			var fy := [0.0, 0.0]
++			for j in bpv:
++				var b := bo[k * bpv + j]
++				if yen_bag.has(b):
++					var yy: Array = yen_bag[b]
++					wy[yy[0]] += we[k * bpv + j]
++					fy[yy[0]] += we[k * bpv + j] * float(yy[1])
++			for i in mini(_yen.size(), 2):
++				if wy[i] < YEN_WY_EN or fy[i] < YEN_PAY_EN * wy[i]:
++					continue
++				var q: Vector3 = (_yen_bag[_yen[i]["tw"]] as Transform3D) * v[k]
++				var r := Vector2(q.x, q.z).length()
++				var boy: float = _yen[i]["boy"]
++				if r < YEN_R_EN * en * boy:
++					continue
++				var ob := PackedInt32Array()
++				var ow := PackedFloat32Array()
++				if wy[i] < 0.999:
++					for j in bpv:
++						var b := bo[k * bpv + j]
++						if we[k * bpv + j] > 0.0 and not yen_bag.has(b) and b < bag_kemik.size() and bag_kemik[b] >= 0 \
++								and _yen_bag.has(bag_kemik[b]):
++							ob.append(bag_kemik[b])
++							ow.append(we[k * bpv + j])
++				var wyi: float = wy[i] if not ob.is_empty() else 1.0
++				(cn[i] as Dictionary)[Vector3i((q * 1e5).round())] = [q, float(fy[i]), wyi, v[k], ob, ow]
++	# MODEL BAĞI (onarım 2): kutu seçiminin köşe sayısı ve ortası YEN_SARK_IMZA ile karşılaştırılır (GDERI_YENBAG0=1 atlar)
++	var ksay_top := 0
++	var korta_top := Vector3.ZERO
++	for g in YEN_KUTU_DURAK * 2:
++		ksay_top += ksay[g]
++		korta_top += korta[g]
++	var kimza: Array = YEN_SARK_IMZA.get(ad, [])
++	var kort := korta_top / maxf(float(ksay_top), 1.0)
++	if not kimza.is_empty() and not OS.has_environment("GDERI_YENBAG0") and (absf(float(ksay_top) / float(kimza[0]) - 1.0) > YEN_IMZA_PAY[0] \
++			or kort.distance_to(kimza[1]) > YEN_IMZA_PAY[1]):
++		if not _uyarildi.has("yenimza" + ad):
++			_uyarildi["yenimza" + ad] = true
++			push_warning("GDERI yen %s: YEN_SARK kutu seçimi %d köşe, orta %s; beklenen %d, %s (model değişmiş): yen sarkıtma kapalı"
++				% [ad, ksay_top, str(kort), int(kimza[0]), str(kimza[1])])
++		_yen.clear()
++		return
++	if OS.has_environment("GDERI_YENIMZAYAZ"):
++		print("GDERI YENIMZA %s %d %s" % [ad, ksay_top, str(kort)])
++	for i in _yen.size():
++		var ql: Array = (cn[i] as Dictionary).values()
++		ql.sort_custom(func(x, y): return (x[0] as Vector3).y * float(x[2]) < (y[0] as Vector3).y * float(y[2]))
++		var wts := PackedFloat32Array()
++		var ts := PackedFloat32Array()
++		var rs := PackedFloat32Array()
++		var ths := PackedFloat32Array()
++		var wys := PackedFloat32Array()
++		var ks := PackedFloat32Array()
++		var pis := PackedInt32Array()
++		var pv := PackedVector3Array()
++		var pb: Array = []
++		var pw: Array = []
++		var wrs := PackedFloat32Array()
++		var wq := PackedVector3Array()
++		var vm := PackedVector3Array()
++		var rfk := 0.0
++		var rmax := 0.0
++		var mort := Vector3.ZERO
++		for e: Array in ql:
++			var q: Vector3 = e[0]
++			var wyi: float = e[2]
++			mort += Vector3(q.x, 0.0, q.z) * wyi / float(ql.size())
++			wts.append(q.y * wyi)
++			ts.append(q.y)
++			rs.append(Vector2(q.x, q.z).length())
++			ths.append(atan2(q.x, q.z))
++			wys.append(wyi)
++			ks.append(wyi / maxf(float(e[1]), 0.02))
++			wrs.append(wyi * rs[rs.size() - 1])
++			wq.append(q * wyi)
++			vm.append(e[3])
++			rfk = maxf(rfk, wyi * rs[rs.size() - 1] / ks[ks.size() - 1])
++			if (e[4] as PackedInt32Array).is_empty():
++				pis.append(-1)
++			else:
++				pis.append(pv.size())
++				pv.append(e[3])
++				pb.append(e[4])
++				pw.append(e[5])
++			rmax = maxf(rmax, rs[rs.size() - 1])
++		var ys := _yen[i]
++		ys["wt"] = wts
++		ys["t"] = ts
++		ys["r"] = rs
++		ys["th"] = ths
++		ys["wy"] = wys
++		ys["k"] = ks
++		ys["pi"] = pis
++		ys["pv"] = pv
++		ys["wr"] = wrs
++		# Evre dışı ağırlığın kemikleri yan başına yerel dizine (kare başına kemik başına bir matris; köşe başına sözlük yok)
++		var cb := PackedInt32Array()
++		var adim := 1
++		for kb: PackedInt32Array in pb:
++			adim = maxi(adim, kb.size())
++		var pbf := PackedInt32Array()
++		var pwf := PackedFloat32Array()
++		pbf.resize(pv.size() * adim)
++		pbf.fill(-1)
++		pwf.resize(pv.size() * adim)
++		for j in pv.size():
++			var kb: PackedInt32Array = pb[j]
++			var kpw: PackedFloat32Array = pw[j]
++			for e in kb.size():
++				var l := cb.find(kb[e])
++				if l < 0:
++					l = cb.size()
++					cb.append(kb[e])
++				pbf[j * adim + e] = l
++				pwf[j * adim + e] = kpw[e]
++		ys["cb"] = cb
++		ys["pbf"] = pbf
++		ys["pwf"] = pwf
++		ys["padim"] = adim
++		if wts.size() >= YEN_IZ_K:
++			ys["wt"] = PackedFloat32Array()
++		# Durgun kısa yolun öbekleri (_yen_hucre_bos): ağ uzayında YEN_OBEK'lik ızgara hücreleri; öbek başına üyeler, merkez
++		# (sınır kutusunun ortası), yarıçap ve yerel kemik başına en büyük evre dışı ağırlık
++		var obek := {}
++		for k in vm.size():
++			var g := Vector3i((vm[k] / YEN_OBEK).floor())
++			if not obek.has(g):
++				obek[g] = PackedInt32Array()
++			var uy: PackedInt32Array = obek[g]
++			uy.append(k)
++			obek[g] = uy
++		var ob_uye: Array = []
++		var ob_qc := PackedVector3Array()
++		var ob_mc := PackedVector3Array()
++		var ob_ro := PackedFloat32Array()
++		var ob_w: Array = []
++		var Q: Transform3D = _yen_bag[_yen[i]["tw"]]
++		for g in obek:
++			var uy: PackedInt32Array = obek[g]
++			var lo := Vector3(INF, INF, INF)
++			var hi := -lo
++			for k in uy:
++				lo = lo.min(vm[k])
++				hi = hi.max(vm[k])
++			var c := (lo + hi) * 0.5
++			var ro := 0.0
++			var wm := PackedFloat32Array()
++			wm.resize(cb.size())
++			for k in uy:
++				ro = maxf(ro, vm[k].distance_to(c))
++				if pis[k] >= 0:
++					for e in adim:
++						var l := pbf[pis[k] * adim + e]
++						if l >= 0:
++							wm[l] = maxf(wm[l], pwf[pis[k] * adim + e])
++			ob_uye.append(uy)
++			ob_mc.append(c)
++			ob_qc.append(Q * c)
++			ob_ro.append(ro)
++			ob_w.append(wm)
++		ys["wq"] = wq
++		ys["rfk"] = rfk
++		ys["ob_uye"] = ob_uye
++		ys["ob_mc"] = ob_mc
++		ys["ob_qc"] = ob_qc
++		ys["ob_ro"] = ob_ro
++		ys["ob_w"] = ob_w
++		ys["rmax"] = rmax
++		ys["m"] = mort
++		# Evre dışı köşelerin (ağ uzayı) merkezi ve yarıçapı (_yen_hp)
++		var pa := Vector3(INF, INF, INF)
++		var pb2 := -pa
++		for q in pv:
++			pa = pa.min(q)
++			pb2 = pb2.max(q)
++		var pc := (pa + pb2) * 0.5 if not pv.is_empty() else Vector3.ZERO
++		var pr := 0.0
++		for q in pv:
++			pr = maxf(pr, q.distance_to(pc))
++		ys["pc"] = pc
++		ys["pr"] = pr
++	# Durak-yan öbeği: deri ağırlıklı ortalama Σ_j M_j·(Σ w_ij·v_i)/N doğrusal: kemik başına Σw·v/N ve Σw/N saklanır;
++	# kayma = çizgi noktası − öbeğin dinlenme ortası (kemik dönüşlerinin ağırlıklı toplamıyla taşınır)
++	_yen_kutu.clear()
++	for g in YEN_KUTU_DURAK * 2:
++		if ksay[g] == 0:
++			_yen_kutu.clear()
++			break
++		var l: Array = []
++		for bi: int in kw[g]:
++			if _yen_bag.has(bi):
++				var a: Vector4 = kw[g][bi] / float(ksay[g])
++				l.append([bi, Vector3(a.x, a.y, a.z), a.w])
++		var hp := km + ke * lerpf(t0, t1, float(g >> 1) / (YEN_KUTU_DURAK - 1)) + (kd[4] as Vector3) * (1.0 - 2.0 * (g % 2))
++		_yen_kutu.append([hp - korta[g] / float(ksay[g]), l])
++	# Kare başına düz diziler (onarım 2, başarım): durak noktası Σ_e (M_e·v_e + o_e·w_e) + (Σ_e w_e·B_e)·kayma =
++	# Σ_e w_e·M_e·((v_e + w_e·kayma) / w_e): kemik başına tek dönüşüm, sözlük yok (eskisi kare başına ~85 us)
++	_yen_kk = PackedInt32Array()
++	_yen_kl = PackedInt32Array()
++	_yen_kp = PackedVector3Array()
++	_yen_kw = PackedFloat32Array()
++	_yen_kb = PackedInt32Array([0])
++	for kn: Array in _yen_kutu:
++		for e: Array in kn[1]:
++			var w: float = e[2]
++			if w <= 0.0:
++				continue
++			var l := _yen_kk.find(int(e[0]))
++			if l < 0:
++				l = _yen_kk.size()
++				_yen_kk.append(int(e[0]))
++			_yen_kl.append(l)
++			_yen_kp.append(((e[1] as Vector3) + (kn[0] as Vector3) * w) / w)
++			_yen_kw.append(w)
++		_yen_kb.append(_yen_kl.size())
++	_yen_imza_kem.clear()
++	for ys: Dictionary in _yen:
++		for b: int in [ys["tw"]] + Array(ys.get("cb", PackedInt32Array())):
++			if not b in _yen_imza_kem:
++				_yen_imza_kem.append(b)
++	for kn: Array in _yen_kutu:
++		for e: Array in kn[1]:
++			if not int(e[0]) in _yen_imza_kem:
++				_yen_imza_kem.append(int(e[0]))
++
++
++## Kare başına (_guncelle'de, iskelet bildiriminden önce: kol pozu bu karenin son hâli)
++func _yen_guncelle() -> void:
++	if not _yen_hazir:
++		_yen_hazirla()
++		if _yen.is_empty():
++			return
++	var kare := Engine.get_process_frames()
++	var dt := clampf(float(kare - _yen_kare) * get_process_delta_time(), 0.0, 0.25) if _yen_kare >= 0 else 0.0
++	_yen_kare = kare
++	# Bu karenin kemik dönüşümleri (iskelet pozu × bağ) ve kutunun iki çizgisi (eksen ± kayma; iskelet uzayı)
++	var mats := {}
++	var h1 := PackedVector3Array()
++	var h2 := PackedVector3Array()
++	var Ms: Array[Transform3D] = []
++	for b in _yen_kk:
++		Ms.append(_yen_mat(mats, b))
++	for g in _yen_kb.size() - 1:
++		var a := Vector3.ZERO
++		for e in range(_yen_kb[g], _yen_kb[g + 1]):
++			a += (Ms[_yen_kl[e]] * _yen_kp[e]) * _yen_kw[e]
++		if g % 2 == 0:
++			h1.append(a)
++		else:
++			h2.append(a)
++	var hat: Array = [h1, h2]
++	for ys: Dictionary in _yen:
++		var G := skel.get_bone_global_pose(ys["tw"])
++		var Bo := G.basis.orthonormalized()
++		var yasak := _yen_yasak(ys, Bo, G.origin, hat, mats, _yen_durgun(ys, dt))
++		ys["asagi"] = Bo.transposed() * (skel.global_basis.inverse() * Vector3.DOWN).normalized()
++		_yen_adim(ys, 0.0, dt, yasak)
++		var phi: float = ys["phi"]
++		var kem: PackedInt32Array = ys["kem"]
++		for e in kem.size():
++			skel.set_bone_pose_rotation(kem[e], Quaternion(Vector3.UP, phi * float(e + 1) / YEN_EVRE))
++	_yen_imza_son = _yen_imza()
++
++
++func _yen_mat(mats: Dictionary, bi: int) -> Transform3D:
++	if not mats.has(bi):
++		mats[bi] = skel.get_bone_global_pose(bi) * (_yen_bag[bi] as Transform3D)
++	return mats[bi]
++
++
++## Kutuya giren φ açıları (YEN_ADIM'lık çizelge, -YEN_ACI_EN..+YEN_ACI_EN). Kutu iki paralel kapsül (YEN_SARK); her çizgi
++## örneklenir, örnek küreleri kapsülü örter (yarıçap √(ρ² + (aralık/2)²)). Köşe i'nin yerel yeri c'_i + wy_i·Rot(α)·q_i
++## (c'_i: evre dışı ağırlığın bu karedeki payı; α = φ·f_i/wy_i); örnek b'ye uzaklığı R'den küçükse, d = b − c'_i ile
++## cos(α + θ_i − θ_d) > ((wy·t_i − d_y)² + wy²·r_i² + |d_xz|² − R²) / (2·wy·r_i·|d_xz|): α (ve φ) aralığı analitik.
++## Hiçbir dönüşle kurtulamayan köşe (her açıda içeride) sayılmaz: dönüş onu çözemez, öbür köşelerin kısıtını kilitlemesin.
++func _yen_yasak(ys: Dictionary, Bo: Basis, o: Vector3, hat: Array, mats: Dictionary, durgun := Vector2i(-1, -1)) -> PackedByteArray:
++	ys["_kanit"] = null
++	var wts: PackedFloat32Array = ys.get("wt", PackedFloat32Array())
++	if wts.is_empty() or (hat[0] as PackedVector3Array).size() < 2:
++		var bos := PackedByteArray()
++		bos.resize(roundi(2.0 * YEN_ACI_EN / YEN_ADIM) + 1)
++		return bos
++	var ters := Transform3D(Bo, o).affine_inverse()
++	var aralik := (hat[0] as PackedVector3Array)[0].distance_to((hat[0] as PackedVector3Array)[1]) / YEN_KUTU_BOL
++	var rk0 := sqrt(pow(float((YEN_SARK[ad] as Array)[5]), 2.0) + pow(aralik * 0.5, 2.0))
++	# ERKEN ELEME (onarım 2, başarım): durak noktaları ön kol çerçevesine; kutu çizgisinin hiçbir parçası çanın silindirine
++	# (yükseklik [wt_ilk − pay, wt_son + pay], eksenden rmax + pay: aşağıdaki örnek süzgecinin aynısı) değmiyorsa çizelge boş.
++	# Örnekler çerçevede doğrusal ara değerle (dönüşüm doğrusal: önce dönüştürüp ara değer almak aynı noktayı verir)
++	var pay := rk0 + YEN_KAYMA_EN
++	var ya := wts[0] - pay
++	var yb := wts[wts.size() - 1] + pay
++	var rr := float(ys["rmax"]) + pay
++	var hl: Array[PackedVector3Array] = []
++	var yakin_var := false
++	for h: PackedVector3Array in hat:
++		var t := PackedVector3Array()
++		t.resize(h.size())
++		for q in h.size():
++			t[q] = ters * h[q]
++		hl.append(t)
++		for q in t.size() - 1:
++			if not yakin_var and _yen_parca_yakin(t[q], t[q + 1], ya, yb, rr):
++				yakin_var = true
++	if not yakin_var:
++		ys["_son_tam"] = PackedByteArray()
++		return _yen_bos()
++	var orn: Array[Vector3] = []
++	for t: PackedVector3Array in hl:
++		for q in t.size() - 1:
++			for u in YEN_KUTU_BOL:
++				orn.append(t[q].lerp(t[q + 1], float(u) / YEN_KUTU_BOL))
++		orn.append(t[t.size() - 1])
++	var cb: PackedInt32Array = ys["cb"]
++	var ml: Array[Transform3D] = []
++	for b in cb:
++		ml.append(_yen_mat(mats, b))
++	# KANIT ATLAMA (onarım 2, başarım; GDERI_YENTEKRAR0=1 kapatır): önceki karede kanıt başarısız olduysa ve o karenin tam
++	# çizelgesinde bu aralıkta yasak hücre varsa çan kutuya dayalı: kanıt yine başarısız olup boşa iş. Kanıt yalnız kısa
++	# yol: atlamak tam çizelgeye gider, sonuç aynı
++	if durgun.x >= 0 and not YEN_TEKRAR0 and bool(ys.get("_kb", false)):
++		var son: PackedByteArray = ys.get("_son_tam", PackedByteArray())
++		for j in range(maxi(durgun.x - YEN_DENE_PAY, 0), mini(durgun.y + YEN_DENE_PAY, son.size() - 1) + 1):
++			if son[j] == 1:
++				durgun = Vector2i(-1, -1)
++				break
++	if durgun.x >= 0:
++		# KANIT YENİDEN KULLANIMI (onarım 2, başarım; GDERI_YENTEKRAR0=1 kapatır): aynı hücre aralığı için önceki kanıtın
++		# boşluğu (köşe-örnek uzaklığı − eşik, en küçüğü), o günden beri örneklerin en büyük kayması + çan köşelerinin en
++		# büyük kayması + örnek yarıçapı değişiminden büyükse her köşe her örnekten hâlâ eşikten uzak: çizelge aynı.
++		# Örnek kayması <= durakların en büyük kayması (örnekler duraklar arası doğrusal). Köşe (evre dışı kemik e, ağırlık
++		# toplamı <= 1; v = c + u, |u| <= ρ): |Δ(T_e·v)| <= |ΔT_e·c| + ||ΔL_e||·ρ, ||ΔL_e||·ρ <= √Σ_k |Δ(T_e·(c + ρ·e_k)) − ΔT_e·c|²
++		var hp := _yen_hp(ys, hl, Bo, o, ml)
++		if not YEN_TEKRAR0 and ys.get("_ar", Vector2i(-9, -9)) == durgun:
++			var onc: PackedVector3Array = ys["_hp"]
++			var nd := 0
++			for t in hl:
++				nd += t.size()
++			var mk := 0.0
++			for q in nd:
++				mk = maxf(mk, hp[q].distance_to(onc[q]))
++			var mv := 0.0
++			for q in range(nd, hp.size(), 4):
++				var dc := hp[q] - onc[q]
++				var f := 0.0
++				for k in range(1, 4):
++					f += (hp[q + k] - onc[q + k] - dc).length_squared()
++				mv = maxf(mv, dc.length() + sqrt(f))
++			if mk + mv + absf(rk0 - float(ys["_rk"])) < float(ys["_bosluk"]):
++				ys["_son_tam"] = PackedByteArray()
++				ys["_kanit"] = [Bo, o, orn, rk0, ml]
++				return _yen_bos()
++		var bosluk := _yen_hucre_bos(ys, Bo, o, orn, rk0, ml, durgun)
++		ys["_kb"] = bosluk < 0.0
++		if bosluk >= 0.0:
++			ys["_ar"] = durgun
++			ys["_hp"] = hp
++			ys["_bosluk"] = bosluk
++			ys["_rk"] = rk0
++			ys["_son_tam"] = PackedByteArray()
++			ys["_kanit"] = [Bo, o, orn, rk0, ml]
++			return _yen_bos()
++	ys["_ar"] = Vector2i(-9, -9)
++	var tam := _yen_yasak_tam(ys, Bo, o, orn, rk0, ml)
++	ys["_son_tam"] = tam
++	return tam
++
++
++## Kanıt yeniden kullanımının yoklama noktaları (ön kol çerçevesinde, _yen_hucre_bos'un köşe dönüşümüyle aynı): kutu
++## durakları; evre dışı kemik başına dönüşümün çan köşelerinin merkezindeki noktası ve merkezden üç eksende ρ ötedeki
++## noktalar (ρ: köşelerin merkeze en büyük uzaklığı)
++func _yen_hp(ys: Dictionary, hl: Array[PackedVector3Array], Bo: Basis, o: Vector3, ml: Array[Transform3D]) -> PackedVector3Array:
++	var hp := PackedVector3Array()
++	for t in hl:
++		hp.append_array(t)
++	var c: Vector3 = ys["pc"]
++	var r: float = ys["pr"]
++	var BoT := Bo.transposed()
++	for M in ml:
++		hp.append(BoT * (M * c - o))
++		hp.append(BoT * (M * (c + Vector3(r, 0.0, 0.0)) - o))
++		hp.append(BoT * (M * (c + Vector3(0.0, r, 0.0)) - o))
++		hp.append(BoT * (M * (c + Vector3(0.0, 0.0, r)) - o))
++	return hp
++
++
++## Boş çizelge (paylaşılan; yazılmaz)
++func _yen_bos() -> PackedByteArray:
++	if _yen_sifir.size() != roundi(2.0 * YEN_ACI_EN / YEN_ADIM) + 1:
++		_yen_sifir.resize(roundi(2.0 * YEN_ACI_EN / YEN_ADIM) + 1)
++	return _yen_sifir
++
++
++## [a, b] parçasının [ya, yb] yükseklik dilimine düşen kısmı y ekseninden en çok rr uzaklıkta mı (xz düzleminde)
++static func _yen_parca_yakin(a: Vector3, b: Vector3, ya: float, yb: float, rr: float) -> bool:
++	if (a.y < ya and b.y < ya) or (a.y > yb and b.y > yb):
++		return false
++	var t0 := 0.0
++	var t1 := 1.0
++	if absf(b.y - a.y) > 1e-9:
++		var ta := (ya - a.y) / (b.y - a.y)
++		var tb := (yb - a.y) / (b.y - a.y)
++		t0 = maxf(0.0, minf(ta, tb))
++		t1 = minf(1.0, maxf(ta, tb))
++	var p := a.lerp(b, t0)
++	var q := a.lerp(b, t1)
++	var e := Geometry2D.get_closest_point_to_segment(Vector2.ZERO, Vector2(p.x, p.z), Vector2(q.x, q.z))
++	return e.length() <= rr
++
++
++## DURGUN KISA YOL: φ, yay adımının sonu ve hedef (0) hücreleri arasındaki bütün hücreler boşsa _yen_adim'in sonucu (açı, hız,
++## takılma) çizelgenin geri kalanından bağımsızdır: boş çizelgeyle birebir aynı. Aralık boş kanıtı: her köşenin aralık
++## boyunca bütün yerleri her yakın örnekten rk'dan uzak. Köşe yeri α = 0'da p_i = wy·q_i + cp_i; aralıktaki dönüşle en çok
++## δ = (wy·r/k)_en · max|φ| kayar. Öbek sınırı (Q = ön kol bağı, Rel_e = ters·M_e katı): üye i için
++## |p_i − Q(c)| ≤ ρ + Σ_e w_ie·|Rel_e(c) − Q(c)| (ağırlıklar toplamı 1): öbeğin küresi örneklerden uzaksa üyelerine bakılmaz.
++## Kanıtlanamazsa (yakın köşe ya da her açıda içeride sayılmayan köşe) -1 (tam çizelge). Kanıtlanırsa BOŞLUK (>= 0): kanıtın
++## her adımındaki en küçük pay (örnek ile süzgeç sınırı / öbek küresi / köşe arası uzaklık − eşik); _yen_yasak göreli hareket
++## bunun yarısını aşmadıkça kanıtı yeniden kullanır
++func _yen_hucre_bos(ys: Dictionary, Bo: Basis, o: Vector3, orn: Array[Vector3], rk: float, ml: Array[Transform3D],
++		ar: Vector2i) -> float:
++	var wts: PackedFloat32Array = ys["wt"]
++	var rmax: float = ys["rmax"]
++	var pay := rk + YEN_KAYMA_EN
++	var yakin: Array[Vector3] = []
++	var bosluk := INF
++	for b in orn:
++		var dis := maxf(Vector2(b.x, b.z).length() - rmax - pay, maxf(wts[0] - pay - b.y, b.y - wts[wts.size() - 1] - pay))
++		if dis <= 0.0:
++			yakin.append(b)
++		else:
++			bosluk = minf(bosluk, dis)
++	if yakin.is_empty():
++		return bosluk
++	var fmax := maxf(absf(-YEN_ACI_EN + (ar.x - 0.5) * YEN_ADIM), absf(-YEN_ACI_EN + (ar.y + 0.5) * YEN_ADIM))
++	var esik := rk + float(ys["rfk"]) * fmax + YEN_OBEK_PAY
++	var ters := Transform3D(Bo, o).affine_inverse()
++	var rel: Array[Transform3D] = []
++	for M in ml:
++		rel.append(ters * M)
++	var uye: Array = ys["ob_uye"]
++	var mc: PackedVector3Array = ys["ob_mc"]
++	var qc: PackedVector3Array = ys["ob_qc"]
++	var obro: PackedFloat32Array = ys["ob_ro"]
++	var obw: Array = ys["ob_w"]
++	var wq: PackedVector3Array = ys["wq"]
++	var pis: PackedInt32Array = ys["pi"]
++	var pv: PackedVector3Array = ys["pv"]
++	var pbf: PackedInt32Array = ys["pbf"]
++	var pwf: PackedFloat32Array = ys["pwf"]
++	var adim: int = ys["padim"]
++	var BoT := Bo.transposed()
++	# Öbek küreleri (yarıçap + esik) ve hepsinin sınır kutusu: kutunun dışındaki örnekler hiçbir öbeğe yakın değil
++	var obr := PackedFloat32Array()
++	obr.resize(uye.size())
++	var alt := Vector3(INF, INF, INF)
++	var ust := -alt
++	for K in uye.size():
++		var R := obro[K] + esik
++		var wm: PackedFloat32Array = obw[K]
++		for l in rel.size():
++			if wm[l] > 0.0:
++				R += wm[l] * (rel[l] * mc[K]).distance_to(qc[K])
++		obr[K] = R
++		alt = alt.min(qc[K] - Vector3(R, R, R))
++		ust = ust.max(qc[K] + Vector3(R, R, R))
++	var yk0: Array[Vector3] = []
++	for b in yakin:
++		if b.x > alt.x and b.y > alt.y and b.z > alt.z and b.x < ust.x and b.y < ust.y and b.z < ust.z:
++			yk0.append(b)
++		else:
++			bosluk = minf(bosluk, maxf(maxf(maxf(alt.x - b.x, b.x - ust.x), maxf(alt.y - b.y, b.y - ust.y)),
++				maxf(alt.z - b.z, b.z - ust.z)))
++	if yk0.is_empty():
++		return bosluk
++	for K in uye.size():
++		var yk: Array[Vector3] = []
++		var sinir := obr[K] * obr[K]
++		for b in yk0:
++			var d2 := b.distance_squared_to(qc[K])
++			if d2 < sinir:
++				yk.append(b)
++			else:
++				bosluk = minf(bosluk, sqrt(d2) - obr[K])
++		if yk.is_empty():
++			continue
++		var e2 := esik * esik
++		for i: int in uye[K]:
++			var p := wq[i]
++			var j := pis[i]
++			if j >= 0:
++				var c := Vector3.ZERO
++				var top := 0.0
++				for e in adim:
++					var l := pbf[j * adim + e]
++					if l < 0:
++						break
++					c += (ml[l] * pv[j]) * pwf[j * adim + e]
++					top += pwf[j * adim + e]
++				p += BoT * (c - o * top)
++			for b in yk:
++				var d2 := p.distance_squared_to(b)
++				if d2 <= e2:
++					return -1.0
++				bosluk = minf(bosluk, sqrt(d2) - esik)
++	return bosluk
++
++
++## Bu karenin yay adımının (hedef 0, _yen_adim ile aynı) dokunduğu hücre aralığı: φ, adım sonu ve hedef hücrelerini kapsar.
++## Aralık YEN_DURGUN_ACI'dan genişse (ya da ilk karede) boş aralık (-1): kısa yol denenmez
++func _yen_durgun(ys: Dictionary, dt: float) -> Vector2i:
++	if bool(ys["ilk"]) or OS.has_environment("GDERI_YENDURGUN0"):
++		return Vector2i(-1, -1)
++	var phi: float = ys["phi"]
++	var v: float = ys["v"]
++	var yeni := clampf((phi + (v + YEN_OMEGA * phi) * dt) * exp(-YEN_OMEGA * dt), -YEN_ACI_EN, YEN_ACI_EN)
++	var n := roundi(2.0 * YEN_ACI_EN / YEN_ADIM) + 1
++	var ih := clampi(roundi(YEN_ACI_EN / YEN_ADIM), 0, n - 1)
++	var i0 := clampi(roundi((phi + YEN_ACI_EN) / YEN_ADIM), 0, n - 1)
++	var i1 := clampi(roundi((yeni + YEN_ACI_EN) / YEN_ADIM), 0, n - 1)
++	var a := Vector2i(mini(ih, mini(i0, i1)), maxi(ih, maxi(i0, i1)))
++	if maxf(absf(phi), absf(yeni)) > YEN_DURGUN_ACI:
++		return Vector2i(-1, -1)
++	return a
++
++
++## Tam hesap (rk: örnek küresi yarıçapı; ml: evre dışı kemiklerin bu karedeki deri matrisleri)
++func _yen_yasak_tam(ys: Dictionary, Bo: Basis, o: Vector3, orn: Array[Vector3], rk: float, ml: Array[Transform3D]) -> PackedByteArray:
++	var n := roundi(2.0 * YEN_ACI_EN / YEN_ADIM) + 1
++	var yasak := PackedByteArray()
++	yasak.resize(n)
++	var wts: PackedFloat32Array = ys["wt"]
++	var ts: PackedFloat32Array = ys["t"]
++	var rs: PackedFloat32Array = ys["r"]
++	var ths: PackedFloat32Array = ys["th"]
++	var wys: PackedFloat32Array = ys["wy"]
++	var ks: PackedFloat32Array = ys["k"]
++	var pis: PackedInt32Array = ys["pi"]
++	var rmax: float = ys["rmax"]
++	var yakin: Array[Vector3] = []
++	var pay := rk + YEN_KAYMA_EN
++	for b in orn:
++		if Vector2(b.x, b.z).length() <= rmax + pay and b.y >= wts[0] - pay and b.y <= wts[wts.size() - 1] + pay:
++			yakin.append(b)
++	if yakin.is_empty():
++		return yasak
++	var pv: PackedVector3Array = ys["pv"]
++	var pbf: PackedInt32Array = ys["pbf"]
++	var pwf: PackedFloat32Array = ys["pwf"]
++	var adim: int = ys["padim"]
++	var wrs: PackedFloat32Array = ys["wr"]
++	var BoT := Bo.transposed()
++	var cp := PackedVector3Array()
++	cp.resize(pv.size())
++	for j in pv.size():
++		var c := Vector3.ZERO
++		var top := 0.0
++		for e in adim:
++			var l := pbf[j * adim + e]
++			if l < 0:
++				break
++			c += (ml[l] * pv[j]) * pwf[j * adim + e]
++			top += pwf[j * adim + e]
++		cp[j] = BoT * (c - o * top)
++	# Izgara (yükseklik × eksenden uzaklık; hücre rk·(1 + YEN_IZ_PAY)): köşe i, H_i = wy·t + cp.y satırında ve
++	# [wy·r − |cp_xz|, wy·r + |cp_xz|] aralığının sütunlarında durur. Aralık üreten çift için |H_i − b.y| < rk ve
++	# | |b_xz − cp_xz| − wy·r | < rk gerekir (aşağıdaki c < 1 koşulunun gereği): örnek yalnız kendi hücresinin ±1 komşularına
++	# bakar. Yasak çizelgesi eskisiyle aynı; yalnız boşa yineleme gider
++	var nv := wts.size()
++	var hc := 1.0 / (rk * (1.0 + YEN_IZ_PAY))
++	var ent := PackedInt64Array()
++	# Köşe yüksekliği H_i = wy·t + cp.y (= aşağıdaki dy'nin köşe yanı): sorguda önce |H_i − b.y| < rk sınanır (ucuz), ızgaraya
++	# yalnız yakın örneklerin yükseklik aralığına (± rk) düşen köşeler girer (onarım 2, başarım; çizelge aynı)
++	var hs := PackedFloat32Array()
++	hs.resize(nv)
++	var bya := INF
++	var byb := -INF
++	for b in yakin:
++		bya = minf(bya, b.y)
++		byb = maxf(byb, b.y)
++	for i in nv:
++		var h := wts[i]
++		var s := 0.0
++		if pis[i] >= 0:
++			var c := cp[pis[i]]
++			h += c.y
++			s = Vector2(c.x, c.z).length()
++		hs[i] = h
++		if h <= bya - rk or h >= byb + rk:
++			continue
++		var sat := (floori(h * hc) + YEN_IZ_OF) * YEN_IZ_EN + YEN_IZ_OF
++		for col in range(floori((wrs[i] - s) * hc), floori((wrs[i] + s) * hc) + 1):
++			ent.append((sat + col) * YEN_IZ_K + i)
++	ent.sort()
++	var damga := PackedInt32Array()
++	damga.resize(nv)
++	damga.fill(-1)
++	var fk := PackedInt32Array()
++	fk.resize(n + 1)
++	for bi in yakin.size():
++		var b := yakin[bi]
++		var c0 := floori(Vector2(b.x, b.z).length() * hc) + YEN_IZ_OF
++		var r0 := floori(b.y * hc) + YEN_IZ_OF
++		for sat in range(r0 - 1, r0 + 2):
++			var k := ent.bsearch((sat * YEN_IZ_EN + c0 - 1) * YEN_IZ_K)
++			var son := (sat * YEN_IZ_EN + c0 + 2) * YEN_IZ_K
++			while k < ent.size() and ent[k] < son:
++				var i := ent[k] % YEN_IZ_K
++				k += 1
++				var dy := hs[i] - b.y
++				if absf(dy) >= rk or damga[i] == bi:
++					continue
++				damga[i] = bi
++				var w := wys[i]
++				var d := b
++				if pis[i] >= 0:
++					d = b - cp[pis[i]]
++				var wr := w * rs[i]
++				var rd := Vector2(d.x, d.z).length()
++				var c := (dy * dy + wr * wr + rd * rd - rk * rk) / maxf(2.0 * wr * rd, 1e-9)
++				if c < 1.0 and c > -1.0:
++					var a := acos(c)
++					var o2 := atan2(d.x, d.z) - ths[i]
++					var kk := ks[i]
++					# Fark dizisine (n + 1; çizelge sonda önek toplamıyla) aralık başına sabit iş: üç sarmal kopya, yalnız
++					# çizelgeye değenler. Satır içi (onarım 2, başarım): işlev çağrısıyla kare başına ~550 çağrıydı; çizelge aynı
++					for m in 3:
++						var oo := o2 + TAU * float(m - 1)
++						var lo := (oo - a) * kk
++						var hi := (oo + a) * kk
++						if hi < -YEN_ACI_EN - YEN_ADIM or lo > YEN_ACI_EN + YEN_ADIM:
++							continue
++						var j0 := maxi(ceili((lo + YEN_ACI_EN) / YEN_ADIM - 0.5), 0)
++						var j1 := mini(floori((hi + YEN_ACI_EN) / YEN_ADIM + 0.5), n - 1)
++						if j1 >= j0:
++							fk[j0] += 1
++							fk[j1 + 1] -= 1
++	var acik := 0
++	for j in n:
++		acik += fk[j]
++		if acik > 0:
++			yasak[j] = 1
++	return yasak
++
++
++## Yay adımı + yasak açılar: önceki açı serbestse yay yasak bölgenin sınırında durur (hız 0). Kutu önceki açının üstüne
++## geldiyse bloğun bir ucuna geçer (_yen_kacis: SÜREKLİ KAÇIŞ). Hepsi yasaksa açı kalır.
++## GDERI_YENKACIS0=1: onarım 1'in kaçışı (iki uçtan _yen_kacis_bedel'i küçük olan + takılınca YEN_TUZAK_SN sonra bölgenin
++## hedef yanına ışınlama).
++func _yen_adim(ys: Dictionary, hedef: float, dt: float, yasak: PackedByteArray) -> void:
++	var phi: float = ys["phi"]
++	var v: float = ys["v"]
++	var yeni := hedef
++	if bool(ys["ilk"]):
++		phi = hedef
++		v = 0.0
++		ys["ilk"] = false
++	else:
++		var x := phi - hedef
++		var e := exp(-YEN_OMEGA * dt)
++		var c := v + YEN_OMEGA * x
++		yeni = hedef + (x + c * dt) * e
++		v = (v - YEN_OMEGA * c * dt) * e
++		# Hız sınırı (YEN_HIZ_EN): sınırlı adımın ucu yay adımıyla φ arasında, _yen_durgun aralığı onu kapsar
++		if not YEN_HIZ0 and absf(yeni - phi) > YEN_HIZ_EN * dt:
++			var sy := signf(yeni - phi)
++			yeni = phi + sy * YEN_HIZ_EN * dt
++			v = sy * YEN_HIZ_EN
++	yeni = clampf(yeni, -YEN_ACI_EN, YEN_ACI_EN)
++	var n := yasak.size()
++	var tuzak := 0.0
++	if yasak.count(1) > 0:
++		var i0 := clampi(roundi((phi + YEN_ACI_EN) / YEN_ADIM), 0, n - 1)
++		var ih := clampi(roundi((hedef + YEN_ACI_EN) / YEN_ADIM), 0, n - 1)
++		if yasak[i0] == 1:
++			var j := -1
++			if YEN_KACIS0:
++				var ja := i0
++				while ja >= 0 and yasak[ja] == 1:
++					ja -= 1
++				var jb := i0
++				while jb < n and yasak[jb] == 1:
++					jb += 1
++				var ma := _yen_kacis_bedel(ys, i0, ja, ih) if ja >= 0 else INF
++				var mb := _yen_kacis_bedel(ys, i0, jb, ih) if jb < n else INF
++				if ja >= 0 and (ma < mb or (ma == mb and ih < i0)):
++					j = ja
++				elif jb < n:
++					j = jb
++			else:
++				j = _yen_kacis(ys, i0, yasak)
++			yeni = -YEN_ACI_EN + j * YEN_ADIM if j >= 0 else phi
++			v = 0.0
++		else:
++			var i1 := clampi(roundi((yeni + YEN_ACI_EN) / YEN_ADIM), 0, n - 1)
++			var i := i0
++			var adim := signi(i1 - i0)
++			while i != i1 and yasak[i + adim] == 0:
++				i += adim
++			if i != i1:
++				yeni = -YEN_ACI_EN + i * YEN_ADIM
++				v = 0.0
++		# Takılı (hedef serbest, arası kapalı): süre itişlerle sıfırlanmaz; dolunca bölgenin hedef yanındaki ilk serbest açıya
++		var iy := clampi(roundi((yeni + YEN_ACI_EN) / YEN_ADIM), 0, n - 1)
++		if YEN_KACIS0 and yasak[ih] == 0 and yasak[iy] == 0 and iy != ih and yasak.slice(mini(iy, ih), maxi(iy, ih) + 1).count(1) > 0:
++			tuzak = float(ys.get("tuzak", 0.0)) + dt
++			if tuzak >= YEN_TUZAK_SN:
++				var yon := 1 if ih > iy else -1
++				var j := iy
++				while yasak[j] == 0:
++					j += yon
++				while yasak[j] == 1:
++					j += yon
++				yeni = -YEN_ACI_EN + j * YEN_ADIM
++				v = 0.0
++				tuzak = 0.0
++	ys["tuzak"] = tuzak
++	ys["oynak"] = absf(yeni - phi) > 1e-5 or absf(v) > 1e-4 or tuzak > 0.0
++	ys["phi"] = yeni
++	ys["v"] = v
++	# Temas: yeni açının bir yanında (YEN_TEMAS_HUCRE hücre içinde) yasak hücre varsa o yan (-1 alt, +1 üst); iki yanda ya da
++	# hiçbirinde yoksa 0 (_yen_kacis bir sonraki karede itişin yönünü buradan bilir)
++	# Çizelge durgun kanıttan geldiyse (boş; yalnız kanıt aralığı biliniyor) temas ertelenir: kaçış gerekirse _yen_kacis
++	# kanıt karesinin girdileriyle tam çizelgeyi o zaman hesaplar (seyrek; her karede kanıt aralığını genişletmek kanıtı
++	# başarısız kılıp tam çizelgeyi 0,72'den 1,23 kare başına çıkarıyordu)
++	ys["temas_g"] = ys.get("_kanit")
++	ys["temas"] = _yen_temas(yasak, yeni) if ys["temas_g"] == null else 0
++
++
++static func _yen_temas(yasak: PackedByteArray, aci: float) -> int:
++	var n := yasak.size()
++	if n == 0 or yasak.count(1) == 0:
++		return 0
++	var iy := clampi(roundi((aci + YEN_ACI_EN) / YEN_ADIM), 0, n - 1)
++	var alt := false
++	var ust := false
++	for q in range(1, YEN_TEMAS_HUCRE + 1):
++		alt = alt or (iy - q >= 0 and yasak[iy - q] == 1)
++		ust = ust or (iy + q < n and yasak[iy + q] == 1)
++	return -1 if alt and not ust else (1 if ust and not alt else 0)
++
++
++## SÜREKLİ KAÇIŞ (onarım 2): kutu çanın açısını örttüğünde (φ'nin hücresi yasak) çan bloğun bir ucuna geçer.
++## Çürütücü tv2: onarım 1'in bedeli (yol |i0−j| + |j−hedef| + yerçekimi) j hedefle φ arasındayken her j için |i0−hedef|'e
++## eşitti; kutunun öbür yanındaki uzak uç (58° öte) 2° ötedeki yakın uçla berabere kalıyor, seçimi yerçekimi yapıyordu: el
++## kutunun üstündeyken (konuşma jesti 0) çan tek karede kutunun İÇİNDEN 50-58° ışınlanıp nefesle geri dönüyordu (60 fps
++## stüdyo jest0_0 k26 137,5 -> 79,5, k64 97,5 -> 153,5; jest0_2 k25, k45; 10a koşu 2 konus2 #4 -> #5 +57°).
++## Kural: (1) çan önceki karede bir bloğun kenarındaysa (ys.temas) kutu onu itiyor demektir: itiş yönündeki uç, öbür uç
++## YEN_TEMAS_CEZA hücre cezalı (blok iki yandan büyüse de yakın uç kazanır); (2) temas yoksa (blok çanın üstünde yeni
++## belirdi: düşük kare hızında tek karede) bedel = uzaklık + YEN_YERCEKIM·(1 − s): iki uç yakın uzaklıktaysa aşağı sarkan
++## yan (10a 7,5 fps k218: -110..112 bloğunda -112 (s −0,98, çan dimdik yukarı) ile +114 (s +0,80) arasında yalnız uzaklık
++## 1 hücreyle yukarıyı seçiyordu); (3) genişliği YEN_CEP hücreden dar serbest cebe kaçılmaz (kapanınca çan yine bloğun
++## içinde kalıp uzak uca geçmek zorunda kalıyordu: 60 fps jest0_0 k25-k26 1 hücrelik cep 80°).
++## Takılmada ışınlama (YEN_TUZAK_SN) yok: o da kutunun içinden geçişti; çan kutu çekilene dek bloğun kenarında durur.
++## Çevrimdışı benzetim (w19/t arac4/pol_sim.py; tam çizelge izi GDERI_YENDURGUN0=1; GECIS = önceki ve şimdiki çizelgede
++## ikisinde de yasak hücrelerin üstünden geçen kare): stüdyo 60 fps jest 0,3,0 GECIS 4 -> 0 (en büyük |Δφ| 58° -> 14°,
++## kutunun itişi); 15 fps jest 0-4,0,3 4 -> 2; 10a oyun içi (7,5 fps, 647 güncelleme) 15 -> 3; tepki 1 -> 1; yürüme 0.
++## Kalanlar SIKIŞMA: iki yasak bloğun arasındaki cep kapanıyor, iki uç da uzak; katı koni için sürekli çıkış yok
++func _yen_kacis(ys: Dictionary, i0: int, yasak: PackedByteArray) -> int:
++	var ka := _yen_kenar(yasak, i0, -1, YEN_CEP)
++	var kb := _yen_kenar(yasak, i0, 1, YEN_CEP)
++	if ka < 0 and kb < 0:
++		ka = _yen_kenar(yasak, i0, -1, 1)
++		kb = _yen_kenar(yasak, i0, 1, 1)
++	var tm := int(ys.get("temas", 0))
++	if ys.get("temas_g") != null:
++		var g: Array = ys["temas_g"]
++		tm = _yen_temas(_yen_yasak_tam(ys, g[0], g[1], g[2], g[3], g[4]), -YEN_ACI_EN + i0 * YEN_ADIM)
++	var ba := INF
++	var bb := INF
++	if tm != 0:
++		if ka >= 0:
++			ba = float(i0 - ka + (YEN_TEMAS_CEZA if tm == -1 else 0))
++		if kb >= 0:
++			bb = float(kb - i0 + (YEN_TEMAS_CEZA if tm == 1 else 0))
++	else:
++		if ka >= 0:
++			ba = _yen_kacis_bedel(ys, i0, ka, ka)
++		if kb >= 0:
++			bb = _yen_kacis_bedel(ys, i0, kb, kb)
++	if kb < 0:
++		return ka
++	if ka >= 0 and ba < bb:
++		return ka
++	return kb
++
++
++## i0'dan yon yönünde, ardından en az cep hücre serbest (ya da çizelge sonuna dek serbest) gelen ilk serbest hücre; yoksa -1
++func _yen_kenar(yasak: PackedByteArray, i0: int, yon: int, cep: int) -> int:
++	var n := yasak.size()
++	var j := i0
++	while j >= 0 and j < n:
++		if yasak[j] == 1:
++			j += yon
++			continue
++		var q := j
++		var w := 0
++		while q >= 0 and q < n and yasak[q] == 0 and w < cep:
++			q += yon
++			w += 1
++		if w >= cep or q < 0 or q >= n:
++			return j
++		j = q
++	return -1
++
++
++## Kaçış bedeli (rad): i0'dan j'ye ve j'den ih'ye yol + YEN_YERCEKIM·(1 − s_j); s_j çanın j açısında ne kadar aşağı
++## sarktığı (ortalama radyal kaymanın yerçekimine izdüşümü / boyu). _yen_kacis ih = j ile çağırır (yalnız uzaklık)
++func _yen_kacis_bedel(ys: Dictionary, i0: int, j: int, ih: int) -> float:
++	var m: Vector3 = ys.get("m", Vector3.ZERO)
++	var sj := 0.0
++	if m.length() > 1e-6 and ys.has("asagi"):
++		sj = (Basis(Vector3.UP, -YEN_ACI_EN + j * YEN_ADIM) * m).dot(ys["asagi"]) / m.length()
++	return float(absi(i0 - j) + absi(j - ih)) * YEN_ADIM + YEN_YERCEKIM * (1.0 - sj)
++
++
++## Yen yayı oturmadıysa (açı bu karede değişti, hız var ya da takılma süresi işliyor) katman 2'nin "pivotlar kıpırdamadı"
++## atlaması çanı yolda dondurur: tepki stüdyosu arms_cross'ta duruş sabitken L çanı +52°'de kalıyordu (hedef 0 serbest,
++## güncelleme 33 kare hiç çağrılmadı)
++func _yen_oynak() -> bool:
++	for ys: Dictionary in _yen:
++		if bool(ys.get("oynak", false)):
++			return true
++	return false
++
++
++## Atlanan karede (katman 2'nin kemikleri zaten doğru) yalnız yen kemikleri ilerler. Atlamayı bütünüyle kaldırmak katman 2'yi
++## (süzgeçleriyle) fazladan karelerde koşuyordu: okumada R bileği -27°'den -23°'ye, avuç yüksekliği 16'dan 13'e kayıyordu
++## (--fixed-fps 60, GDERI_YENSARK0=1 ile -27; w19/t ok/ff_on, ff_off)
++##
++## POZ İMZASI (onarım 1): iskelet son yen güncellemesinden beri yen hesabı olmadan değiştiyse de yen bir kez güncellenir.
++## Kök: GDeri'nin seyreltmesi (_seyrek) görünürlüğü yarım saniyede bir okur; kişi gizlenince o pencerede _isle animasyonu
++## ilerletir ama _son (görünmüyor) aktarımı ve yeni yapmaz, kişi yeniden görününce _seyrek 0 kaldığı sürece (_guncel yok)
++## _son hiç çalışmaz: iskelet yensiz ham pozda kalır. 10a'da arşiv gizlenip toplantıda gösterilince (chapter10a
++## archive.visible) Theodoros'un ilk iki karesi (aynı yerel poz) L çanı φ = 0'da kutunun içinde: tv1 kutu_olc 8 köşe
++## 3,1 cm (w19/t arac2/bk/y10n yuru #00-#01). Bake pozu iskelete yazılıp _guncel kapalı bırakılınca (w19/t ölçüm projesi
++## tests/_w19t/yen_tekrar.gd donuk=1; tam çizelge -72..32): eskisi φ 0 yasak hücrede, imzayla 33,5°. yalniz_poz: yalnız
++## imza değiştiyse (seyreltilen, görünür karede: _son; ayna yalnız o zaman kaldırılır: _yen_imza_degisti iskelet uzayında)
++func _yen_atla(yalniz_poz := false) -> void:
++	if _yen.is_empty():
++		return
++	if not _yen_imza_degisti() and (yalniz_poz or not _yen_oynak()):
++		return
++	_yen_guncelle()
++	if not _bassiz:
++		skel.notification(Skeleton3D.NOTIFICATION_UPDATE_SKELETON)
++
++
++func _yen_imza() -> Array[Transform3D]:
++	var a: Array[Transform3D] = []
++	for b in _yen_imza_kem:
++		a.append(skel.get_bone_global_pose(b))
++	return a
++
++
++func _yen_imza_degisti() -> bool:
++	return not YEN_IMZA0 and (not _yen_hazir or _yen_poz_degisti())
++
++
++func _yen_poz_degisti() -> bool:
++	if _yen_imza_son.size() != _yen_imza_kem.size():
++		return true
++	for i in _yen_imza_kem.size():
++		if not skel.get_bone_global_pose(_yen_imza_kem[i]).is_equal_approx(_yen_imza_son[i]):
++			return true
++	return false
++
++
+ ## 0.99.144 BİLEKTE BAŞPARMAK AĞIRLIĞI (inceleme11, konuşma yan kareleri: "manşet elin altında ayrı sarkıyor, bilek kırık"):
+ ## Tripo kurulumunda başparmağın ilk kemiği (Thumb1, tarak kemiği) kökü bileğin ötesinde (Nihat'ta ön kol boyunun %12'si),
+ ## boyu ön kolun %15'i; ama bilek ve manşet köşelerinin %10–40'ı ona bağlı, kökün üç kemik boyu gerisine dek (nihat2,
+@@ -2648,6 +4601,18 @@ func _hazirla() -> void:
  		if not zk.has(i):
  			_yazilan.append(i)
  			_yazilan_q.append(skel.get_bone_rest(i).basis.get_rotation_quaternion())
@@ -1391,7 +2674,7 @@ index 32b31d2..66f5548 100644
  	_hip_rest_p = skel.get_bone_rest(_hip_i).origin
  	_boyun_q = Quaternion((_grest[_boyun_i] as Transform3D).basis.orthonormalized())
  	_bas_rest_q = Quaternion((_grest[_bas_i] as Transform3D).basis.orthonormalized())
-@@ -2686,6 +3419,150 @@ func _dogal_hiz() -> void:
+@@ -2686,6 +4651,150 @@ func _dogal_hiz() -> void:
  	_hip_ort = o[2]
  
  
@@ -1542,7 +2825,7 @@ index 32b31d2..66f5548 100644
  ## Model başına bir kez: doğal yürüme/koşu hızı (basan ayağın temasın ortasındaki geriye kayma hızının ortancası) ve
  ## her animasyonun Hip yatay ötelemesinin ortalaması (dinlenmeye göre; yalnız bu sabit fark çıkarılır, adım içindeki
  ## salınım kalır: kalça ileri-geri gitmezse basan ayak kayar)
-@@ -2694,6 +3571,8 @@ func _olc_anim() -> Array:
+@@ -2694,6 +4803,8 @@ func _olc_anim() -> Array:
  	var ort := {}
  	var ayaklar := [_b["L_Foot"], _b["R_Foot"]]
  	var hip_r: Vector3 = (_grest[_hip_i] as Transform3D).origin
@@ -1551,7 +2834,7 @@ index 32b31d2..66f5548 100644
  	for an_ad in ap.get_animation_list():
  		var an := ap.get_animation(an_ad)
  		ap.play(an_ad)
-@@ -2704,16 +3583,24 @@ func _olc_anim() -> Array:
+@@ -2704,16 +4815,24 @@ func _olc_anim() -> Array:
  		var h_en := Vector2(1e9, 1e9)
  		var h_cok := Vector2(-1e9, -1e9)
  		var hip_iz: Array = []
@@ -1577,7 +2860,20 @@ index 32b31d2..66f5548 100644
  		# G34: kök hareketi gömülü animasyon (yeniden üretilen Fatih: yürüyüşte kalça bir döngüde 1,5 birim ileri gidip
  		# başa dönüyordu; ortalaması çıkarılınca gövde her adımda ±0,75 birim öne-arkaya fırlıyordu): kalça yatayda sabitlenir
  		ort["@kok_" + an_ad] = (h_cok - h_en).length() > 0.25
-@@ -2784,11 +3671,19 @@ func _son_ic() -> void:
+@@ -2767,6 +4886,12 @@ func _son() -> void:
+ 		return
+ 	if not _zorla and (not _guncel or not kisi.is_visible_in_tree()):
+ 		_goster_yapistir()
++		# W19 adım 18 (onarım 1): seyreltilen ama görünen karede iskelet yensiz değiştiyse yen (_yen_atla); ayna (iki dönüşüm
++		# yayılımı) yalnız o zaman kaldırılır
++		if not _yen.is_empty() and kisi.is_visible_in_tree() and _yen_imza_degisti():
++			_aynasiz(true)
++			_yen_atla(true)
++			_aynasiz(false)
+ 		if AyakDenet.kayma_acik():
+ 			AyakDenet.gderi(self, get_process_delta_time())
+ 		return
+@@ -2784,14 +4909,23 @@ func _son_ic() -> void:
  	if not _zorla and (not _guncel or not kisi.is_visible_in_tree()):
  		return
  	_son_kare = Engine.get_process_frames()
@@ -1598,7 +2894,11 @@ index 32b31d2..66f5548 100644
  	# Katman 2'de pivotlar (ve eşyalar) son yazımdan beri kıpırdamadıysa kemikler zaten doğru: hesap yok
  	if w >= 1.0 and absf(_imza - _son_imza) < 1e-6 and not _ilk_yazim and _wa <= 0.0:
  		_goster_yapistir()
-@@ -2802,12 +3697,14 @@ func _son_ic() -> void:
++		_yen_atla()
+ 		return
+ 	_son_imza = _imza
+ 	_ilk_yazim = false
+@@ -2802,12 +4936,14 @@ func _son_ic() -> void:
  	# Katman 1: Hip yatay ötelemesi dinlenmeye; baş Rig'den (sokak gözü)
  	var dt := get_process_delta_time()
  	if w <= 0.0:
@@ -1613,7 +2913,7 @@ index 32b31d2..66f5548 100644
  		rig.head.position.y = _bas_y0
  		if _ayak34:
  			# G34: ayak dünyaya basar (kilit, yordamsal adım, zemin); leğen alçak ayağın zeminine
-@@ -2824,9 +3721,13 @@ func _son_ic() -> void:
+@@ -2824,9 +4960,13 @@ func _son_ic() -> void:
  			_bas_ekle()
  		_kol_sark(true)
  		_burulma_k1()
@@ -1630,7 +2930,7 @@ index 32b31d2..66f5548 100644
  	var hedef := {}
  	# Başvuru: gövde uzayındaki pivot dönüşü → iskelet uzayı
  	var qi := _qbs.inverse()
-@@ -2848,9 +3749,10 @@ func _son_ic() -> void:
+@@ -2848,9 +4988,10 @@ func _son_ic() -> void:
  	var cokus := clampf(-rig.body.position.y / 0.22, 0.0, 1.0) if (rig.activity in Rig.SEATED or rig.activity in COKUS_IS) else 0.0
  	var y_ek := -(_kalca_m * olcek - _kalca_r) * cokus
  	model.position.y = lerpf(_model_y0, _model_y0 + y_ek, w)
@@ -1642,7 +2942,7 @@ index 32b31d2..66f5548 100644
  		# G34 ALT GÖVDE AYRIMI: ayakta/yürürken bacaklar animasyondan + ayak kilidi (üst gövde aşağıda bebekten). Leğenin
  		# inişi kollardan ÖNCE (kol IK'sı eşyaya dünyada uzanır; model sonradan kaysa el kabzadan ayrılırdı)
  		_hip_sabitle(dt)
-@@ -2860,8 +3762,8 @@ func _son_ic() -> void:
+@@ -2860,8 +5001,8 @@ func _son_ic() -> void:
  		rig.head.position.y += yk2
  	var skel_inv := skel.global_transform.affine_inverse()
  	for z: Dictionary in _zincir:
@@ -1653,7 +2953,7 @@ index 32b31d2..66f5548 100644
  		var piv: Array = z["piv"]
  		var d: Array = z["d"]
  		var r0: Quaternion = (piv[0] as Node3D).quaternion.normalized()
-@@ -2908,6 +3810,12 @@ func _son_ic() -> void:
+@@ -2908,6 +5049,12 @@ func _son_ic() -> void:
  			g2 = gy[1]
  			pole = gy[2]
  			esya = true
@@ -1666,7 +2966,7 @@ index 32b31d2..66f5548 100644
  		elif z["tur"] == "kol" and rig._held_read and is_instance_valid(rig._held) and rig._held.is_visible_in_tree() \
  				and not (z["yan"] == "l" and _kucuk_okunan()):
  			# Ayakta okunan kitap/mektup (Rig.hold_item read): iki el kenarlarında, alt yarıda (tek avuç altta, uzaktan
-@@ -2974,6 +3882,13 @@ func _son_ic() -> void:
+@@ -2974,6 +5121,13 @@ func _son_ic() -> void:
  					# (denetimin kuralı: "bu karede kavrama hedefi yazılmış, IK erim içinde")
  					z["kv_tur"] = ""
  					z.erase("kv_t")
@@ -1680,7 +2980,7 @@ index 32b31d2..66f5548 100644
  			esya = true
  			if not z.get("kv_tur", "") in ["okuma", "cimdik"] and not z.get("kv_poz", "") in ["rahat", "sabit"]:
  				_rahat(z)
-@@ -3054,6 +3969,7 @@ func _son_ic() -> void:
+@@ -3054,6 +5208,7 @@ func _son_ic() -> void:
  			if el.has_meta("hand") and (esya or rig.activity in IS_KOL or kisi.get("_carried") != null or not rig._durus.is_empty()):
  				hdf = skel_inv * (el.global_transform * (el.get_meta("hand") as Vector3))
  				if esya:
@@ -1688,7 +2988,7 @@ index 32b31d2..66f5548 100644
  					# G27 KAVRAMA: tabloda olan eşyada el kabzaya (avuç ortası, bilek yönü, parmaklar); yoksa eski tutuş
  					var kv := _kavrama(z, el, skel_inv, hdf)
  					if kv.is_empty():
-@@ -3062,6 +3978,13 @@ func _son_ic() -> void:
+@@ -3062,6 +5217,13 @@ func _son_ic() -> void:
  						hdf = kv[0]
  						g2 = kv[1]
  						pole = kv[2]
@@ -1702,7 +3002,7 @@ index 32b31d2..66f5548 100644
  			if not esya and el.has_meta("hand"):
  				var ie := _iki_el(z, el, skel_inv)
  				if ie.is_empty() and kisi.get("_carried") != null:
-@@ -3102,8 +4025,9 @@ func _son_ic() -> void:
+@@ -3102,8 +5264,9 @@ func _son_ic() -> void:
  				g2 = Quaternion((g1 * (z["off2"] as Vector3)).normalized(), jek.y * jyon) * jtq * g2
  				if jw_konus > 0.0 and not OS.has_environment("GDERI_JESTSAPMA0"):
  					g2 = g2 * _jest_sapma(z, jw_konus)
@@ -1713,7 +3013,7 @@ index 32b31d2..66f5548 100644
  			var ank: Node3D = piv[2]
  			var tw := ank.global_transform * Vector3(0, -RIG_TABAN, 0)
  			hdf = skel_inv * tw + Vector3(0, _ayak_taban, 0)
-@@ -3132,6 +4056,8 @@ func _son_ic() -> void:
+@@ -3132,6 +5295,8 @@ func _son_ic() -> void:
  			g0 = sonuc[0]
  			g1 = sonuc[1]
  		z["ik_bu"] = hdf != Vector3.INF and esya
@@ -1722,7 +3022,7 @@ index 32b31d2..66f5548 100644
  		if z["tur"] == "kol" and (uzat != 1.0 or z.get("uzat", 1.0) != 1.0):
  			# G27 (G25b denetimi 1, gerilmiş kol): uzama kemik ölçeğiyle değil (tekdüze ölçek kolu kalınlaştırıyordu: çekiçli
  			# demircinin kolu gövde kalınlığındaydı), KOL_UZUN gibi konumla: ön kol ve el kemik ekseni boyunca ötelenir
-@@ -3145,21 +4071,43 @@ func _son_ic() -> void:
+@@ -3145,21 +5310,43 @@ func _son_ic() -> void:
  		hedef[kem[0]] = (z["par_q"] as Quaternion).inverse() * g0
  		hedef[kem[1]] = g0.inverse() * g1
  		hedef[kem[2]] = g1.inverse() * g2
@@ -1770,7 +3070,7 @@ index 32b31d2..66f5548 100644
  	_baldir_sarkit(smoothstep(0.3, 0.8, cokus) * w if rig.activity in Rig.BAGDAS and etekli(ad) else 0.0)
  	if w < 1.0:
  		if _wa <= 0.0:
-@@ -3507,6 +4455,9 @@ func _cati_kontrol() -> void:
+@@ -3507,6 +5694,9 @@ func _cati_kontrol() -> void:
  const KOL_SARK_EN := 0.18          # ≈10° (0.99.140: 0,24 Vlad'ı ve Radu'yu A-pozuna yakın bırakıyordu; 0,15 altı uzun giysilide denendi, el kaftana girmiyor)
  
  func _kol_sark(katman1: bool) -> void:
@@ -1780,7 +3080,7 @@ index 32b31d2..66f5548 100644
  	# Gövde tepkisi (eğilme, baş sallama) kolları tutmaz: Halil eğilirken kolları yana açılıyordu (17e 04, 19)
  	if rig.lock - rig.emote_govde > 0 or rig.activity != "" or rig.tuck_l or rig._held_read or OS.has_environment("GDERI_SARK0"):
  		return
-@@ -3548,6 +4499,1391 @@ func _kol_sark(katman1: bool) -> void:
+@@ -3548,6 +5738,1391 @@ func _kol_sark(katman1: bool) -> void:
  		skel.set_bone_pose_rotation(ua, (pq.inverse() * yeni).normalized())
  
  
@@ -3172,7 +4472,7 @@ index 32b31d2..66f5548 100644
  ## 0.99.140 YAZMA: kalem modelin sağ avucunda, ucu sayfadaki yazı noktasında (avuçtan sayfaya doğrultulur). Kalem bebeğin
  ## dirseğinde kurulur; burada dünyada serbest bırakılıp her yazımda avuca konur.
  var _yazi_ucu := Vector3.INF
-@@ -3787,10 +6123,228 @@ func _okunan_yerlestir(hn: Node3D) -> void:
+@@ -3787,10 +7362,228 @@ func _okunan_yerlestir(hn: Node3D) -> void:
  		ust = orta.dot(yuk) - ((gx * skel.get_bone_global_pose(_bas_i).origin).dot(yuk) - OKU_BAS)
  	var inis := maxf(OKU_INIS * oy, ust + yari + (bq * (hk[0] as Vector3)).dot(yuk))
  	var hedef := orta - yuk * inis + gb.z.normalized() * 0.25 * oy
@@ -3401,7 +4701,17 @@ index 32b31d2..66f5548 100644
  ## Küçük kart (kartvizit; _kucuk_okunan) tek elle, gösterilen yaprağın kart tutuşunun aynası (_goster_tutus, okuyan kip):
  ## başparmak okunan yüzde alttan, işaret ile orta kartın arkasında yukarı, avuç okuyana dönük, ön kol aşağıdan; kart
  ## çenenin altında, bir karış önde, okuyan elin yanına kayık, yüzü göze dönük. 0.99.144 inceleme11 (iki ajan, 3 Hikmet
-@@ -4476,6 +7030,20 @@ const JEST_AVUC := {"fatih": 0.43}
+@@ -4031,6 +7824,9 @@ func _kol_yeniden(gx0: Transform3D) -> void:
+ 
+ 
+ func _guncelle() -> void:
++	# W19 adım 18: yen sarkıtma kol pozunun son hâliyle, iskelet güncellenmeden önce
++	if not _yen.is_empty():
++		_yen_guncelle()
+ 	# Çizim öncesinde (frame_pre_draw) yazılan poz bu karede çizilsin: iskelet hemen güncellenir. Başsızda aktarım
+ 	# karenin başında (process_frame): ertelenen güncelleme aynı karede zaten çalışır, ikinci kez yapılmaz.
+ 	if not _bassiz:
+@@ -4476,6 +8272,20 @@ const JEST_AVUC := {"fatih": 0.43}
  ## Konuşma jestinde bileğin dinlenmedeki radyal sapmasının geri alınması (avuç normali çevresinde; w: konuşma jesti ağırlığı,
  ## binicide 0). inceleme15 kökü: fatih.glb'nin eli dinlenmede ön kola göre 14–16° başparmak yönüne kırık (öbür modellerde ≤ 1°);
  ## jestte bilek düz yazılınca bu kırık kalıyor, kalkık el bilekten kırık görünüyordu
@@ -3422,7 +4732,7 @@ index 32b31d2..66f5548 100644
  func _jest_sapma(z: Dictionary, w: float) -> Quaternion:
  	var b: Dictionary = z.get("kv_b", {})
  	if b.is_empty():
-@@ -4497,9 +7065,24 @@ func _jest_sapma(z: Dictionary, w: float) -> Quaternion:
+@@ -4497,9 +8307,24 @@ func _jest_sapma(z: Dictionary, w: float) -> Quaternion:
  			var sg := signf(n.cross(h).dot(yv))
  			var hb: Basis = (b["hg"] as Transform3D).basis
  			b["jest_sap"] = [(hb.inverse() * n).normalized(), -sg * maxf(sap, 0.0)]
@@ -3447,7 +4757,7 @@ index 32b31d2..66f5548 100644
  	return Quaternion(ws[0], float(ws[1]) * w)
  
  
-@@ -5290,10 +7873,24 @@ func _goster_tutus(z: Dictionary, skel_inv: Transform3D) -> Array:
+@@ -5290,10 +9115,24 @@ func _goster_tutus(z: Dictionary, skel_inv: Transform3D) -> Array:
  		if dd < ayir:
  			C += dis * (ayir - dd)
  			H += dis * (ayir - dd)
@@ -3473,7 +4783,7 @@ index 32b31d2..66f5548 100644
  	var q := (Quaternion(R) * (b["hq0"] as Quaternion)).normalized()
  	z["kv_tur"] = "cimdik"
  	z["gy_t"] = Engine.get_process_frames()
-@@ -5661,7 +8258,10 @@ func _goster_ele() -> void:
+@@ -5661,7 +9500,10 @@ func _goster_ele() -> void:
  		var yerel := k.get_center()
  		yerel[li] = k.position[li] + float(ol[2]) / maxf(sc[li], 0.0001)
  		yerel[mi] += signf((cols[mi] as Vector3).dot(-Mw) + 1e-4) * (k.size[mi] * 0.5 - yan_ic / maxf(sc[mi], 0.0001))
@@ -3484,7 +4794,7 @@ index 32b31d2..66f5548 100644
  		_ciz(m)
  		z["gy_m"] = m
  		z["gy_rel"] = (gx * hp).affine_inverse() * m.global_transform
-@@ -5721,6 +8321,8 @@ func _goster_yapistir() -> void:
+@@ -5721,6 +9563,8 @@ func _goster_yapistir() -> void:
  		if not is_instance_valid(m) or _goster_yaprak(z) != m:
  			z.erase("gy_m")
  			continue
@@ -3493,7 +4803,7 @@ index 32b31d2..66f5548 100644
  		(m as Node3D).global_transform = skel.global_transform * skel.get_bone_global_pose(z["kem"][2]) * (z["gy_rel"] as Transform3D)
  		_ciz(m)
  
-@@ -7010,7 +9612,10 @@ var _bos_w := 0.0
+@@ -7010,7 +10854,10 @@ var _bos_w := 0.0
  func _hip_sabitle(delta: float) -> void:
  	var hedef: Vector3 = _hip_ort.get(_anim, Vector3.ZERO)
  	_hip_ofs = _hip_ofs.lerp(hedef, clampf(delta / KARISIM, 0.0, 1.0))
@@ -3505,7 +4815,7 @@ index 32b31d2..66f5548 100644
  	_bos_w = move_toward(_bos_w, 1.0 if bos else 0.0, delta / KARISIM)
  	var rb := skel.get_bone_pose_rotation(_root_i)
  	var rp := skel.get_bone_pose_position(_root_i)
-@@ -7091,12 +9696,17 @@ func ayak_konumu(yan: String) -> Vector3:
+@@ -7091,12 +10938,17 @@ func ayak_konumu(yan: String) -> Vector3:
  	return Vector3.INF
  
  
@@ -9512,6 +10822,652 @@ index 0000000..f269e58
 +
 +[node name="Stu" type="Node3D"]
 +script = ExtResource("1")
+diff --git a/proj/tests/_w19t/yen_olc.gd b/proj/tests/_w19t/yen_olc.gd
+new file mode 100644
+index 0000000..0dabd53
+--- /dev/null
++++ b/proj/tests/_w19t/yen_olc.gd
+@@ -0,0 +1,628 @@
++extends Node3D
++## w19t ölçü (plan adım 18, Theodoros yen içi ve yen ucu). Stüdyo, sabit adım (--fixed-fps 15):
++##   jest (avuç-yukarı JEST_MODEL pozları zorlanır) -> birak (konuşma biter, kol iner) -> dinlen (Tripo idle'a dönüş)
++##   -> yuru (yuru=SN verilirse: ileri yürüyüş, ayak_kayma.gd gibi konum her kare ilerletilir).
++## Her ölçü karesinde:
++##   YEN İÇİ PARLAKLIĞI: aynı karede iki görüntü (aynı dünya): olağan görüntü ve maske görüntüsü (yalnız maske ağı,
++##   ışıksız köşe rengi: kol başına yen içi / yenin dış kumaşı). Oran = yen içi piksellerinin ortalama parlaklığı / dış
++##   kumaşın ortalama parlaklığı (kenar pikselleri atılır). Sınıflama dinlenmede, ağ uzayında (deri bağ pozlarıyla):
++##   kolun zincirine > 0,5 bağlı, ön kol ekseninde t = 0,45..1,0 (dirsekten bileğe), eksenden > 0,28 ön kol boyu uzak,
++##   normali eksene ya da ele dönük köşeler yen içi; t 0,1..0,9, > 0,4 boy uzak, normali dışa dönük olanlar dış kumaş.
++##   YEN UCU / KUTU: kutu_olc() (aşağıda; çürütücü tv1 kutu_olc.py ile aynı tanım: yen r > 0,3 ön kol boyu, dışbükey zarf,
++##   0,5 cm). Eski ölçü (geniş yen r > 0,45, kutu silindiri) yenin ağzını görmüyordu: 10a konuşmada 2,9 cm giren dudak 0
++##   çıkıyordu. Yen sarkma açısı (L_sark/R_sark).
++##   OYUN İÇİ KABUL: kutu_olc(kişi) şerit aracının (w18 araç yakin_dizi.gd, depoda değil) kare ölçüsünden çağrılır:
++##   _olc sonunda `if OS.has_environment("DIZI_YENKUTU"): o["yk"] = load("res://tests/_w19t/yen_olc.gd").kutu_olc(c)`
++##   (w19/t ölçüm projesinde kurulu). Ölçüt: 10a Theodoros konus, konus2, bos, bos2 (ve 23) bütün karelerde L ve R giren 0
++##   (DIZI_YENKUTU=1 DIZI_PROJ=<ölçüm projesi> dizi.sh <çıktı> 10a theodoros).
++## xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 --fixed-fps 15 res://tests/_w19t/yen_olc.tscn --
++##   kareler=<dizin> [ortam=arsiv|kum] [kayit=1] [jest=0,2,3] [dinlen=1] [tohum=N] [yuru=SN]
++## GDeri ağ disk önbelleği anahtarı ortam bayraklarını içermez: bayrakla karşılaştırmada GDERI_AG0=1.
++
++const GDERI := preload("res://scripts/npc/g_deri.gd")
++const MASKE_KATMAN := 1 << 19
++const BOY := Vector2i(800, 600)
++## Kutu ölçüsünün destek yönü sayısı (Fibonacci küresi, komşu aralığı ~10°): yönlerle kurulan çokyüzlü zarfı en çok ~1,6 mm
++## aşar (kutu boyu 24 cm × (1 − cos 5°)); giren eşiği tv1 ile aynı 0,5 cm
++const KUTU_YON := 400
++const KUTU_DERIN := 0.005
++## Yürüyüş hızı (m/sn): GDeri yürüme eşiği 0,35'in üstünde, Theodoros yürüme klibinin doğal hızı (_v_walk 0,9)
++const YURU_HIZ := 0.9
++
++var _kisi: Person
++var _g
++var _vp_a: SubViewport
++var _vp_m: SubViewport
++var _kam_a: Camera3D
++var _kam_m: Camera3D
++var _dir := ""
++var _yen: Dictionary = {}        # yan ("L_"/"R_") -> köşe listesi (geniş yen)
++var _deri: Dictionary = {}       # mi -> [v, bo, we, bpv, bb(bağ->kemik), skin]
++var _say := 0
++var _yuru_v := 0.0               # > 0: kişi her kare ileri (ölçü kareleri beklenirken de yürüyüş kesilmez)
++static var _ks := {}             # ağ kimliği -> [kutu, L yen, R yen] köşe dizinleri (GDeri ağında, yüzeyler art arda)
++static var _yon := PackedVector3Array()
++
++
++func _arg(ad: String, v := "") -> String:
++	for a in OS.get_cmdline_user_args():
++		if a.begins_with(ad + "="):
++			return a.substr(ad.length() + 1)
++	return v
++
++
++func _ready() -> void:
++	GameState.autotest = true
++	_dir = _arg("kareler", "/tmp/yen_olc")
++	# tohum=N: rastgelelik (salınım evresi, bakış, jest seçimi) koşudan koşuya aynı
++	if _arg("tohum") != "":
++		seed(int(_arg("tohum")))
++	DirAccess.make_dir_recursive_absolute(_dir)
++	if _arg("ortam", "arsiv") == "kum":
++		KumOva.kur(self)
++	else:
++		_arsiv()
++	_kisi = Person.new({"coat": Color("5a3a6a"), "pants": Color("3a2a4a"), "hat": "kamelaukion", "robe": Color("5a3a6a")})
++	_kisi.set_meta("spk", "SPK_THEODOROS")
++	_kisi.set_meta("no_chat", true)
++	add_child(_kisi)
++	for i in 10:
++		await get_tree().physics_frame
++	_g = _kisi.get_node_or_null("GDeri")
++	if _g == null or not _g.giyili():
++		print("YENOLC HATA gderi yok")
++		get_tree().quit(1)
++		return
++	print("YENOLC model=%s" % _g.ad)
++	_vp_kur()
++	_maske_kur()
++	# Dinlenme (Tripo idle) 2 sn
++	for i in 30:
++		await get_tree().physics_frame
++	await _olc("dinlen0", 0.0)
++	var gis: Array = []
++	for s in _arg("jest", "0,2,3").split(","):
++		gis.append(int(s))
++	_kisi.talking = true
++	for gi: int in gis:
++		for i in 30:
++			_jest_zorla(gi)
++			await get_tree().process_frame
++		await _olc("jest%d" % gi, 0.0)
++	# Konuşma biter: kol iner (her kare ölçü, 1,6 sn)
++	_kisi.talking = false
++	for i in 24:
++		await get_tree().process_frame
++		await _olc("birak", (i + 1) / 15.0)
++	for n in int(_arg("dinlen", "1")):
++		for i in 45:
++			await get_tree().process_frame
++		await _olc("dinlen%d" % (n + 1), 1.6 + 3.0 * (n + 1))
++	# Yürüyüş: 0,8 sn ısınma (hız ve klip oturur), sonra her 4 karede (0,27 sn) ölçü
++	var ys := float(_arg("yuru", "0"))
++	if ys > 0.0:
++		_yuru_v = YURU_HIZ
++		for i in 12:
++			await get_tree().process_frame
++		for n in int(ys * 15.0 / 4.0):
++			for i in 4:
++				await get_tree().process_frame
++			await _olc("yuru", 0.8 + (n + 1) * 4.0 / 15.0)
++		_yuru_v = 0.0
++	print("YENOLC BITTI kare=%d" % _say)
++	get_tree().quit()
++
++
++func _process(delta: float) -> void:
++	if _yuru_v > 0.0 and _kisi != null:
++		_kisi.position += _kisi.global_basis.z * _yuru_v * delta
++
++
++## 10a arşivi gibi ışık (chapter10a._make_env + mum ışıkları + tavandan gün ışığı)
++func _arsiv() -> void:
++	var we := WorldEnvironment.new()
++	var e := Environment.new()
++	e.background_mode = Environment.BG_COLOR
++	e.background_color = Color("1a1410")
++	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
++	e.ambient_light_color = Color("c89868")
++	e.ambient_light_energy = 0.55
++	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
++	e.glow_enabled = true
++	e.glow_intensity = 0.4
++	we.environment = e
++	add_child(we)
++	for p in [Vector3(1.6, 1.2, 1.2), Vector3(-1.4, 1.2, 1.4), Vector3(0.5, 1.5, -1.5)]:
++		var l := OmniLight3D.new()
++		l.position = p
++		l.light_color = Color("ffc070")
++		l.light_energy = 1.0
++		l.omni_range = 6.0
++		add_child(l)
++	var sh := SpotLight3D.new()
++	sh.position = Vector3(0.5, 6.6, 1.0)
++	sh.rotation_degrees = Vector3(-90, 0, 0)
++	sh.spot_angle = 40.0
++	sh.spot_range = 10.0
++	sh.light_energy = 2.0
++	sh.light_color = Color("fff0d8")
++	add_child(sh)
++	var zemin := MeshInstance3D.new()
++	var pm := PlaneMesh.new()
++	pm.size = Vector2(12, 12)
++	zemin.mesh = pm
++	var zm := StandardMaterial3D.new()
++	zm.albedo_color = Color("8a6a48")
++	zemin.material_override = zm
++	add_child(zemin)
++
++
++func _jest_zorla(gi: int) -> void:
++	var r: Rig = _kisi.rig
++	if not r.model_kol:
++		return
++	var j: Array = Rig.JEST_MODEL[gi]
++	r._gesture = Vector4(j[0], r.arm_rest_z + j[1], j[2], -r.arm_rest_z - j[3])
++	r._gesture_el = Vector2(j[4], j[5])
++	r._gesture_ek = Vector4(j[6], j[7], j[8], j[9])
++	r._gesture_t = 100.0
++
++
++func _vp_kur() -> void:
++	_vp_a = SubViewport.new()
++	_vp_a.size = BOY
++	_vp_a.render_target_update_mode = SubViewport.UPDATE_ALWAYS
++	_vp_a.world_3d = get_viewport().world_3d
++	add_child(_vp_a)
++	_kam_a = Camera3D.new()
++	_kam_a.cull_mask = 0xFFFFF & ~MASKE_KATMAN
++	_kam_a.fov = 38.0
++	_vp_a.add_child(_kam_a)
++	_vp_m = SubViewport.new()
++	_vp_m.size = BOY
++	_vp_m.render_target_update_mode = SubViewport.UPDATE_ALWAYS
++	_vp_m.world_3d = get_viewport().world_3d
++	add_child(_vp_m)
++	_kam_m = Camera3D.new()
++	_kam_m.cull_mask = MASKE_KATMAN
++	_kam_m.fov = 38.0
++	var me := Environment.new()
++	me.background_mode = Environment.BG_COLOR
++	me.background_color = Color.BLACK
++	me.tonemap_mode = Environment.TONE_MAPPER_LINEAR
++	_kam_m.environment = me
++	_vp_m.add_child(_kam_m)
++
++
++## Maske ağı: GDeri'nin işlediği ağın kopyası, köşe rengi sınıf rengi; aynı iskelet ve deri
++func _maske_kur() -> void:
++	var sk: Skeleton3D = _g.skel
++	var renk := {"L_ic": Color(1, 0, 0), "L_dis": Color(0, 1, 0), "R_ic": Color(0, 0, 1), "R_dis": Color(1, 1, 0)}
++	for c in _g.model.find_children("*", "MeshInstance3D", true, false):
++		var mi := c as MeshInstance3D
++		if mi.mesh == null or mi.skin == null or not mi.visible:
++			continue
++		var skin := mi.skin
++		var bb := PackedInt32Array()
++		for b in skin.get_bind_count():
++			var bi := skin.get_bind_bone(b)
++			if bi < 0:
++				bi = sk.find_bone(skin.get_bind_name(b))
++			bb.append(bi)
++		var am := ArrayMesh.new()
++		var sinif_say := {}
++		var en: float = 1.0 if _g.ad in GDERI.EN_KOL_YOK else _g.en_carpan()
++		for si in mi.mesh.get_surface_count():
++			var arr := mi.mesh.surface_get_arrays(si)
++			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
++			var nr: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
++			if not (arr[Mesh.ARRAY_BONES] is PackedInt32Array):
++				continue
++			var bo: PackedInt32Array = arr[Mesh.ARRAY_BONES]
++			var we: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
++			var bpv := bo.size() / maxi(v.size(), 1)
++			_deri[mi] = [v, bo, we, bpv, bb, skin]
++			var cl := PackedColorArray()
++			cl.resize(v.size())
++			cl.fill(Color(0.02, 0.02, 0.02))
++			for y in ["L_", "R_"]:
++				var fb := sk.find_bone(y + "Forearm")
++				var hb := sk.find_bone(y + "Hand")
++				# Ağ uzayında kemik başları (bağ pozunun tersi)
++				var E := _bas_ag(skin, sk, fb)
++				var H := _bas_ag(skin, sk, hb)
++				var L := E.distance_to(H)
++				var ax := (H - E) / L
++				var yen: Array = []
++				for k in v.size():
++					var wk := 0.0
++					for j in bpv:
++						var w := we[k * bpv + j]
++						if w <= 0.0:
++							continue
++						var bi := bb[bo[k * bpv + j]]
++						if bi >= 0 and sk.get_bone_name(bi).begins_with(y) and not _bacak(sk.get_bone_name(bi)):
++							wk += w
++					if wk <= 0.5:
++						continue
++					var d := v[k] - E
++					var t := d.dot(ax) / L
++					var rv := d - ax * d.dot(ax)
++					var r := rv.length() / L
++					var rn := rv.normalized() if rv.length() > 1e-6 else Vector3.ZERO
++					var nd := nr[k].dot(rn)
++					var na := nr[k].dot(ax)
++					if t > 0.45 and t < 1.0 and r > 0.28 and (nd < -0.3 or na > 0.5):
++						cl[k] = renk[y + "ic"]
++						sinif_say[y + "ic"] = int(sinif_say.get(y + "ic", 0)) + 1
++					elif t > 0.1 and t < 0.9 and r > 0.4 and nd > 0.3:
++						cl[k] = renk[y + "dis"]
++						sinif_say[y + "dis"] = int(sinif_say.get(y + "dis", 0)) + 1
++					if t > 0.2 and t < 1.08 and r / en > 0.3:
++						yen.append(k)
++				_yen[y] = [mi, yen]
++			arr[Mesh.ARRAY_COLOR] = cl
++			var bicim := Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if bpv == 8 else 0
++			var ar2 := []
++			ar2.resize(Mesh.ARRAY_MAX)
++			for ai in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_COLOR, Mesh.ARRAY_BONES, Mesh.ARRAY_WEIGHTS, Mesh.ARRAY_INDEX]:
++				ar2[ai] = arr[ai]
++			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar2, [], {}, bicim)
++			var mm := StandardMaterial3D.new()
++			mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
++			mm.vertex_color_use_as_albedo = true
++			mm.cull_mode = BaseMaterial3D.CULL_DISABLED
++			am.surface_set_material(am.get_surface_count() - 1, mm)
++		var m2 := MeshInstance3D.new()
++		m2.mesh = am
++		m2.layers = MASKE_KATMAN
++		mi.get_parent().add_child(m2)
++		m2.transform = mi.transform
++		m2.skin = skin
++		m2.skeleton = m2.get_path_to(mi.get_node(mi.skeleton))
++		print("YENOLC maske %s siniflar=%s yen=%s" % [mi.name, str(sinif_say),
++			str({"L_": (_yen.get("L_", [null, []])[1] as Array).size(), "R_": (_yen.get("R_", [null, []])[1] as Array).size()})])
++
++
++## OYUN İÇİ KUTU ÖLÇÜSÜ (çürütücü tv1 kutu_olc.py ile aynı tanım, çalışma zamanında derilenmiş ağdan; YAKINDIZI de
++## DIZI_YENKUTU=1 ile çağırır). Sınıflar özgün içe aktarılmış ağda (ağ uzayı, EN'siz): kutu = dokusu kahverengi, kola
++## < 0,05 bağlı, L kalça (6 yinelemede PCA ekseninden ortanca uzaklığın iki katı, en az 1,2 cm, dışı atılır); yen = yanın
++## kol zincirine > 0,5 bağlı, ön kolda t 0,2..1,08, eksenden > 0,3 ön kol boyu. GDeri ağına UV ile eşlenir. Karede ağ
++## derilenir (bake_mesh_from_current_skeleton_pose, dünya); kutu köşelerinin dışbükey zarfı KUTU_YON destek düzlemiyle;
++## yen köşesi bütün düzlemlerin KUTU_DERIN içindeyse "giren", derinlik en yakın düzleme uzaklık.
++## Dönüş {"L": [giren, derin_cm], "R": [...]}; kutu bulunamazsa {}.
++static func kutu_olc(kisi: Node) -> Dictionary:
++	var g = kisi.get_node_or_null("GDeri")
++	if g == null or g.get("model") == null:
++		return {}
++	var mi: MeshInstance3D = null
++	for c in (g.get("model") as Node).find_children("*", "MeshInstance3D", true, false):
++		var m := c as MeshInstance3D
++		if m.mesh != null and m.skin != null and m.is_visible_in_tree():
++			mi = m
++			break
++	if mi == null:
++		return {}
++	var anahtar := mi.mesh.get_instance_id()
++	if not _ks.has(anahtar):
++		_ks[anahtar] = _kutu_sinif(str(g.get("ad")), mi)
++	var sn: Array = _ks[anahtar]
++	if (sn[0] as PackedInt32Array).size() < 30:
++		return {}
++	var bm := mi.bake_mesh_from_current_skeleton_pose()
++	if bm == null:
++		return {}
++	var xf := mi.global_transform
++	var v := PackedVector3Array()
++	for si in bm.get_surface_count():
++		v.append_array(bm.surface_get_arrays(si)[Mesh.ARRAY_VERTEX])
++	var kp := PackedVector3Array()
++	var c := Vector3.ZERO
++	for i: int in sn[0]:
++		kp.append(xf * v[i])
++		c += kp[kp.size() - 1]
++	c /= float(kp.size())
++	var rmax := 0.0
++	for q in kp:
++		rmax = maxf(rmax, q.distance_to(c))
++	if _yon.is_empty():
++		for j in KUTU_YON:
++			var z := 1.0 - 2.0 * (j + 0.5) / KUTU_YON
++			var a := j * PI * (3.0 - sqrt(5.0))
++			_yon.append(Vector3(cos(a) * sqrt(1.0 - z * z), z, sin(a) * sqrt(1.0 - z * z)))
++	var h := PackedFloat32Array()
++	h.resize(KUTU_YON)
++	for j in KUTU_YON:
++		var m := -INF
++		for q in kp:
++			m = maxf(m, _yon[j].dot(q))
++		h[j] = m
++	var out := {}
++	for yi in 2:
++		var giren := 0
++		var derin := 0.0
++		for i: int in sn[1 + yi]:
++			var q := xf * v[i]
++			if q.distance_to(c) > rmax:
++				continue
++			var dm := INF
++			for j in KUTU_YON:
++				dm = minf(dm, h[j] - _yon[j].dot(q))
++				if dm <= KUTU_DERIN:
++					break
++			if dm > KUTU_DERIN:
++				giren += 1
++				derin = maxf(derin, dm)
++		out["L" if yi == 0 else "R"] = [giren, snappedf(derin * 100.0, 0.1)]
++	return out
++
++
++## kutu_olc sınıfları: [kutu, L yen, R yen] GDeri ağı (yüzeyler art arda) köşe dizinleri
++static func _kutu_sinif(ad: String, mi: MeshInstance3D) -> Array:
++	var sonuc := [PackedInt32Array(), PackedInt32Array(), PackedInt32Array()]
++	var ps = load("res://assets/models/g/kadro/%s.glb" % ad)
++	if not ps is PackedScene:
++		return sonuc
++	var n0: Node = (ps as PackedScene).instantiate()
++	var omi: MeshInstance3D = null
++	for ch in n0.find_children("*", "MeshInstance3D", true, false):
++		if (ch as MeshInstance3D).mesh != null and (ch as MeshInstance3D).skin != null:
++			omi = ch as MeshInstance3D
++			break
++	if omi == null:
++		n0.free()
++		return sonuc
++	var osk := omi.get_node_or_null(omi.skeleton) as Skeleton3D
++	var skin := omi.skin
++	var ad_b := PackedStringArray()
++	var bag := {}
++	for b in skin.get_bind_count():
++		var nm := skin.get_bind_name(b)
++		if nm == "" and osk != null and skin.get_bind_bone(b) >= 0:
++			nm = osk.get_bone_name(skin.get_bind_bone(b))
++		ad_b.append(nm)
++		bag[nm] = skin.get_bind_pose(b)
++	var img: Image = null
++	var malz := omi.get_active_material(0) as BaseMaterial3D
++	if malz != null and malz.albedo_texture != null:
++		img = malz.albedo_texture.get_image()
++		if img != null and img.is_compressed():
++			img.decompress()
++	var V := PackedVector3Array()
++	var UV := PackedVector2Array()
++	var J := PackedInt32Array()
++	var W := PackedFloat32Array()
++	var bpv := 0
++	for si in omi.mesh.get_surface_count():
++		var arr := omi.mesh.surface_get_arrays(si)
++		V.append_array(arr[Mesh.ARRAY_VERTEX])
++		UV.append_array(arr[Mesh.ARRAY_TEX_UV])
++		J.append_array(arr[Mesh.ARRAY_BONES])
++		W.append_array(arr[Mesh.ARRAY_WEIGHTS])
++	bpv = J.size() / maxi(V.size(), 1)
++	n0.free()
++	if img == null or bpv == 0:
++		return sonuc
++	var sinif := PackedByteArray()
++	sinif.resize(V.size())
++	# kutu adayları
++	var aday := PackedInt32Array()
++	for k in V.size():
++		var tc := img.get_pixel(clampi(int(fposmod(UV[k].x, 1.0) * img.get_width()), 0, img.get_width() - 1),
++			clampi(int(fposmod(UV[k].y, 1.0) * img.get_height()), 0, img.get_height() - 1))
++		if not (tc.r > tc.g + 15.0 / 255.0 and tc.g > tc.b + 3.0 / 255.0 and tc.r < 230.0 / 255.0):
++			continue
++		var kol := 0.0
++		for j in bpv:
++			var nm := ad_b[J[k * bpv + j]] if J[k * bpv + j] < ad_b.size() else ""
++			if nm.contains("arm") or nm.contains("Hand") or nm.contains("Thumb"):
++				kol += W[k * bpv + j]
++		if kol < 0.05 and V[k].x > 0.04 and V[k].y > 0.28 and V[k].y < 0.55:
++			aday.append(k)
++	for it in 6:
++		if aday.size() < 3:
++			break
++		var m := Vector3.ZERO
++		for k in aday:
++			m += V[k]
++		m /= float(aday.size())
++		var ax := Vector3(0.0, 1.0, 0.0)
++		for pi in 30:
++			var nx := Vector3.ZERO
++			for k in aday:
++				nx += (V[k] - m) * (V[k] - m).dot(ax)
++			ax = nx.normalized()
++		var rr := PackedFloat32Array()
++		for k in aday:
++			var d := V[k] - m
++			rr.append((d - ax * d.dot(ax)).length())
++		var rs := rr.duplicate()
++		rs.sort()
++		var esik := maxf(2.0 * rs[rs.size() / 2], 0.012)
++		var yeni := PackedInt32Array()
++		for i in aday.size():
++			if rr[i] < esik:
++				yeni.append(aday[i])
++		aday = yeni
++	for k in aday:
++		sinif[k] = 3
++	for yi in 2:
++		var y := "L_" if yi == 0 else "R_"
++		if not bag.has(y + "Forearm") or not bag.has(y + "Hand"):
++			continue
++		var E: Vector3 = (bag[y + "Forearm"] as Transform3D).affine_inverse().origin
++		var H: Vector3 = (bag[y + "Hand"] as Transform3D).affine_inverse().origin
++		var L := E.distance_to(H)
++		var ax := (H - E) / L
++		for k in V.size():
++			if sinif[k] == 3:
++				continue
++			var wk := 0.0
++			for j in bpv:
++				var nm := ad_b[J[k * bpv + j]] if J[k * bpv + j] < ad_b.size() else ""
++				if nm.begins_with(y) and not _bacak(nm):
++					wk += W[k * bpv + j]
++			if wk <= 0.5:
++				continue
++			var d := V[k] - E
++			var t := d.dot(ax) / L
++			if t > 0.2 and t < 1.08 and (d - ax * d.dot(ax)).length() / L > 0.3:
++				sinif[k] = 1 + yi
++	var uvs := {}
++	for k in V.size():
++		if sinif[k] > 0:
++			uvs[Vector2i(roundi(UV[k].x * 65536.0), roundi(UV[k].y * 65536.0))] = sinif[k]
++	# (Array içindeki paketli dizi kopya döner: üç yerel dizi)
++	var ku := PackedInt32Array()
++	var ly := PackedInt32Array()
++	var ry := PackedInt32Array()
++	var n := 0
++	for si in mi.mesh.get_surface_count():
++		var auv: PackedVector2Array = mi.mesh.surface_get_arrays(si)[Mesh.ARRAY_TEX_UV]
++		for k in auv.size():
++			var s: int = uvs.get(Vector2i(roundi(auv[k].x * 65536.0), roundi(auv[k].y * 65536.0)), 0)
++			if s == 3:
++				ku.append(n + k)
++			elif s == 1:
++				ly.append(n + k)
++			elif s == 2:
++				ry.append(n + k)
++		n += auv.size()
++	return [ku, ly, ry]
++
++
++static func _bacak(n: String) -> bool:
++	return n.contains("Thigh") or n.contains("Calf") or n.contains("Foot") or n.contains("Toe")
++
++
++static func _bas_ag(skin: Skin, sk: Skeleton3D, bone: int) -> Vector3:
++	for b in skin.get_bind_count():
++		var bi := skin.get_bind_bone(b)
++		if bi < 0:
++			bi = sk.find_bone(skin.get_bind_name(b))
++		if bi == bone:
++			return skin.get_bind_pose(b).affine_inverse().origin
++	return Vector3.ZERO
++
++
++## Köşenin pozdaki dünya konumu (işlemcide doğrusal karışım derisi)
++func _derile(mi: MeshInstance3D, k: int) -> Vector3:
++	var d: Array = _deri[mi]
++	var v: PackedVector3Array = d[0]
++	var bo: PackedInt32Array = d[1]
++	var we: PackedFloat32Array = d[2]
++	var bpv: int = d[3]
++	var bb: PackedInt32Array = d[4]
++	var skin: Skin = d[5]
++	var sk: Skeleton3D = _g.skel
++	var p := Vector3.ZERO
++	for j in bpv:
++		var w := we[k * bpv + j]
++		if w <= 0.0:
++			continue
++		var b := bo[k * bpv + j]
++		var bi := bb[b]
++		if bi < 0:
++			continue
++		p += (sk.get_bone_global_pose(bi) * (skin.get_bind_pose(b) * v[k])) * w
++	return sk.global_transform * p
++
++
++func _olc(faz: String, t: float) -> void:
++	# Yen ucu / kutu (bu karenin pozu; tv1 tanımı)
++	var yk := kutu_olc(_kisi)
++	var kutu_s := "L=%d/%.1fcm R=%d/%.1fcm" % [yk["L"][0], yk["L"][1], yk["R"][0], yk["R"][1]] if not yk.is_empty() else "yok"
++	# Yen sarkması: geniş yen köşelerinin ağırlık merkezinin ön kol eksenine dik yönü ile yerçekiminin (eksene dik
++	# bileşeni) arası açı (derece; dinlenme T-pozunda yen aşağı sarkar: 0). Ön kol dikse (yerçekimi eksene koşut) "-".
++	var sark := ""
++	for y in ["L_", "R_"]:
++		if not _yen.has(y):
++			continue
++		var sk: Skeleton3D = _g.skel
++		var E: Vector3 = sk.global_transform * sk.get_bone_global_pose(sk.find_bone(y + "Forearm")).origin
++		var H: Vector3 = sk.global_transform * sk.get_bone_global_pose(sk.find_bone(y + "Hand")).origin
++		var fx := (H - E).normalized()
++		var cm := Vector3.ZERO
++		var mi: MeshInstance3D = _yen[y][0]
++		for k: int in _yen[y][1]:
++			cm += _derile(mi, k)
++		cm /= float(maxi((_yen[y][1] as Array).size(), 1))
++		var dv := (cm - E) - fx * (cm - E).dot(fx)
++		var gv := Vector3.DOWN - fx * Vector3.DOWN.dot(fx)
++		sark += " %ssark=%s" % [y, ("%+.0f" % rad_to_deg(dv.signed_angle_to(gv, fx))) if gv.length() > 0.3 and dv.length() > 1e-4 else "-"]
++	# Yen içi parlaklığı: iki açı (on34 ve aynası)
++	var od := YakinKare._odak(_kisi)
++	var ileri := _kisi.global_basis.z
++	var sag := _kisi.global_basis.x
++	var sonuc := ""
++	for aci in ["on34", "on34ayna"]:
++		var s := 1.0 if aci == "on34" else -1.0
++		var goz := od + sag * 0.8 * s + ileri * 1.7 + Vector3(0, 0.3, 0)
++		_kam_a.look_at_from_position(goz, od, Vector3.UP)
++		_kam_m.global_transform = _kam_a.global_transform
++		await RenderingServer.frame_post_draw
++		await RenderingServer.frame_post_draw
++		var ia := _vp_a.get_texture().get_image()
++		var im := _vp_m.get_texture().get_image()
++		if _arg("kayit") == "1":
++			ia.save_jpg(_dir.path_join("%02d_%s_%s.jpg" % [_say, faz, aci]), 0.9)
++			im.save_png(_dir.path_join("%02d_%s_%s_m.png" % [_say, faz, aci]))
++		sonuc += " %s[%s]" % [aci, _oran(ia, im)]
++	var kb: int = _g.skel.find_bone("L_ThighTwist01")
++	if _arg("kayit") == "1" and kb >= 0:
++		# Kutunun yakını (kutu L kalçada, uyluk bükülme kemiğine bağlı): önden ve kişinin solundan, 0,7 m
++		var kc: Vector3 = _g.skel.global_transform * _g.skel.get_bone_global_pose(kb).origin
++		for e in [["kon", ileri * 0.7 + sag * 0.15], ["kyan", -sag * 0.7 + ileri * 0.25]]:
++			_kam_a.look_at_from_position(kc + (e[1] as Vector3) + Vector3(0, 0.12, 0), kc + Vector3(0, 0.05, 0), Vector3.UP)
++			_kam_a.fov = 45.0
++			await RenderingServer.frame_post_draw
++			await RenderingServer.frame_post_draw
++			_vp_a.get_texture().get_image().save_jpg(_dir.path_join("%02d_%s_%s.jpg" % [_say, faz, e[0]]), 0.9)
++			_kam_a.fov = 38.0
++	print("YENOLC faz=%s t=%.2f katman=%d kutu %s%s |%s" % [faz, t, _g.katman(), kutu_s, sark, sonuc])
++	_say += 1
++
++
++## Maske sınıfı: kanal eşikleri (0,5 üstü açık, 0,25 altı kapalı)
++static func _sinif(c: Color) -> String:
++	var r := c.r > 0.5
++	var g := c.g > 0.5
++	var b := c.b > 0.5
++	if c.r < 0.25 and c.g < 0.25 and c.b < 0.25:
++		return ""
++	if r and not g and c.b < 0.25:
++		return "L_ic"
++	if g and not r and c.b < 0.25:
++		return "L_dis"
++	if b and c.r < 0.25 and c.g < 0.25:
++		return "R_ic"
++	if r and g and c.b < 0.25:
++		return "R_dis"
++	return "?"
++
++
++func _oran(ia: Image, im: Image) -> String:
++	var top := {}
++	var say := {}
++	var w := im.get_width()
++	var h := im.get_height()
++	for y in range(1, h - 1, 1):
++		for x in range(1, w - 1, 1):
++			var s := _sinif(im.get_pixel(x, y))
++			if s == "" or s == "?":
++				continue
++			# Kenar pikseli atılır (dört komşu aynı sınıf)
++			if _sinif(im.get_pixel(x - 1, y)) != s or _sinif(im.get_pixel(x + 1, y)) != s \
++					or _sinif(im.get_pixel(x, y - 1)) != s or _sinif(im.get_pixel(x, y + 1)) != s:
++				continue
++			var c := ia.get_pixel(x, y)
++			top[s] = float(top.get(s, 0.0)) + c.r * 0.3 + c.g * 0.59 + c.b * 0.11
++			say[s] = int(say.get(s, 0)) + 1
++	var out := ""
++	for y in ["L_", "R_"]:
++		var ni: int = say.get(y + "ic", 0)
++		var nd: int = say.get(y + "dis", 0)
++		var li: float = float(top.get(y + "ic", 0.0)) / maxf(ni, 1)
++		var ld: float = float(top.get(y + "dis", 0.0)) / maxf(nd, 1)
++		out += "%s ic=%dpx/%.3f dis=%dpx/%.3f oran=%s " % [y, ni, li, nd, ld, ("%.2f" % (li / ld)) if ni >= 30 and nd >= 30 else "-"]
++	return out.strip_edges()
+diff --git a/proj/tests/_w19t/yen_olc.tscn b/proj/tests/_w19t/yen_olc.tscn
+new file mode 100644
+index 0000000..1e15362
+--- /dev/null
++++ b/proj/tests/_w19t/yen_olc.tscn
+@@ -0,0 +1,6 @@
++[gd_scene load_steps=2 format=3]
++
++[ext_resource type="Script" path="res://tests/_w19t/yen_olc.gd" id="1"]
++
++[node name="YenOlc" type="Node3D"]
++script = ExtResource("1")
 diff --git a/proj/tests/_w19y/ayak_kay.gd b/proj/tests/_w19y/ayak_kay.gd
 new file mode 100644
 index 0000000..ac22f8f
@@ -10527,6 +12483,330 @@ index 0000000..2cd243d
 +            f.write("{\n" + ",\n".join("%s: %s" % (json.dumps(k), json.dumps(v, separators=(",", ":")))
 +                                       for k, v in sorted(t.items())) + "\n}\n")
 +        print("CIZELGE %s %d replik -> %s" % (dil, len(t), yol))
+diff --git a/proj/tools/model/yen_ici.py b/proj/tools/model/yen_ici.py
+new file mode 100644
+index 0000000..dfd4e77
+--- /dev/null
++++ b/proj/tools/model/yen_ici.py
+@@ -0,0 +1,318 @@
++#!/usr/bin/env python3
++"""yen_ici.py <girdi.glb> <cikti.glb> [--esik 30] [--ton 1.3] [--desen] [--kivrimsiz] [--png <yol>] [--kuru]
++Geniş yenin İÇİNİ (iç duvar ve ele dönük kapak) dokuda yenin kendi kumaşıyla doldurur. Theodoros (w18 inceleme, cv/z/
++th_yen_s2.jpg, plan adım 18: "avuç-yukarı jestte ön kol kameraya dönünce yen içi simsiyah"): malzeme zaten çift yüzlü
++(GLB doubleSided, GDeri CULL_DISABLED), iç yüzler var ve normalleri doğru; Tripo bu yüzleri dokuda KARA boyamış (L yanı
++153 iç köşenin 87'si, R yanı 143'ün 103'ü parlaklık < 40/255; ortanca 0,01-0,09). GDeri'nin çalışma zamanı kol astarı
++(_kol_astar) yalnız bilekteki kapağı (el kemiğinden ön kol boyunun %30'u geride, normali ele dönük) boyar ve Theodoros'ta
++hiç çalışmıyor (kapak köşelerinin çoğu doygun koyu altın: "renkli kapak, astar yok"); çan biçimli geniş yende kara iç duvar
++dirsekten t 0,6'dan başlıyor (normali eksene dönük), çanın içindeki dar alt yen borusu da kara.
++Ölçü (tests/_w19t/yen_olc.gd, 10a ışığı, on34): yen içi / dış kumaş parlaklık oranı jest3 0,30, dinlenme 0,11-0,14,
++kol inerken R yanında 0,02.
++Seçim (ağ uzayı, kol başına; t: ön kol ekseninde dirsekten (0) bileğe (1), r: eksene uzaklık / ön kol boyu):
++  yen içi = üç köşesi de kolun zincirine > 0,5 bağlı, t 0,4..T_UST, r > 0,25 (bilek eti değil), yüz normali eksene
++  (< -0,25) ya da ele (> 0,4) dönük üçgenler, ve çanın içindeki dar boru (BORU_T, BORU_R); bunlardan rengi kara olanlar
++  (7 noktalı örneğin ortancasında ya da en az KARA_PAY örnekte en parlak kanal < ESIK). Altın sırmanın iç kıvrımı
++  (koyu altın, 33-140) ve kahve geçiş dokunulmaz.
++  kaynak = aynı kolun dış kumaşı: t 0,1..0,9, r > 0,4, normali dışa dönük, yeşil (sırma ve gölge çizgisi değil).
++Dolgu: seçilen üçgenlerin UV maskesi (1 px genişletilmiş, başka üçgenin pikselleri hariç) kaynak kumaşın ortanca renginde,
++parlaklığı kaynak kumaşın ortancası × TON olan düz astarla dolar (DUZ). --desen: yan_doku.py'nin yöntemi (maske adalara
++ayrılır, her ada kaynak maskesinde en çok örten kaydırmadan kopyalanıp aynı parlaklığa ölçeklenir). Düz astar KIVRIM
++gölgesiyle (piksel başına üçgenin 3B yerinden: ön kol çevresindeki açıya göre uzunlamasına kıvrımlar + derinde koyulma;
++ortalaması düz astarın parlaklığı); --kivrimsiz: tek ton. Ağ, UV, ağırlık, animasyon aynen; doku kendi bufferView'ına yazılır,
++JPEG özgün nicemleme tablolarıyla; yazımdan sonra bütün erişimciler bayt bayt aynı (denetlenir).
++--png: doldurulan dokuyu ayrıca PNG yazar. --kuru: yalnız sayılar."""
++import sys, os, io
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import numpy as np
++from PIL import Image, JpegImagePlugin
++from glb import oku, acc, yaz
++from yan_doku import maske, adalar, bufferview_degistir
++
++# Kara iç yüz eşiği (en parlak kanal, 0-255): Theodoros iç yüzlerinin kara kümesi (8,6,2), (9,7,3); koyu altın geçiş
++# (42,31,11) ve sırma (116,96,53) bunun üstünde kalır
++ESIK = 30
++# Üçgende kara sayılan en az örnek (7 noktadan): kara ile kumaş arasındaki üçgenler (ortancası kumaş, yarısı kara) yen
++# ağzında kara diş bırakıyordu (R yeninin alt dudağı, w19/t olc/t10_yakin.jpg)
++KARA_PAY = 3
++# İç yüz seçiminin bilek ucu (t): yen ağzının ele bakan halkası bileğin biraz ötesinde (t 1,02-1,06, r 0,3-0,46; kara
++# 5-18). GDeri _kol_astar Theodoros'ta çalışmıyor (kapak köşelerinin çoğu doygun koyu altın: "renkli kapak")
++T_UST = 1.06
++# Çanın içindeki dar boru (alt yen; t 0,7..1,06, r 0,1..0,25 ön kol boyu, normali dışa): Tripo kara boyamış, çanın
++# ağzından bakınca görünüyor. t < 0,7'de bu yarıçapta dış kumaş var, alınmaz
++BORU_T = (0.7, 1.06)
++BORU_R = (0.1, 0.25)
++# Astar tonu: ada ortalama parlaklığı = kaynak kumaşın ortancası × TON. İç duvar ışığa sırtını döndüğü için gölgede kalır;
++# ölçü (tests/_w19t/yen_olc.gd tohum=1, 10a ışığı, on34 R yeni iç / dış oranı jest1, jest2, jest4): eşitlemesiz × 0,85
++# 0,25 / 0,21 / - (kara diş), 1,0 0,40 / 0,36 / 0,39, 1,2 0,50 / 0,45 / 0,48 (hedef >= 0,40; bu ölçü R çanı 50°
++# döndürülmüşken, en gölgeli durum). Gölgedeki astar dış kumaşın aydınlık yüzünden yine koyu görünür (iç 0,29-0,38, dış
++# 0,79-0,81). Onarım 1: çanın yönü çalışma zamanında (g_deri.gd YEN SARKITMA); 10a oyun içinde L çanı kutudan kaçarken
++# 90-150° dönüyor ve astar ışıktan tam sırtını çeviriyor: TON 1,2 ile bütün cübbenin yeşil ortancasına göre (sert başvuru)
++# en düşük 0,39 (konus2 #03-#04, 2/24 kare < 0,40); aynı kolun dış kumaşına göre en düşük 0,54. TON 1,3 (ada ölçeği
++# 0,61-2,43, sınıra değmiyor): bkz. SONRAKİ satır
++TON = 1.3
++# Ada ölçeğinin sınırı (kaynak parça çok koyu/açıksa desen bozulmasın). Theodoros'ta TON 1,3 ile 0,61-2,43: Tripo dış
++# kumaşa gölge boyamış, büyük adaların kaynak ortalaması 31-47 (ortanca 57)
++OLCEK = (0.5, 2.5)
++# Bir adanın kaynakta aranan kaydırma sayısı (yan_doku.py ile aynı; örtüşme ~1'e varınca erken biter)
++DENEME = 400
++# Düz astar (varsayılan): adalar kaynak kumaşın ortanca renginde, parlaklığı hedefte TEK renkle dolar. Desenli dolgu (--desen:
++# her ada kaynaktan ayrı kaydırmayla kopya) adaların sınırında desen ve Tripo'nun boyadığı gölge kopuyordu: üçgen kenarlı
++# açık/koyu yamalar, çan aşağı sarkıp içi göründüğünde "kırık cam" (w19/t ok/iz2_astar.jpg, tv1 okuma ve laugh/arms_cross:
++# "köşeli astar"). Astar ayrı (düz) kumaş; gölgeyi ışık verir
++DUZ = True
++# ASTAR KIVRIMI (onarım 2; --kivrimsiz eskisi): çürütücü tv2 okuma ve stüdyo jest0: sarkan L çanının içi "büyük, düz,
++# kıvrımsız yeşil bir yamuk PANO" (tek tonlu astar ışıkla da gölgelenmiyor: iç duvar ışığa sırtını dönük). Astarın
++# parlaklığı piksel başına çarpanla: (1 + Σ A_k·cos(N_k·θ + k_k·t + faz_k))·D(t); θ ön kol ekseni çevresindeki açı, t eksen
++# boyunca (dirsek 0, bilek 1). N 7 ve 11: çan ağzının çevresinde (r ~0,19 ağ birimi) 17 / 11 cm'lik kıvrım aralığı (dünya);
++# A toplamı 0,24. D(t): derinde (t <= DERIN[0]) DERIN[2], ağızda (t >= DERIN[1]) 1. Çarpanın ortalaması astar piksellerinde
++# 1'e ölçeklenir: ortalama parlaklık TON ölçüsünü değiştirmez (>= 0,40 ölçütü)
++KIV_N = (14, 23)
++KIV_A = (0.24, 0.12)
++KIV_K = (3.0, -5.0)
++KIV_FAZ = (0.4, 1.9)
++DERIN = (0.55, 1.0, 0.7)
++# KANAT KIVRIMI (onarım 2): çanın sarkan yaprağı Tripo'da ön koldan dışa uzanan DÜZ bir kanat (yüz normali eksene ve
++# dışa değil teğete: |nd| < KANAT_ND; t > 0,45, r > 0,3): okumada L çanı kutudan kaçıp döndüğünde bu yüz kameraya
++# dönüyor ve tek düze yeşil desenle "kıvrımsız yamuk pano" görünüyor (çürütücü tv2 m/oku_th_on_yakin.jpg; w19/t
++# ok/kv_okub: kara olmayan iç duvar ve dış çan seçimleri o yüzü kapsamıyordu). Mevcut doku (deseni kalır) kanat boyunca
++# uzanan kıvrımlarla çarpılır: θ yerine eksenden uzaklık r (kanat üstünde θ hemen sabit), aralık KANAT_N (r/L biriminde
++# 2π/KANAT_N ~ 0,18 L ~ 5 cm dünya); ortalama 1
++KANAT_ND = 0.3
++KANAT_N = (35.0, 57.0)
++KANAT_A = (0.24, 0.12)
++# Üçgen başına renk örneği: ağırlık merkezi ve altı iç nokta (köşelerdeki UV dikişi taşmasını örneklemez)
++BAR = np.array([[1 / 3, 1 / 3, 1 / 3], [.6, .2, .2], [.2, .6, .2], [.2, .2, .6], [.45, .45, .1], [.1, .45, .45], [.45, .1, .45]])
++# Kol zinciri sayılmayan kemikler (yanın adıyla başlasalar da)
++BACAK = ("Thigh", "Calf", "Foot", "Toe")
++
++
++def kivrim(UV, IX, V, sec, yan_et, cerceve, w_, h_, mh2, kanat=False):
++    """Astar piksellerinin kıvrım çarpanı (h_, w_): seçili üçgenler UV'de taranır, piksel merkezinin ağırlık merkezi
++    koordinatıyla 3B yer, yanın ön kol çerçevesinde (θ, t). Üçgen dışındaki halka pikselleri en yakın taranmış komşudan;
++    çarpanın ortalaması mh2 üstünde 1."""
++    S = np.full((h_, w_), np.nan)
++    for k in np.nonzero(sec)[0]:
++        yi = yan_et[k]
++        if yi < 0:
++            continue
++        E, ax, L = cerceve[yi]
++        e1 = np.cross(ax, [0.0, 1.0, 0.0])
++        if np.linalg.norm(e1) < 1e-6:
++            e1 = np.cross(ax, [1.0, 0.0, 0.0])
++        e1 /= np.linalg.norm(e1)
++        e2 = np.cross(ax, e1)
++        P = UV[IX[k]] * [w_, h_]
++        x0, y0 = np.floor(P.min(0)).astype(int)
++        x1, y1 = np.ceil(P.max(0)).astype(int)
++        xs, ys = np.meshgrid(np.arange(max(x0, 0), min(x1 + 1, w_)), np.arange(max(y0, 0), min(y1 + 1, h_)))
++        q = np.stack([xs.ravel() + 0.5, ys.ravel() + 0.5], 1)
++        T = np.array([P[0] - P[2], P[1] - P[2]]).T
++        if abs(np.linalg.det(T)) < 1e-9:
++            continue
++        l12 = np.linalg.solve(T, (q - P[2]).T).T
++        bc = np.c_[l12, 1.0 - l12.sum(1)]
++        ic = (bc >= -0.02).all(1)
++        if not ic.any():
++            continue
++        bc = np.clip(bc[ic], 0.0, None)
++        bc /= bc.sum(1, keepdims=True)
++        X = bc @ V[IX[k]]
++        d = X - E
++        t = d @ ax / L
++        th = np.arctan2(d @ e2, d @ e1)
++        f = np.ones(len(X))
++        if kanat:
++            r = np.linalg.norm(d - np.outer(d @ ax, ax), axis=1) / L
++            for N, A, Kt, F in zip(KANAT_N, KANAT_A, KIV_K, KIV_FAZ):
++                f += A * np.cos(N * r + Kt * t + F)
++        else:
++            for N, A, Kt, F in zip(KIV_N, KIV_A, KIV_K, KIV_FAZ):
++                f += A * np.cos(N * th + Kt * t + F)
++            u = np.clip((t - DERIN[0]) / (DERIN[1] - DERIN[0]), 0.0, 1.0)
++            f *= DERIN[2] + (1.0 - DERIN[2]) * u * u * (3.0 - 2.0 * u)
++        S[ys.ravel()[ic], xs.ravel()[ic]] = f
++    # Halka: en yakın taranmış komşu (4 yön, yinelemeli)
++    for _ in range(4):
++        bos = mh2 & np.isnan(S)
++        if not bos.any():
++            break
++        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
++            kay = np.roll(np.roll(S, dy, 0), dx, 1)
++            al = bos & np.isnan(S) & ~np.isnan(kay)
++            S[al] = kay[al]
++    S[mh2 & np.isnan(S)] = 1.0
++    S[~mh2] = np.nan
++    S[mh2] /= S[mh2].mean()
++    return S
++
++
++def arg(argv, ad, v):
++    return type(v)(argv[argv.index(ad) + 1]) if ad in argv else v
++
++
++def main(argv):
++    if "-h" in argv or "--help" in argv or len(argv) < 2 or argv[0].startswith("--"):
++        print(__doc__)
++        return 0 if ("-h" in argv or "--help" in argv) else 2
++    girdi, cikti = argv[0], argv[1]
++    esik = arg(argv, "--esik", float(ESIK))
++    ton = arg(argv, "--ton", TON)
++    duz = DUZ and "--desen" not in argv
++    j, b = oku(girdi)
++    assert len(j["meshes"]) == 1 and len(j["meshes"][0]["primitives"]) == 1
++    pr = j["meshes"][0]["primitives"][0]
++    V = acc(j, b, pr["attributes"]["POSITION"]).astype(float)
++    N = acc(j, b, pr["attributes"]["NORMAL"]).astype(float)
++    UV = acc(j, b, pr["attributes"]["TEXCOORD_0"]).astype(float)
++    IX = acc(j, b, pr["indices"]).astype(int).reshape(-1, 3)
++    J = acc(j, b, pr["attributes"]["JOINTS_0"]).astype(int)
++    W = acc(j, b, pr["attributes"]["WEIGHTS_0"]).astype(float)
++    sk = j["skins"][0]
++    ad = [j["nodes"][x]["name"] for x in sk["joints"]]
++    ibm = acc(j, b, sk["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1).astype(float)
++    B = {a: np.linalg.inv(ibm[k]) for k, a in enumerate(ad)}
++    ti = j["materials"][pr["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]
++    imj = j["images"][j["textures"][ti]["source"]]
++    bvi = imj["bufferView"]
++    assert sum(1 for im in j["images"] if im.get("bufferView") == bvi) == 1, "görüntü görünümü paylaşılıyor"
++    bv = j["bufferViews"][bvi]
++    o = bv.get("byteOffset", 0)
++    kaynak_doku = Image.open(io.BytesIO(bytes(b[o:o + bv["byteLength"]])))
++    px = np.array(kaynak_doku.convert("RGB")).astype(float)
++    h_, w_ = px.shape[:2]
++    uvs = np.einsum("pk,tkc->tpc", BAR, UV[IX])
++    ornek = px[np.clip((uvs[..., 1] % 1 * h_).astype(int), 0, h_ - 1), np.clip((uvs[..., 0] % 1 * w_).astype(int), 0, w_ - 1)]
++    tc = np.median(ornek, axis=1)
++    c = V[IX].mean(1)
++    n = N[IX].mean(1)
++    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
++    yesil = (tc[:, 1] > tc[:, 0] + 3) & (tc[:, 1] > tc[:, 2] + 10)
++    # Kara: örneklerin ortancası ya da en az KARA_PAY örnek kara (yarısı kara yarısı kumaş üçgen)
++    kara = (tc.max(1) < esik) | (np.sort(ornek.max(2), axis=1)[:, KARA_PAY - 1] < esik)
++    hedef = np.zeros(len(IX), bool)
++    kaynak = np.zeros(len(IX), bool)
++    cerceve = {}
++    yan_et = np.full(len(IX), -1)
++    kanat = np.zeros(len(IX), bool)
++    for y in ["L_", "R_"]:
++        if y + "Forearm" not in B or y + "Hand" not in B:
++            print("YENICI %s kemik yok, atlandı" % y)
++            continue
++        E = B[y + "Forearm"][:3, 3]
++        H = B[y + "Hand"][:3, 3]
++        L = float(np.linalg.norm(H - E))
++        ax = (H - E) / L
++        kol = [k for k, a in enumerate(ad) if a.startswith(y) and not any(s in a for s in BACAK)]
++        wk = (np.isin(J, kol) * W).sum(1)
++        kolu = wk[IX].min(1) > 0.5
++        t = (c - E) @ ax / L
++        rv = (c - E) - np.outer((c - E) @ ax, ax)
++        r = np.linalg.norm(rv, axis=1) / L
++        rn = rv / np.maximum(np.linalg.norm(rv, axis=1), 1e-9)[:, None]
++        nd = (n * rn).sum(1)
++        na = n @ ax
++        ic = kolu & (t > 0.4) & (t < T_UST) & (r > 0.25) & ((nd < -0.25) | (na > 0.4))
++        boru = kolu & (t > BORU_T[0]) & (t < BORU_T[1]) & (r > BORU_R[0]) & (r <= BORU_R[1])
++        dis = kolu & (t > 0.1) & (t < 0.9) & (r > 0.4) & (nd > 0.3) & yesil
++        hedef |= (ic | boru) & kara
++        kaynak |= dis
++        yi = len(cerceve)
++        cerceve[yi] = (E, ax, L)
++        yan_et[(ic | boru) & kara] = yi
++        kn = kolu & (t > 0.45) & (t < 1.06) & (r > 0.3) & (np.abs(nd) < KANAT_ND) & ~((ic | boru) & kara)
++        yan_et[kn] = yi
++        kanat |= kn
++        print("YENICI %s kanat %d üçgen" % (y, kn.sum()))
++        print("YENICI %s iç %d üçgen (kara %d), iç boru %d (kara %d); kaynak dış kumaş %d" % (y, ic.sum(), (ic & kara).sum(),
++              boru.sum(), (boru & kara).sum(), dis.sum()))
++    if not hedef.any() or not kaynak.any():
++        print("YENICI seçilen ya da kaynak yok: yazılmadı")
++        return 1
++    mh = maske(UV, IX, hedef, w_, h_)
++    mo = maske(UV, IX, ~hedef, w_, h_)
++    mk = maske(UV, IX, kaynak, w_, h_) & ~maske(UV, IX, ~kaynak, w_, h_)
++    print("YENICI UV çakışma: hedef∩öteki %d px (hedef %d px), kaynak %d px" % ((mh & mo).sum(), mh.sum(), mk.sum()))
++    # Doku süzgecinin karıştırdığı 1 px halka da dolar; başka üçgenin pikselleri hariç
++    mh2 = mh.copy()
++    mh2[1:] |= mh[:-1]
++    mh2[:-1] |= mh[1:]
++    mh2[:, 1:] |= mh[:, :-1]
++    mh2[:, :-1] |= mh[:, 1:]
++    mh2 &= ~(mo & ~mh)
++    et, say = adalar(mh2)
++    p2 = px.copy()
++    ky, kx = np.nonzero(mk)
++    PAR = np.array([0.3, 0.59, 0.11])
++    # Astarın hedef parlaklığı: kaynak kumaşın ortanca parlaklığı × TON (ada başına ölçeklenir; Tripo dış kumaşa gölge
++    # boyamış, kaydırma koyu bölgeye düşerse astar yeniden "delik" gibi kalır)
++    hedef_par = float(np.median(px[mk] @ PAR)) * ton
++    olcek = []
++    ortusme = []
++    if duz:
++        renk = np.median(px[mk], axis=0)
++        renk = renk * hedef_par / max(float(renk @ PAR), 1.0)
++        p2[mh2] = renk
++        if "--kivrimsiz" not in argv:
++            S = kivrim(UV, IX, V, hedef, yan_et, cerceve, w_, h_, mh2)
++            p2[mh2] = renk[None, :] * S[mh2][:, None]
++            print("YENICI kıvrım: çarpan %.2f-%.2f (ortalama %.3f, %d px)" % (S[mh2].min(), S[mh2].max(), S[mh2].mean(), int(mh2.sum())))
++            mkn = maske(UV, IX, kanat, w_, h_) & ~maske(UV, IX, ~kanat, w_, h_) & ~mh2
++            if mkn.any():
++                S2 = kivrim(UV, IX, V, kanat, yan_et, cerceve, w_, h_, mkn, kanat=True)
++                p2[mkn] = px[mkn] * S2[mkn][:, None]
++                print("YENICI kanat kıvrımı: %d üçgen, %d px, çarpan %.2f-%.2f" % (int(kanat.sum()), int(mkn.sum()), S2[mkn].min(), S2[mkn].max()))
++        print("YENICI düz astar: renk %s (kaynak ortancası × %.2f)" % (np.round(renk).astype(int).tolist(), hedef_par / max(float(np.median(px[mk], axis=0) @ PAR), 1.0)))
++    for i in range(1, say + 1) if not duz else []:
++        yy, xx = np.nonzero(et == i)
++        en_iyi = (-1.0, 0, 0)
++        for s in range(DENEME):
++            rr = np.random.default_rng(1000 * i + s).integers(len(ky))
++            dy, dx = ky[rr] - int(yy.mean()), kx[rr] - int(xx.mean())
++            ty, tx = yy + dy, xx + dx
++            ok = (ty >= 0) & (ty < h_) & (tx >= 0) & (tx < w_)
++            ort = ok.copy()
++            ort[ok] = mk[ty[ok], tx[ok]]
++            if ort.mean() > en_iyi[0]:
++                en_iyi = (ort.mean(), dy, dx)
++            if en_iyi[0] > 0.999:
++                break
++        _, dy, dx = en_iyi
++        ty, tx = np.clip(yy + dy, 0, h_ - 1), np.clip(xx + dx, 0, w_ - 1)
++        parca = px[ty, tx]
++        k = float(np.clip(hedef_par / max(float((parca @ PAR).mean()), 1.0), *OLCEK))
++        p2[yy, xx] = parca * k
++        olcek.append(k)
++        ortusme.append(en_iyi[0])
++    if not duz:
++        print("YENICI %d ada, %d px; kaynak örtüşme en az %.3f ortanca %.3f; hedef parlaklık %.1f, ada ölçeği %.2f-%.2f"
++              % (say, int(mh2.sum()), min(ortusme), float(np.median(ortusme)), hedef_par, min(olcek), max(olcek)))
++    else:
++        print("YENICI %d ada, %d px; hedef parlaklık %.1f" % (say, int(mh2.sum()), hedef_par))
++    out = Image.fromarray(np.clip(p2, 0, 255).astype(np.uint8))
++    if "--png" in argv:
++        out.save(arg(argv, "--png", ""))
++    if "--kuru" in argv:
++        print("YENICI kuru: yazılmadı")
++        return 0
++    buf = io.BytesIO()
++    if kaynak_doku.format == "JPEG":
++        out.save(buf, "JPEG", qtables=kaynak_doku.quantization, subsampling=JpegImagePlugin.get_sampling(kaynak_doku))
++        imj["mimeType"] = "image/jpeg"
++    else:
++        out.save(buf, "PNG")
++        imj["mimeType"] = "image/png"
++    veri = buf.getvalue()
++    eski_bayt = bv["byteLength"]
++    eski = {i: acc(j, b, i).tobytes() for i in range(len(j["accessors"]))}
++    b2 = bufferview_degistir(j, b, bvi, veri)
++    yaz(cikti, j, b2)
++    j3, b3 = oku(cikti)
++    fark = [i for i in range(len(j3["accessors"])) if acc(j3, b3, i).tobytes() != eski[i]]
++    assert not fark, "erişimci değişti: %s" % fark[:8]
++    print("YENICI doku %d -> %d bayt; %d erişimci aynı -> %s" % (eski_bayt, len(veri), len(eski), cikti))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
 diff --git a/proj/tools/w19k1/gecis_olc.py b/proj/tools/w19k1/gecis_olc.py
 new file mode 100644
 index 0000000..b2f1288
