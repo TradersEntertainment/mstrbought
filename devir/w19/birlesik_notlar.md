@@ -34,3 +34,8 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   geçişi sürerken (w2 0,67->0,83) el ön kola göre tek karede 23,7 derece (jw 0; k1/m alanı); t=8,800 geçiş başı 16,3.
   t=20,7-20,8 konuşma sonu iniş 13-24 derece/kare üç kare (yumuşak rampa, bırakış hızı).
 - 11:45 K1 sına3 GEÇMEDİ (engel: zorlanan kıpırdanma zarfı → birlesik/proj rig.gd düzeltildi, kayıtsız). Ayak bulguları G34d ek 1 olarak wip/aa27fix b3cde50ec (docs/_ajan/gorev/G34d_ek.md). Satır başı el hızı birleşik ağaçta ölçülüyor (k1olc.sh).
+- 12:05 K1 engeli düzeltildi ve gönderildi: wip/aa27fix 9aacbc5fd (rig._fidget dış zorlamada zarf yok; overlap_check
+  fidget:0 önkol_sağ 28,0 cm = HEAD 28,2). Birleşik ağaçta K1 ölçüsü (k1olc.sh, K2'nin yeni jestiyle): satır başı bas1
+  0,56–1,08 m/s (ölçüt ≤ 1,0; riza 0,83, ölçüt ≤ 0,6), bas2 0,60–1,32; jest=0 ile 0,14–0,37 (katman geçişi iyi). Konuşarak
+  duruş ayak 0,1–0,7 cm, kon>yürü 2,3–5,8 cm (G34c kilidiyle; K1 çürütücüsünün 52 cm'si G34'süz HEAD'deydi). Fatih
+  konuşarak yürüme ayak 21 cm (bilek ölçüsü; G34d alanı). KALAN: satır başı el hızı sınırda (görsel kapıda bak), SW_SOL_A.
