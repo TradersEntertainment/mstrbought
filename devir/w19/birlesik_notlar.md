@@ -205,3 +205,17 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   → tas_grubu_gri modeli adayı. Birleşik ağaçta yapılacak.
 - Oyun içi 26 çekimi (d26): biz-erkek fıçı taşıyıcıları iyi; muhafız 3/4/6 koşu şeritleri kalabalıkta, kamera çoğu karede
   başkasının içinde (araç). biz-muhafiz-1/7/8/9 ve yuru2 "yerinde" iptal.
+
+## MOLA (16 Ara ~22:45 UTC; sahibi: "kotamız bitti, pazar 20:00'de devam") — DEVAM NOKTASI
+- Oyun deposu: wip/aa27fix = 4fead1f3b = A43 + G33f_ek + (yen6 + omuz kalası + baş üstü kalkan + WallFight alevi). Doğrulama
+  (kalasL): PARSECHECK 400, YUZTEST PASS, ELESYA 0, AYAKKAYMA 0×3, KLIPDONGU 0; 26, 26o, 10a, 3, 23, 12:nihat, 16, 24, 13, 9
+  hepsi PASS, err 0, kavrama 0, düşüren denetim 0 (ADAY sayıları tabanla aynı düzeyde: 26 burulma 160, pA43 179).
+- Durdurulanlar: el-kol düzeltme Workflow'u wf_053e5e5f-2ef (betik …/workflows/scripts/w19-kapi-fix-wf_053e5e5f-2ef.js;
+  A rapor.md yazmıştı, B şeritlerdeydi, C başlamamıştı; ajanlar /root/is/w19/fx/<A|B|C>/ara_bulgu.md'den sürer) →
+  Workflow({scriptPath, resumeFromRunId:"wf_053e5e5f-2ef"}). Taban kapiA44; yamalar kalasL üstüne 3 yollu uygulanır.
+- G33f ağız yardımcısı (session_01RAjzxLJxe1vPYa5MsqwZAD) Faz C'de (kör puanlayıcılar başlıyordu) DURDURULDU; dal wip/agiz33f
+  6e016602 (Faz 0/A/B TAMAM). Devamı: oturuma mesaj ya da yeni yardımcı aynı daldan.
+- #31 düzeltmesi kalasM'de, DENENMEDİ: battle_extras._debris taş → tas_grubu_gri, kılıç → silah/silah_kilic, kalas → esya_kalas;
+  sur_set_sahne gedik siperi → GModel "siper" (+x ön, yaw 180, ayak 2,4×2,0, y ×1,16, z 0,72; katı kutu aynı ölçü, görünmez,
+  12° geriye yatık). Kanıt: kalasM'den `--chapter=20 --autotest=kare --dialogshots=…` (top_uyarisi_siper karesi) + 26 şeridi.
+- Sonra: birleştir → dogrula (a44/dogrula_L.sh kalıbı, tam ci listesi) → şeritler → iki yeni puanlayıcı ≥7 → 0.99.144 → #22 fragmanlar.
