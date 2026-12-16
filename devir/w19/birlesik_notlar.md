@@ -158,3 +158,20 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   ≤2 karede kutu geçişi, sonra açılma) ya da daha iyisi; 8 montaj ≥7.
 - G33f Faz 0 TAMAM (d9f37a1b8): Fatih kökleri (diş yayı cep derin sırasının ardında, ağız içi yamalı normaller, biyik2 lila dudak
   halkası, O/U köşe); Faz A sürüyor. Bekçi yeniden kuruldu.
+
+## Omuz kalası + Theodoros yen onarım 6 kabul + A44 kapısı (16 Ara ~20:20)
+- Kusur (kendi şerit incelemem, 26 hamal yuru on34/yan): omuzdaki kalas baştan/yüzden geçiyor, sağ kol başın üstünde kemer.
+  Stüdyoda keşiş ve Nihat'ta da aynı (esya_tutma_kare hamal_kalas/kesis_kalas/nihat_kalas, yalnız projG test düzenlemesi).
+- Düzeltme (g_deri.gd, kalas.diff 3 parça): _omuz_tepe (L/R_Upperarm dinlenme ortasından yan eksen; boyun/gövde köşe tarama),
+  _kalas_yer (omuz sütunu tepesi + boyun payı + yan aday arama, arka engel için eğim 0,2..0,35 rad, ön uç aşağı),
+  _omuz_kalas_yerlestir (köprücük poz/dinlenme farkıyla taşınır), _omuz_kalas_el (sağ el alttan önde destek, yassı el, dirsek aşağı).
+  Stüdyo k6: üç modelde kalas sağ omuzda, yüz açık, el altta; ESYAELKARE 0. Bebek kolu değişmedi.
+  Dokunulmayan ortak omuz yükleri (_carried yok): 16 Hasan/Hüseyin+Tolga, 24 sedye, 30o merdiven, saldırı merdiveni → sonra bakılacak.
+- #41 onarım 6 (t4/rapor.md): GECIS 0/0, kutu 0; shrug 60 fps 6 kare dar sonra doğal, arms_cross 15 fps 2–3 dar kare;
+  başarım 1,99×; reg aynı; 10a PASS. Tam boy m6k kırpımları: ≥7, KABUL. Fark yen6/yen.diff (14 parça).
+- Birleşik: yen6/birlesik.gd = A43 + yen.diff + kalas.diff → kapi/kapiA44 (PARSECHECK 400). Doğrulama a44/dogrula.sh hazır
+  (parse, YUZTEST, reg, ci 26 bölüm/çeşit). Kayıt mesajları a44/msg/{yen6,kalas}.txt. Uzak wip/aa27fix = 4a00add5a (A43 + G33f_ek.md).
+- Tam boy şerit aracı v2 (kapi/s43/yakin_dizi_tam.gd): tam açılarda engel görmeyen kamera adayı (açı × yükseklik × uzaklık),
+  FOV uyarlanır. v1'de 10a Fatih tamyan dizde kesik, 3 Hikmet masa arkasında, Nihat ayakları kenarda.
+- Şeritlerde görülen adaylar: 3 Hikmet yürüyüş başında derin çömelme (oturuş→yürü geçişi?), 10a Fatih boşta öne eğik,
+  10a zeminde turuncu koni (ne olduğu bakılacak; KUTU?).
