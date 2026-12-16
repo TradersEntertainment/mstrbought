@@ -122,3 +122,16 @@ Taban: ayak34c d1ea78c76 + agiz33c 4bfbb21ff (merge-tree 4aa2bf17, temiz).
   ilk durum çözülmüş, derin düzey ≥0,25 radyal, açılma.
 - Asıl ağaç ff (#46) bekliyor: projT assets = /root/is/w19/t/proj/assets (asıl ağaca dosya başına bağ; theodoros gerçek dosya a7f5).
   Birleştirmede: kayıtlı theodoros (7764911e7, db6c…) üstüne yen_ici.py uygulanacak (t/model/LISTE.txt), imza denetimiyle.
+
+## G33e teslim + M2 + G33f (16 Ara ~17:30)
+- G33e BİTTİ (wip/agiz33e 037650e8): kapı GEÇMEDİ. Yakın: Hikmet 7/7/6, Nihat 7/7/5, Giustiniani 7/7/5, Fatih 6/6/3·6/6/5; oyun kamerası 2–3
+  (yüz 15–30 px). Benim bakışım: Fatih ağzı sakala kesilmiş koyu keskin delik ("çıkartma"); Hikmet yakın iyi.
+- Birleşik ağaçta G33d de YOKTU (taban dd549464b); G33e birleşmesi G33d'yi de getiriyor (225 dosya).
+- M2 = 03ba6da01 (7764911e7 + 037650e8), yalnız yerel + `wip/agiz33f-taban`'a gönderildi (wip/aa27fix'e henüz DEĞİL: doğrulama ff sonrası).
+  Çakışma theodoros.glb: G33e GLB'si + yen_ici.py → gömülü doku birleşik jpg ile aynı (d3f2e401), 1824 erişimci aynı.
+  projM2 (projG + M2 betikleri): PARSECHECK PASS 400.
+- Yan içe aktarma 2 (/root/is/imp_w19, imp2.sh): 156 GLB M2 sürümü, rc 0; 11 izlenmeyen doku yeniden çıktı (jpg_degisen2.txt);
+  ff46.sh bunları da kopyalar. Kullanım: `bash /root/is/w19/birlesik/ff46.sh <sha>` (#41 bitince).
+- G33f açıldı: session_01RAjzxLJxe1vPYa5MsqwZAD → wip/agiz33f (taban wip/agiz33f-taban), görev devir/gorev/prompt_G33f_agiz.txt,
+  süre Cuma 15:00 UTC. Bekçi bekle_g33f.sh.
+- Açık soru (sahibi): oyun kamerasında ağız okunmuyor (çerçeve sınırı) → konuşmada kamera konuşana yaklaşsın mı?
